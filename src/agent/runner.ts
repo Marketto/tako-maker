@@ -3,6 +3,7 @@ import type { AiClient, ApiResponse, ContentBlock, Message } from './client';
 import { withCache } from './client';
 import { tokensOf } from './budget';
 import { LIMITS, type ModelTier } from './config';
+import { SNAPSHOT_NOTE } from '../core/render/snapshot';
 import type { Skill } from './skills';
 import { runTool, toolsFor, type SearchResult, type ToolEnv } from './tools';
 import { systemBlocks, userContext, type ImportedMeshInfo } from './context';
@@ -104,6 +105,7 @@ async function loop(input: RunInput, state: AgentState): Promise<AgentOutcome> {
   const tokens: Tokens = { input: 0, output: 0 };
   const messages = state.messages;
   const texts: string[] = [];
+  let snapshots = 0;
 
   for (let turn = 0; turn < LIMITS.maxAgentTurns; turn++) {
     input.onEvent?.({ type: 'thinking', label: turn === 0 ? t('Ci penso…') : t('Continuo…') });
@@ -139,7 +141,11 @@ async function loop(input: RunInput, state: AgentState): Promise<AgentOutcome> {
         return { text: texts.join('\n\n'), results: out.results, costUsd: cost, tokens };
       }
       if (u.name === 'edit_design' && !out.isError) input.onEvent?.({ type: 'design', label: t('Anteprima aggiornata') });
-      results.push({ type: 'tool_result', tool_use_id: u.id, content: out.content, is_error: out.isError });
+      if (out.image && snapshots < LIMITS.maxSnapshots) {
+        snapshots++;
+        const note = snapshots < LIMITS.maxSnapshots ? SNAPSHOT_NOTE : `${SNAPSHOT_NOTE} È l’ultima immagine di questo messaggio: dopo questa correzione concludi.`;
+        results.push({ type: 'tool_result', tool_use_id: u.id, content: [{ type: 'text', text: `${out.content}\n\n${note}` }, { type: 'image', source: { type: 'base64', media_type: 'image/png', data: out.image } }] });
+      } else results.push({ type: 'tool_result', tool_use_id: u.id, content: out.content, is_error: out.isError });
     }
     messages.push({ role: 'user', content: results });
   }

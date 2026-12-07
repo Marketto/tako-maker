@@ -26,6 +26,7 @@ import { SKILLS, type SkillName } from '../agent/skills';
 import { analysisText, runTool, type SearchResult, type ToolEnv } from '../agent/tools';
 import type { ImportedMeshInfo } from '../agent/context';
 import { cachedSearch, loadMesh, printerOf, saveMesh, saveProject, store, storeSearch, uid, type ChatItem, type Project } from './store';
+import { designSnapshot } from '../core/render/snapshot';
 import { localeInfo, t } from '../i18n';
 import { shoppingListText } from '../core/hardware';
 import { printedTogether, type JointModes } from '../core/design/links';
@@ -187,7 +188,16 @@ export class ProjectSession {
         geometryStalled: false,
         questions: [...this.pendingQuestions(), ...report.questions],
       });
-      this.setConnectorReport({ key: designKey({ design: d, answered }), text: analysisText(d, r.parts, this.setup, report), questions: report.questions, errors: r.errors });
+      // Istantanea per il controllo visivo della chat, solo se il progetto è collegato.
+      let image: string | undefined;
+      if (this.snap.project.connector && store.get().settings.visualCheck) {
+        try {
+          image = designSnapshot(r.parts, this.setup.filaments) ?? undefined;
+        } catch {
+          image = undefined;
+        }
+      }
+      this.setConnectorReport({ key: designKey({ design: d, answered }), text: analysisText(d, r.parts, this.setup, report), questions: report.questions, errors: r.errors, image });
     } catch (e) {
       if (e instanceof GeometryWorkerError) this.set({ geometryStalled: true });
       else this.set({ error: t('Errore nel calcolo della geometria: {error}', { error: (e as Error).message }) });
@@ -421,6 +431,7 @@ export class ProjectSession {
         return { parts: r.parts, errors: r.errors, connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents };
       },
       analyze: (d, parts, extras) => analyze(d, parts, this.setup, this.printer, new Set(this.snap.project.answered), extras),
+      snapshot: store.get().settings.visualCheck ? (parts) => designSnapshot(parts, this.setup.filaments) : undefined,
     };
   }
 

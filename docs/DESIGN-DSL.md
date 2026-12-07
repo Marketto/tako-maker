@@ -24,7 +24,7 @@ Il modello è un documento JSON (`Design` in `src/core/types.ts`). La specifica 
 
 - Millimetri, Z verso l’alto, piatto di stampa a z = 0.
 - Ogni parte ha **un solo filamento**: più colori = più parti.
-- Nodi: `box` (con `radius` per arrotondare), `cylinder` (con `radius` per arrotondare i bordi in alto e in basso), `sphere`, `mesh` (import), `union`, `difference`, `intersection`, `hull`. Ogni nodo accetta `at` (traslazione) e `rot` (gradi, applicata prima di `at`).
+- Nodi: `box` (con `radius` per arrotondare), `cylinder` (con `radius` per arrotondare i bordi in alto e in basso), `sphere`, `tube` (tubo morbido per punti, raggio unico o uno per punto: inviluppi di sfere consecutive, vedi `core/design/tube.ts`), `mesh` (import), `union`, `difference`, `intersection`, `hull`. Ogni nodo accetta `scale` (numero o `[x,y,z]`, per esempio sfere → ellissoidi), `rot` (gradi) e `at` (traslazione), applicati in quest'ordine.
 
 ## Operazioni (`src/core/design/ops.ts`)
 

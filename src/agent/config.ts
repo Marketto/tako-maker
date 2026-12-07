@@ -72,6 +72,8 @@ export const LIMITS = {
   /** Messaggi di chat precedenti inviati all'AI (il design attuale viaggia sempre a parte). */
   historyMessages: 6,
   maxSearchUses: 3,
+  /** Immagini del modello mandate all'AI per il controllo visivo, per messaggio. */
+  maxSnapshots: 2,
   /** Ricerche delle schede tecniche (misure di mobili e apparecchi) per messaggio. */
   maxSpecSearchUses: 2,
   searchCacheDays: 7,
@@ -93,4 +95,6 @@ export const DEFAULT_SETTINGS = {
   economy: false,
   /** Se le regole locali non bastano, chiede al modello veloce di scegliere la skill. */
   smartRouting: true,
+  /** Dopo ogni modifica l'AI riceve 4 viste del modello per correggersi (circa 800 token per immagine). */
+  visualCheck: true,
 };

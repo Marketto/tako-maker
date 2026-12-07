@@ -29,6 +29,8 @@ export interface ToolEnv {
   printer: PrinterSpec;
   /** Calcola la geometria (Web Worker) e restituisce statistiche per parte. */
   evaluate(d: Design): Promise<{ parts: PartStat[]; errors: string[]; connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[] }>;
+  /** Istantanea del modello (PNG base64) per il controllo visivo dell'AI; assente se disattivato. */
+  snapshot?(parts: PartStat[]): string | null;
   analyze(d: Design, parts: PartStat[], extras?: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[] }): AnalysisReport;
 }
 
@@ -144,7 +146,7 @@ export function analysisText(d: Design, parts: PartStat[], setup: UserSetup, r: 
 }
 
 export type ToolOutcome =
-  | { kind: 'result'; content: string; isError?: boolean }
+  | { kind: 'result'; content: string; isError?: boolean; /** PNG base64 del modello, per il controllo visivo. */ image?: string }
   | { kind: 'question'; question: Question }
   | { kind: 'results'; results: SearchResult[] };
 
@@ -181,7 +183,13 @@ export async function runTool(name: string, input: unknown, env: ToolEnv): Promi
       if (ev.errors.length) return { kind: 'result', content: `Geometria non valida: ${ev.errors.join(' | ')}`, isError: true };
       env.commit(next, typeof args.summary === 'string' ? args.summary : undefined);
       const report = env.analyze(next, ev.parts, ev);
-      return { kind: 'result', content: `OK. Parti: ${partsText(next, ev.parts, env.setup)}\nAnalisi:\n${reportText(report)}` };
+      let image: string | undefined;
+      try {
+        image = env.snapshot?.(ev.parts) ?? undefined;
+      } catch {
+        image = undefined; // l'istantanea è un aiuto: se fallisce si prosegue senza
+      }
+      return { kind: 'result', content: `OK. Parti: ${partsText(next, ev.parts, env.setup)}\nAnalisi:\n${reportText(report)}`, image };
     }
     case 'consulta_catalogo': {
       const topics = Array.isArray(args.argomenti) ? args.argomenti.map(String) : undefined;

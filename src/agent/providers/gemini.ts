@@ -1,4 +1,4 @@
-import type { ApiResponse, ContentBlock, ServerTool, ToolDef } from '../client';
+import { toolResultText, type ApiResponse, type ContentBlock, type ServerTool, type ToolDef } from '../client';
 import { errorMessage, type Adapter } from './types';
 
 /* Gemini tramite generateContent.
@@ -44,7 +44,8 @@ function toTools(tools: (ToolDef | ServerTool)[] = []) {
 type Part =
   | { text: string }
   | { functionCall: { name: string; args: unknown; id?: string }; thoughtSignature?: string }
-  | { functionResponse: { name: string; id?: string; response: Record<string, unknown> } };
+  | { functionResponse: { name: string; id?: string; response: Record<string, unknown> } }
+  | { inlineData: { mimeType: string; data: string } };
 
 function toContents(messages: Parameters<Adapter['build']>[0]['messages']) {
   const names = new Map<string, string>();
@@ -62,7 +63,10 @@ function toContents(messages: Parameters<Adapter['build']>[0]['messages']) {
           if (b.signature) (p as { thoughtSignature?: string }).thoughtSignature = b.signature;
           parts.push(p);
         } else if (b.type === 'tool_result') {
-          parts.push({ functionResponse: { name: names.get(b.tool_use_id) ?? 'tool', id: b.tool_use_id, response: b.is_error ? { error: b.content } : { result: b.content } } });
+          const text = toolResultText(b.content);
+          parts.push({ functionResponse: { name: names.get(b.tool_use_id) ?? 'tool', id: b.tool_use_id, response: b.is_error ? { error: text } : { result: text } } });
+          // Immagini del controllo visivo: parti in linea subito dopo la risposta della funzione.
+          if (typeof b.content !== 'string') for (const p of b.content) if (p.type === 'image') parts.push({ inlineData: { mimeType: p.source.media_type, data: p.source.data } });
         }
       }
     if (parts.length) contents.push({ role, parts });

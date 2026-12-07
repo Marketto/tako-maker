@@ -96,6 +96,8 @@ export interface StylePrefs {
 /* ---------- Design DSL ---------- */
 
 interface NodeBase {
+  /** Scala (uniforme o per asse), applicata prima della rotazione: sfere → ellissoidi, uova, gocce. */
+  scale?: number | Vec3;
   /** Traslazione in mm. */
   at?: Vec3;
   /** Rotazione in gradi (X, Y, Z). */
@@ -106,7 +108,9 @@ export type ShapeNode =
   | (NodeBase & { op: 'box'; size: Vec3; radius?: number; center?: boolean })
   | (NodeBase & { op: 'cylinder'; h: number; r: number; r2?: number; radius?: number; center?: boolean; segments?: number })
   | (NodeBase & { op: 'sphere'; r: number })
-  | (NodeBase & { op: 'mesh'; ref: string; scale?: number })
+  | (NodeBase & { op: 'mesh'; ref: string })
+  /** Tubo morbido che passa per i punti (arti, tentacoli, code, manici): inviluppi di sfere consecutive. `r` uno per tutti o uno per punto (rastremato). */
+  | (NodeBase & { op: 'tube'; points: Vec3[]; r: number | number[] })
   | (NodeBase & { op: 'union' | 'difference' | 'intersection' | 'hull'; children: ShapeNode[] });
 
 /** Pulsante stampato già montato nel suo guscio: la meccanica la genera l'app. */

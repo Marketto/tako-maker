@@ -1,4 +1,4 @@
-import type { ApiResponse, ContentBlock, ServerTool, ToolDef } from '../client';
+import { toolResultText, type ApiResponse, type ContentBlock, type ServerTool, type ToolDef } from '../client';
 import { errorMessage, type Adapter } from './types';
 
 /* OpenAI tramite la Responses API (funzioni + ricerca web nella stessa richiesta).
@@ -9,6 +9,7 @@ import { errorMessage, type Adapter } from './types';
 
 type InputItem =
   | { role: 'user' | 'assistant'; content: string }
+  | { role: 'user'; content: { type: 'input_image'; image_url: string }[] }
   | { type: 'function_call'; call_id: string; name: string; arguments: string }
   | { type: 'function_call_output'; call_id: string; output: string };
 
@@ -22,7 +23,13 @@ function toInput(messages: Parameters<Adapter['build']>[0]['messages']): InputIt
     for (const b of m.content) {
       if (b.type === 'text' && b.text) out.push({ role: m.role, content: b.text });
       else if (b.type === 'tool_use') out.push({ type: 'function_call', call_id: b.id, name: b.name, arguments: JSON.stringify(b.input ?? {}) });
-      else if (b.type === 'tool_result') out.push({ type: 'function_call_output', call_id: b.tool_use_id, output: b.is_error ? `ERRORE: ${b.content}` : b.content });
+      else if (b.type === 'tool_result') {
+        const text = toolResultText(b.content);
+        out.push({ type: 'function_call_output', call_id: b.tool_use_id, output: b.is_error ? `ERRORE: ${text}` : text });
+        // Le immagini del risultato (controllo visivo) arrivano subito dopo, come messaggio dell'utente.
+        const images = typeof b.content === 'string' ? [] : b.content.filter((p) => p.type === 'image');
+        if (images.length) out.push({ role: 'user', content: images.map((p) => ({ type: 'input_image' as const, image_url: `data:${p.source.media_type};base64,${p.source.data}` })) });
+      }
     }
   }
   return out;
