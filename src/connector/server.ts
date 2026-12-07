@@ -6,6 +6,7 @@ import { SKILLS } from '../agent/skills';
 import systemMd from '../agent/prompts/system.md?raw';
 import dslMd from '../agent/prompts/dsl.md?raw';
 import { catalogText } from '../data/catalog';
+import { SNAPSHOT_NOTE } from '../core/render/snapshot';
 import { addTally, estimateTokens } from '../agent/budget';
 import { CODE_RE, MAX_NOTES, designKey, normalizeCode, update, type ConnectorReport, type ConnectorState, type ConnectorStore } from './state';
 
@@ -118,7 +119,12 @@ interface RpcRequest {
 
 const rpcResult = (id: RpcRequest['id'], result: unknown) => ({ jsonrpc: '2.0', id: id ?? null, result });
 const rpcError = (id: RpcRequest['id'], code: number, message: string) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
-const text = (t: string, isError = false) => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError: true } : {}) });
+type ContentItem = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
+const text = (t: string, isError = false): { content: ContentItem[]; isError?: boolean } => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError: true } : {}) });
+/** Testo e istantanea del modello: la chat lo vede e può correggerlo. */
+const withImage = (t: string, png: string) => ({ content: [{ type: 'text', text: `${t}\n\n${SNAPSHOT_NOTE}` } as ContentItem, { type: 'image', data: png, mimeType: 'image/png' } as ContentItem] });
+/** Token stimati di un'istantanea 768×768 per la chat. */
+const SNAPSHOT_TOKENS = 800;
 
 /** Gestisce un messaggio JSON-RPC (o un batch). Restituisce null per le sole notifiche. */
 export async function handleRpc(body: unknown, deps: ServerDeps): Promise<unknown | null> {
@@ -226,7 +232,7 @@ async function trackUsage(deps: ServerDeps, code: string, res: ToolText, args: J
         usage: addTally(s.usage, {
           calls: 1,
           // Ogni apertura è una conversazione nuova: la chat rilegge anche istruzioni e definizioni degli strumenti.
-          inputTokens: estimateTokens(res.content.map((c) => c.text).join('\n')) + (opened ? SETUP_TOKENS : 0),
+          inputTokens: estimateTokens(res.content.map((c) => (c.type === 'text' ? c.text : '')).join('\n')) + res.content.filter((c) => c.type === 'image').length * SNAPSHOT_TOKENS + (opened ? SETUP_TOKENS : 0),
           outputTokens: estimateTokens(JSON.stringify(args)),
         }),
       },
@@ -245,7 +251,7 @@ async function callTool(name: string, args: Json, deps: ServerDeps) {
   const out = await runConnectorTool(name, args, deps, code);
   if (out.missing) return text(MISSING, true);
   const calls = await trackUsage(deps, code, out.res, args, name === 'printopus_apri');
-  if (calls >= LONG_CHAT_CALLS && (calls - LONG_CHAT_CALLS) % 6 === 0) return { ...out.res, content: out.res.content.map((c, i) => (i === 0 ? { ...c, text: `${c.text}\n\n${longChat(code)}` } : c)) };
+  if (calls >= LONG_CHAT_CALLS && (calls - LONG_CHAT_CALLS) % 6 === 0) return { ...out.res, content: out.res.content.map((c, i) => (i === 0 && c.type === 'text' ? { ...c, text: `${c.text}\n\n${longChat(code)}` } : c)) };
   return out.res;
 }
 
@@ -265,7 +271,8 @@ async function afterChange(deps: ServerDeps, code: string, saved: ConnectorState
   if (!report) return text([head, `Modifica salvata (versione ${saved.v}): non ripeterla.`, noApp(deps, code)].join('\n'));
   if (report.errors.length)
     return text([head, `Modifica salvata (versione ${saved.v}), ma la geometria non è valida: ${report.errors.join(' | ')}`, 'Correggi con un’altra printopus_modifica.'].join('\n'));
-  return text([head, `OK. ${report.text}`, '', questionsText(report.questions), '', `Anteprima aggiornata nell’app: ${appLink(deps, code)}`].join('\n'));
+  const body = [head, `OK. ${report.text}`, '', questionsText(report.questions), '', `Anteprima aggiornata nell’app: ${appLink(deps, code)}`].join('\n');
+  return report.image ? withImage(body, report.image) : text(body);
 }
 
 /** Modello attuale, analisi (calcolata dall'app) e domande aperte. */
@@ -441,7 +448,8 @@ export async function apiReport(deps: ServerDeps, code: string, body: unknown): 
   const b = (body ?? {}) as Partial<ConnectorReport>;
   if (typeof b.key !== 'string' || typeof b.text !== 'string' || !Array.isArray(b.questions) || !Array.isArray(b.errors) || b.text.length > 60000)
     return { status: 400, body: { error: 'Analisi non valida' } };
-  const report: ConnectorReport = { key: b.key, text: b.text, questions: b.questions, errors: b.errors.map(String), at: nowOf(deps) };
+  const image = typeof b.image === 'string' && b.image.length < 400_000 && /^[A-Za-z0-9+/=]+$/.test(b.image) ? b.image : undefined;
+  const report: ConnectorReport = { key: b.key, text: b.text, questions: b.questions, errors: b.errors.map(String), image, at: nowOf(deps) };
   const r = await update<ApiOut>(deps.store, code, (cur) =>
     designKey(cur) === report.key ? { out: { status: 200, body: { ok: true } }, next: { ...cur, report } } : { out: { status: 409, body: { error: 'Modello cambiato' } } },
   );

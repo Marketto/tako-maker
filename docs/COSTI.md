@@ -30,6 +30,7 @@ OpenAI e Gemini usano la cache dei prompt in automatico: la struttura dei prompt
 8. **Cache delle ricerche** per 7 giorni in IndexedDB.
 9. **Cronologia corta**: solo gli ultimi 6 messaggi di testo; il design viaggia sempre aggiornato a parte.
 10. **Limiti duri**: massimo 6 iterazioni per messaggio, `max_tokens` per skill, tetto di spesa mensile.
+11. **Controllo visivo misurato**: l'immagine delle 4 viste è 768×768 (circa 800 token), al massimo 2 per messaggio e solo dopo una modifica riuscita. Si spegne nelle impostazioni.
 
 ## Ordini di grandezza (stime, variano con la complessità)
 

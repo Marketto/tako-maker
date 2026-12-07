@@ -22,7 +22,8 @@ export type CatalogTopic =
   | 'orientamento'
   | 'multimateriale'
   | 'slicer'
-  | 'diagnosi';
+  | 'diagnosi'
+  | 'giocattoli';
 
 export interface CatalogEntry {
   topic: CatalogTopic;
@@ -197,6 +198,23 @@ export const CATALOG: CatalogEntry[] = [
       'Proponi prima il rimedio più economico (impostazione dello slicer) e solo dopo modifiche al modello.',
       'Suggerisci un test rapido: un provino della sola zona modificata prima di ristampare il pezzo grande.',
       'Ragiona con i numeri (giochi, spessori, temperature) e cambia una cosa alla volta.',
+    ],
+  },
+  {
+    topic: 'giocattoli',
+    title: 'Giocattoli e personaggi con parti mobili',
+    rules: [
+      'Prima il gioco, poi la forma: decidi cosa fa il bambino (piega, scodinzola, annuisce, sbatte le ali, rotola, gira a scatti) e rendilo il centro del giocattolo. Il movimento deve vedersi e avere senso per il personaggio.',
+      'Un giocattolo snodato ha almeno 2–3 parti mobili. Un solo pezzo che gira piatto sul tavolo è un soprammobile, non un gioco.',
+      'Movimenti che funzionano: catena di segmenti con giunti `rotary` in serie (asse x o y = si piega su e giù; asse z = serpeggia sul tavolo), testa su perno, ali o pinne su cerniera, ruote su asse, pancia che gira a scatti.',
+      'Nascondi la meccanica: il perno sta dentro il corpo o nell’attaccatura (spalla, collo, base della coda) e il pezzo mobile esce dal corpo. Niente piastre, mozzi o perni a vista: è quello che fa sembrare il giocattolo un pezzo meccanico.',
+      'Volumi pieni e tondi: sfere, ellissoidi (`sphere` con `scale`), `tube` rastremati per arti, tentacoli e code, `hull` tra sfere. Niente lastre estruse (cilindri bassi o box piatti) per arti, pinne o tentacoli: sezione tonda o a goccia, più sottile verso la punta.',
+      'Proporzioni da personaggio: testa grande (circa metà dell’altezza), corpo tozzo, arti corti e grossi, piedi o base larghi.',
+      'Faccia: occhi scuri (nero o colore molto scuro) con un piccolo riflesso bianco in alto; a metà altezza della testa o poco sotto, distanti tra loro circa la larghezza di un occhio. Bocca piccola, guance tonde. Occhi colorati (viola, rosa) sembrano macchie.',
+      'Intarsi della faccia: `intersection` tra la forma dell’occhio e la testa allargata di 0,6 mm, così seguono la superficie; non spostarli sulla fronte o sul dorso.',
+      '3–4 colori: uno principale, uno per pancia e dettagli, uno scuro per gli occhi. Le parti mobili di un colore diverso fanno capire cosa si muove.',
+      'Appoggio: taglio piano di pochi mm sotto il corpo e baricentro basso. Prese tonde da 15–25 mm per manine; misura complessiva 70–120 mm per un giocattolo da tenere in mano.',
+      'Sotto i 3 anni: nessun pezzo che si può staccare deve entrare in un cilindro di 32 mm di diametro e 57 mm di altezza (pericolo di soffocamento). Usa giunti che non si sfilano e niente parti sottili sotto 2,4 mm.',
     ],
   },
 ];

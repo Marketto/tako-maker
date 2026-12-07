@@ -1,6 +1,7 @@
 import type { Manifold, ManifoldToplevel } from 'manifold-3d';
 import type { ShapeNode, Vec3 } from '../types';
 import { FILLET } from '../../data/guidelines';
+import { expandTube } from '../design/tube';
 
 /* Raccordi tra le forme di una parte: dove due forme si toccano (un cilindro su una base, un braccio
    che entra in un corpo) l'app riempie lo spigolo rientrante con un raccordo, così il pezzo non
@@ -21,7 +22,7 @@ interface Leaf {
   thick: number;
 }
 
-type Transform = Pick<ShapeNode, 'rot' | 'at'>;
+type Transform = Pick<ShapeNode, 'scale' | 'rot' | 'at'>;
 
 const CONVEX = new Set(['box', 'cylinder', 'sphere', 'hull']);
 
@@ -32,7 +33,7 @@ function thickness(n: ShapeNode): number {
     case 'cylinder':
       return Math.min(n.h, 2 * Math.min(n.r, n.r2 ?? n.r) || n.h);
     case 'sphere':
-      return 2 * n.r;
+      return 2 * n.r * (typeof n.scale === 'object' ? Math.min(...n.scale) : 1);
     default:
       return Infinity;
   }
@@ -43,6 +44,7 @@ function collect(ctx: FilletCtx, node: ShapeNode, build: (n: ShapeNode) => Manif
   const place = (m: Manifold) => {
     let out = m;
     for (const t of chain) {
+      if (t.scale !== undefined && t.scale !== 1) out = ctx.keep(out.scale(t.scale));
       if (t.rot) out = ctx.keep(out.rotate(t.rot));
       if (t.at) out = ctx.keep(out.translate(t.at));
     }
@@ -50,6 +52,10 @@ function collect(ctx: FilletCtx, node: ShapeNode, build: (n: ShapeNode) => Manif
   };
   if (subtractive) {
     holes.push(place(build(node)));
+    return;
+  }
+  if (node.op === 'tube') {
+    collect(ctx, expandTube(node), build, chain, subtractive, leaves, holes);
     return;
   }
   if (CONVEX.has(node.op)) {

@@ -49,7 +49,7 @@ in `skills/index.ts`, eventualmente una regola nel router e gli strumenti in `to
 |---|---|---|
 | `web_search` | server Anthropic | ricerca limitata ai domini dei repository di modelli, max 3 usi per richiesta |
 | `show_results` | browser | mostra le schede risultato; **termina il ciclo** senza un’altra chiamata |
-| `edit_design` | browser | applica operazioni DSL in modo atomico, calcola la geometria nel worker, risponde con ingombri e analisi compatta, oppure con un errore da correggere |
+| `edit_design` | browser | applica operazioni DSL in modo atomico, calcola la geometria nel worker, risponde con ingombri e analisi compatta (più l’istantanea del controllo visivo), oppure con un errore da correggere |
 | `cerca_misure` | server Anthropic | la stessa `web_search`, senza limiti di sito, per le schede tecniche di mobili e apparecchi su cui il modello si aggancia; max 2 usi per richiesta |
 | `ask_user` | browser | mette in pausa il ciclo e mostra una domanda con opzioni, oppure a risposta libera (`free_text`, es. misure): la risposta si scrive nel campo della chat. Anche senza `free_text`, il testo scritto in chat mentre c'è una domanda aperta vale come risposta |
 | `print_report` | browser | stime per strategia + avvisi |
@@ -70,6 +70,7 @@ non riceve foto: l'AI chiede le misure scritte.
 3. Ciclo fino a 6 iterazioni: risposta → esecuzione strumenti → `tool_result` → nuova chiamata.
 4. `ask_user` salva lo stato (messaggi + id della chiamata) e la UI riprende con `resumeAgent` quando l’utente risponde.
 5. `pause_turn` (ricerca web lunga) viene gestito proseguendo il ciclo.
+6. **Controllo visivo** (impostazione `visualCheck`, attiva di default): dopo un `edit_design` riuscito il `tool_result` contiene anche un PNG 768×768 con 4 viste del modello calcolato nei colori dei filamenti (`core/render/snapshot.ts`, rasterizzatore software senza WebGL) e l'invito a correggersi se il risultato è brutto o diverso dalla richiesta. Al massimo 2 immagini per messaggio (`LIMITS.maxSnapshots`); la seconda chiede di concludere. Con OpenAI l'immagine segue come messaggio dell'utente, con Gemini come parte `inlineData`. Nel connettore l'app aggiunge l'istantanea all'analisi che manda al server, e `printopus_modifica` la restituisce alla chat come contenuto immagine MCP. Nel copia e incolla non c'è.
 
 ## Domande che NON passano dall’AI
 

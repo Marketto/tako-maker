@@ -131,6 +131,9 @@ export function SettingsDialog({ onClose, onEditSetup, onFilaments }: { onClose:
           <SeaSwitch checked={settings.smartRouting} onChange={(e) => store.setSettings({ smartRouting: e.target.checked })}>
             {t('Se non è chiaro cosa vuoi, lascia decidere al modello veloce quale assistente usare')}
           </SeaSwitch>
+          <SeaSwitch checked={settings.visualCheck} onChange={(e) => store.setSettings({ visualCheck: e.target.checked })}>
+            {t('Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)')}
+          </SeaSwitch>
           <SeaSwitch checked={settings.searchFirst} onChange={(e) => store.setSettings({ searchFirst: e.target.checked })}>
             {t('Per un nuovo modello cerca prima online modelli gratuiti')}
           </SeaSwitch>

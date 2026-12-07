@@ -34,7 +34,8 @@ export class DesignError extends Error {}
 
 const HANDS: HandSize[] = ['man', 'woman', 'teen', 'child', 'toddler'];
 
-const SHAPE_OPS = new Set(['box', 'cylinder', 'sphere', 'mesh', 'union', 'difference', 'intersection', 'hull']);
+const SHAPE_OPS = new Set(['box', 'cylinder', 'sphere', 'tube', 'mesh', 'union', 'difference', 'intersection', 'hull']);
+const MAX_TUBE_POINTS = 24;
 
 function isVec3(v: unknown): v is Vec3 {
   return Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
@@ -53,6 +54,10 @@ export function validateShape(node: ShapeNode, depth = 0): number {
   if (!SHAPE_OPS.has(node.op)) throw new DesignError(`Operazione forma sconosciuta: ${String((node as { op: unknown }).op)}`);
   if (node.at !== undefined && !isVec3(node.at)) throw new DesignError('"at" deve essere [x,y,z]');
   if (node.rot !== undefined && !isVec3(node.rot)) throw new DesignError('"rot" deve essere [x,y,z]');
+  if (node.scale !== undefined) {
+    const s = typeof node.scale === 'number' ? [node.scale] : isVec3(node.scale) ? node.scale : null;
+    if (!s || s.some((k) => !(k >= 0.05 && k <= 20))) throw new DesignError('"scale" deve essere un numero o [x,y,z] tra 0,05 e 20');
+  }
   switch (node.op) {
     case 'box':
       if (!isVec3(node.size)) throw new DesignError('box.size deve essere [x,y,z]');
@@ -68,6 +73,14 @@ export function validateShape(node: ShapeNode, depth = 0): number {
     case 'sphere':
       checkDim(node.r, 'sphere.r');
       return 1;
+    case 'tube': {
+      if (!Array.isArray(node.points) || node.points.length < 2 || node.points.length > MAX_TUBE_POINTS || !node.points.every(isVec3))
+        throw new DesignError(`tube.points: da 2 a ${MAX_TUBE_POINTS} punti [x,y,z]`);
+      const rs = Array.isArray(node.r) ? node.r : [node.r];
+      if (Array.isArray(node.r) && node.r.length !== node.points.length) throw new DesignError('tube.r: un raggio per punto, oppure un solo raggio');
+      rs.forEach((r, i) => checkDim(r, `tube.r[${i}]`));
+      return node.points.length;
+    }
     case 'mesh':
       if (typeof node.ref !== 'string' || !node.ref) throw new DesignError('mesh.ref mancante');
       return 1;

@@ -54,6 +54,7 @@ export const SYNCED_SETTINGS = [
   'monthlyCapUsd',
   'economy',
   'smartRouting',
+  'visualCheck',
   'searchFirst',
   'rememberKey',
   'musicOn',

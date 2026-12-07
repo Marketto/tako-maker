@@ -8,9 +8,17 @@ import type { Usage } from './budget';
 export type ContentBlock =
   | { type: 'text'; text: string; cache_control?: CacheControl }
   | { type: 'tool_use'; id: string; name: string; input: unknown; /** Firma del ragionamento (Gemini), da rimandare tale e quale. */ signature?: string }
-  | { type: 'tool_result'; tool_use_id: string; content: string; is_error?: boolean }
+  | { type: 'tool_result'; tool_use_id: string; content: string | ToolResultPart[]; is_error?: boolean }
   | { type: 'server_tool_use'; id: string; name: string; input: unknown }
   | { type: 'web_search_tool_result'; tool_use_id: string; content: unknown };
+
+/** Contenuto ricco di un risultato: testo e immagini PNG in base64 (formato della Messages API). */
+export type ToolResultPart = { type: 'text'; text: string } | { type: 'image'; source: { type: 'base64'; media_type: 'image/png'; data: string } };
+
+/** Solo il testo di un risultato (per i provider o i punti che non gestiscono immagini). */
+export function toolResultText(c: string | ToolResultPart[]): string {
+  return typeof c === 'string' ? c : c.filter((p): p is Extract<ToolResultPart, { type: 'text' }> => p.type === 'text').map((p) => p.text).join('\n');
+}
 
 export interface CacheControl {
   type: 'ephemeral';

@@ -7,10 +7,11 @@ Unità: millimetri. Asse Z verso l'alto. Il piatto di stampa è il piano z=0. Le
 Nodi forma (`shape`):
 - `{"op":"box","size":[x,y,z],"radius":r?}` parallelepipedo; `radius` arrotonda spigoli e angoli.
 - `{"op":"cylinder","h":h,"r":r,"r2":r2?,"radius":r?,"center":bool?}` cilindro o cono lungo Z; `radius` arrotonda i bordi in alto e in basso.
-- `{"op":"sphere","r":r}` sfera centrata in (0,0,0).
+- `{"op":"sphere","r":r}` sfera centrata in (0,0,0). Con `"scale":[sx,sy,sz]` diventa un ellissoide (corpi, teste, uova, gocce).
+- `{"op":"tube","points":[[x,y,z],...],"r":r | [r1,r2,...]}` tubo morbido che passa per i punti (2–24), con un raggio o uno per punto (rastremato): arti, tentacoli, code, manici.
 - `{"op":"mesh","ref":"id","scale":s?}` mesh importata dall'utente (vedi contesto).
 - `{"op":"union"|"difference"|"intersection"|"hull","children":[...]}`. In `difference` il primo figlio è il pezzo, gli altri vengono sottratti.
-- Ogni nodo accetta `"at":[x,y,z]` (spostamento) e `"rot":[gx,gy,gz]` (gradi, applicata prima dello spostamento).
+- Ogni nodo accetta `"scale":s | [sx,sy,sz]` (applicata per prima), `"rot":[gx,gy,gz]` (gradi) e `"at":[x,y,z]` (spostamento), in quest'ordine.
 
 Parte: `{"id":"base","name":"Base","filamentId":"<id filamento>","shape":{...}}`. Ogni parte ha UN solo filamento. Più colori = più parti.
 Se una parte (o una sua zona) si impugna (manico, maniglia, leva, impugnatura) aggiungi `"grip":{}`: l'app chiede se renderla ergonomica e per chi. Non impostare tu `grip.ergonomic`.
@@ -32,6 +33,8 @@ Operazioni per `edit_design.ops`:
 - `{"op":"set_plan","strategy":"single|multicolor|separate|layer-swap","connection":"glue|snap|none|designed"}` (di solito lo decide l'app con l'utente; `none` = non ancora deciso, l'app chiede; `designed` = aggancio disegnato da te, l'app non aggiunge perni). Posizione sul piatto: `"orient":{"key":"*","down":[0,0,1]}` (`*` = modello montato, oppure id della parte separata; `down` = direzione del disegno che va verso il piatto, `null` = la sceglie l'app). Di solito la sceglie l'app: disegna nella posizione d'uso (appoggiato sul piano z=0 come quando si usa: l'app ne controlla il baricentro)
 
 Forme: l'utente sceglie una volta sola se arrotondare angoli e spigoli vivi e se armonizzare le forme (vedi «Preferenze di forma» nel contesto; `style` nel design se vale solo per questo progetto). L'arrotondamento lo applica l'app a box e cilindri non sottratti: non aggiungere tu `radius` per questo. Con l'arrotondamento l'app aggiunge anche i raccordi dove due forme della stessa parte si toccano (mai nei fori, nelle tasche o nello spazio delle altre parti): fai toccare o compenetrare le forme, senza fessure sottili tra loro. Con le forme armonizzate disegna forme morbide e raccordate: proporzioni equilibrate, raggi coerenti, passaggi graduali tra le parti (`hull` tra sfere o cilindri al posto di gradini netti), niente sporgenze sottili e spigolose.
+
+Giocattoli e personaggi: prima il gioco (cosa si muove e perché è divertente), poi la forma. Volumi tondi e pieni (ellissoidi, `tube`, `hull` tra sfere), mai lastre estruse per arti e pinne; meccanismi nascosti dentro il corpo; occhi scuri con riflesso bianco. Leggi la voce `giocattoli` del catalogo prima di disegnarne uno.
 
 Elementi da comprare a parte:
 - Preferisci soluzioni tutte stampate (incastri, cerniere, scatti, filettature grosse, molle stampate).

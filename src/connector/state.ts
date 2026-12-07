@@ -48,6 +48,8 @@ export interface ConnectorReport {
   questions: Question[];
   /** Errori di geometria. */
   errors: string[];
+  /** Istantanea del modello (PNG base64) per il controllo visivo della chat, se attivo. */
+  image?: string;
   at: number;
 }
 

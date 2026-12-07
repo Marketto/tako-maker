@@ -1,5 +1,6 @@
 import type { ManifoldToplevel, Manifold } from 'manifold-3d';
 import type { ButtonSpec, Design, Joint, Part, RotaryPrint, ShapeNode, Tolerances, Vec3 } from '../types';
+import { expandTube } from '../design/tube';
 import { jointPrint, pairKey, printedTogether, type JointModes } from '../design/links';
 import { ARCH_SAG_MM, BASE_TOLERANCES, PIN_DETENT, ROTARY_SNAP, ROTARY_SNAP_EXTRA_SUPPORT_G } from '../../data/guidelines';
 import { msg } from '../../i18n';
@@ -255,6 +256,10 @@ export function overhangBeyond(s: BodyStats, deg: number, bridgeMm = 0): number 
 export const TOL: Tolerances = BASE_TOLERANCES;
 
 const SEG = 32;
+/** Segmenti delle forme tonde disegnate: lato di circa 1,6 mm, così sfere e cilindri grandi non escono a faccette. */
+export function segmentsFor(r: number): number {
+  return Math.min(96, Math.max(SEG, Math.round((2 * Math.PI * r) / 1.6 / 4) * 4));
+}
 
 class Ctx {
   created: { delete(): void }[] = [];
@@ -326,17 +331,18 @@ function build(ctx: Ctx, node: ShapeNode): Manifold {
       break;
     case 'cylinder':
       m = node.radius
-        ? roundedCylinder(ctx, node.h, node.r, node.r2 ?? node.r, node.radius, node.segments ?? SEG, !!node.center)
-        : ctx.keep(Manifold.cylinder(node.h, node.r, node.r2 ?? node.r, node.segments ?? SEG, !!node.center));
+        ? roundedCylinder(ctx, node.h, node.r, node.r2 ?? node.r, node.radius, node.segments ?? segmentsFor(Math.max(node.r, node.r2 ?? node.r)), !!node.center)
+        : ctx.keep(Manifold.cylinder(node.h, node.r, node.r2 ?? node.r, node.segments ?? segmentsFor(Math.max(node.r, node.r2 ?? node.r)), !!node.center));
       break;
     case 'sphere':
-      m = ctx.keep(Manifold.sphere(node.r, SEG));
+      m = ctx.keep(Manifold.sphere(node.r, segmentsFor(node.r)));
       break;
+    case 'tube':
+      return build(ctx, expandTube(node));
     case 'mesh': {
       const raw = ctx.meshes[node.ref];
       if (!raw) throw new Error(`Mesh importata "${node.ref}" non trovata`);
       m = meshToManifold(ctx, raw);
-      if (node.scale && node.scale !== 1) m = ctx.keep(m.scale(node.scale));
       break;
     }
     case 'union':
@@ -352,10 +358,12 @@ function build(ctx: Ctx, node: ShapeNode): Manifold {
       m = ctx.keep(Manifold.hull(node.children.map((c) => build(ctx, c))));
       break;
   }
+  if (node.scale !== undefined && node.scale !== 1) m = ctx.keep(m.scale(node.scale));
   if (node.rot) m = ctx.keep(m.rotate(node.rot));
   if (node.at) m = ctx.keep(m.translate(node.at));
   return m;
 }
+
 
 /* ---------- Cerniere e scatti generati automaticamente ---------- */
 
@@ -1220,11 +1228,12 @@ function positionsOnly(vp: Float32Array, numProp: number, tri: Uint32Array): Raw
 /** Applica scala/rotazione/traslazione a una mesh grezza (per mesh non-manifold). */
 function transformRaw(raw: RawMesh, node: ShapeNode): RawMesh {
   const pos = new Float32Array(raw.positions);
-  const s = node.op === 'mesh' && node.scale ? node.scale : 1;
+  const sc = node.scale ?? 1;
+  const [sx, sy, sz] = typeof sc === 'number' ? [sc, sc, sc] : sc;
   const [rx, ry, rz] = (node.rot ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180);
   const [tx, ty, tz] = node.at ?? [0, 0, 0];
   for (let i = 0; i < pos.length; i += 3) {
-    let x = pos[i] * s, y = pos[i + 1] * s, z = pos[i + 2] * s;
+    let x = pos[i] * sx, y = pos[i + 1] * sy, z = pos[i + 2] * sz;
     [y, z] = [y * Math.cos(rx) - z * Math.sin(rx), y * Math.sin(rx) + z * Math.cos(rx)];
     [x, z] = [x * Math.cos(ry) + z * Math.sin(ry), -x * Math.sin(ry) + z * Math.cos(ry)];
     [x, y] = [x * Math.cos(rz) - y * Math.sin(rz), x * Math.sin(rz) + y * Math.cos(rz)];
