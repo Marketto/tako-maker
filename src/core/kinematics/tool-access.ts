@@ -122,3 +122,67 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   }
   return {status:'reach-clear',samples:samples+1,note:'È stato verificato soltanto il corridoio d’inserimento approssimato con AABB; apertura, presa e traiettoria di estrazione non sono certificate.'};
 }
+
+
+export interface SupportExtractionInput {
+  /** Ingombro AABB del supporto da estrarre, nella posa iniziale. */
+  support: Aabb;
+  /** Direzione di inserimento della pinza: l'estrazione avviene nel verso opposto. */
+  approach: Vec3;
+  /** Ostacoli fissi; non includere il supporto da estrarre. */
+  obstacles: Aabb[];
+  /** Distanza necessaria per portare il supporto fuori dal vano (mm). */
+  extractionDistanceMm: number;
+  clearanceMm?: number;
+  sampleStepMm?: number;
+  /** Numero massimo di campioni per rispettare il budget. */
+  maxSamples?: number;
+}
+export type SupportExtractionResult =
+  | { status: 'invalid'; reason: string }
+  | { status: 'blocked'; atMm: number; obstacleIndex: number }
+  | { status: 'not-verified'; reason: string }
+  | { status: 'path-clear'; samples: number; note: string };
+
+/**
+ * Pre-screening AABB della traiettoria del supporto mentre viene tirato fuori.
+ * Non simula deformazione, presa della pinza, rotazione del pezzo o collisioni mesh.
+ * Un esito path-clear è quindi soltanto un corridoio AABB libero, non una garanzia fisica.
+ */
+export function checkSupportExtraction(input: SupportExtractionInput): SupportExtractionResult {
+  const {support, approach, obstacles}=input;
+  if(!validBox(support) || !obstacles.every(validBox))
+    return {status:'invalid',reason:'AABB del supporto o degli ostacoli non valido'};
+  const length=norm(approach);
+  if(!Number.isFinite(length) || Math.abs(length-1)>1e-3)
+    return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
+  if(!finitePositive(input.extractionDistanceMm))
+    return {status:'invalid',reason:'Distanza di estrazione non valida'};
+  const step=input.sampleStepMm ?? 1;
+  const pad=input.clearanceMm ?? 0.3;
+  const maxSamples=input.maxSamples ?? 512;
+  if(!finitePositive(step) || !Number.isFinite(pad) || pad<0 || !Number.isInteger(maxSamples) || maxSamples<2)
+    return {status:'invalid',reason:'Passo, gioco o budget non validi'};
+  const samples=Math.ceil(input.extractionDistanceMm/step)+1;
+  if(samples>maxSamples)
+    return {status:'not-verified',reason:'Budget di campionamento insufficiente: percorso non verificato'};
+  // Dilata l'AABB del supporto di metà passo in ogni asse percorso: evita di saltare
+  // ostacoli sottili tra campioni consecutivi anche con un'estrazione obliqua.
+  const halfStep=[Math.abs(approach[0])*step/2,Math.abs(approach[1])*step/2,Math.abs(approach[2])*step/2];
+  for(let i=0;i<samples;i++) {
+    const distance=Math.min(i*step,input.extractionDistanceMm);
+    const shift=-distance;
+    const min:Vec3=[0,1,2].map(k=>support.min[k]+approach[k]*shift-halfStep[k]-pad) as unknown as Vec3;
+    const max:Vec3=[0,1,2].map(k=>support.max[k]+approach[k]*shift+halfStep[k]+pad) as unknown as Vec3;
+    for(let j=0;j<obstacles.length;j++) {
+      const box=obstacles[j];
+      const intersects=[0,1,2].every(k=>min[k]<=box.max[k] && box.min[k]<=max[k]);
+      if(intersects) return {status:'blocked',atMm:distance,obstacleIndex:j};
+    }
+  }
+  return {
+    status:'path-clear',
+    samples,
+    note:'Solo la traiettoria traslazionale AABB del supporto è libera. Presa, rotazione, mesh reali e comportamento della pinza non sono verificati.',
+  };
+}
