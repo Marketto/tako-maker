@@ -55,23 +55,17 @@ function obbIntersectsAabb(center: Vec3, axes: [Vec3,Vec3,Vec3], half: Vec3, box
   const bc: Vec3 = [(box.min[0]+box.max[0])/2,(box.min[1]+box.max[1])/2,(box.min[2]+box.max[2])/2];
   const bh: Vec3 = [(box.max[0]-box.min[0])/2+pad,(box.max[1]-box.min[1])/2+pad,(box.max[2]-box.min[2])/2+pad];
   const world: Vec3[] = [[1,0,0],[0,1,0],[0,0,1]];
-  const R = world.map(w => axes.map(a => dot(w,a)));
-  const Abs = R.map(row => row.map(v => Math.abs(v)+1e-9));
-  const tWorld = sub(bc,center);
-  const t = axes.map(a => dot(tWorld,a));
-  for(let i=0;i<3;i++) {
-    const ra=half[i], rb=bh[0]*Abs[0][i]+bh[1]*Abs[1][i]+bh[2]*Abs[2][i];
-    if(Math.abs(t[i])>ra+rb) return false;
-  }
-  for(let i=0;i<3;i++) {
-    const ra=half[0]*Abs[i][0]+half[1]*Abs[i][1]+half[2]*Abs[i][2], rb=bh[i];
-    if(Math.abs(tWorld[i])>ra+rb) return false;
-  }
-  for(let i=0;i<3;i++) for(let j=0;j<3;j++) {
-    const ra=half[(i+1)%3]*Abs[j][(i+2)%3]+half[(i+2)%3]*Abs[j][(i+1)%3];
-    const rb=bh[(j+1)%3]*Abs[(i+2)%3][(j+1)%3]+bh[(j+2)%3]*Abs[(i+1)%3][(j+2)%3];
-    const v=Math.abs(t[(i+2)%3]*R[j][(i+1)%3]-t[(i+1)%3]*R[j][(i+2)%3]);
-    if(v>ra+rb) return false;
+  const delta=sub(bc,center);
+  const cross=(a:Vec3,b:Vec3):Vec3=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const candidates: Vec3[]=[...world,...axes];
+  for(const a of world) for(const b of axes) candidates.push(cross(a,b));
+  for(const axis of candidates) {
+    const n=norm(axis);
+    if(n<1e-10) continue;
+    const u:Vec3=[axis[0]/n,axis[1]/n,axis[2]/n];
+    const ra=half[0]*Math.abs(dot(u,axes[0]))+half[1]*Math.abs(dot(u,axes[1]))+half[2]*Math.abs(dot(u,axes[2]));
+    const rb=bh[0]*Math.abs(u[0])+bh[1]*Math.abs(u[1])+bh[2]*Math.abs(u[2]);
+    if(Math.abs(dot(delta,u))>ra+rb) return false;
   }
   return true;
 }
