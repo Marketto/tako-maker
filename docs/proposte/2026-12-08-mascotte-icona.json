@@ -1,0 +1,356 @@
+{
+  "id": "printopus-2026-12-08-mascotte-icona",
+  "titolo": "Takotta e icona: revisione con app-forge (R01–R04)",
+  "app": "Printopus",
+  "contesto": "Obiettivo: controllare mascotte, icona dell'app e icone dell'interfaccia rispetto alle regole R01–R04 di app-forge e proporre le correzioni da scegliere. Analisi: controllo automatico (controlla-app: mancano kit/stati, interazioni R02, font di icone R03) più verifica a mano su takotta.py, sprites, MascotDock e sull'app compilata (Chrome, 390 px). Trovato: 1) un tentacolo davanti non si vede, perché due tentacoli usano lo stesso id SVG (tc5p): restano solo le sue ventose che galleggiano tra le gambe; 2) icona: l'ombra a terra della mascotte finisce dentro il filtro di rifinitura e diventa una macchia squadrata sotto i piedi; Takotta occupa circa il 63% dell'altezza (regola ~82%) e gli occhi sono al 41% della larghezza invece che al centro; la bobina, vista di lato, a 48 px sembra un rotolo chiaro; 3) favicon e logo dell'intestazione usano l'icona intera a 16–28 px: illeggibile, manca la versione mini; 4) 5 espressioni su 8 (mancano stupita, dorme, triste, innamorata); 5) al tocco salta e parla, ma non segue il dito, non si lascia accarezzare né abbracciare e non si addormenta; 6) le icone dell'interfaccia sono caratteri ed emoji (⚙ ✕ × 🗑 🌐 ⚠ ↗ ☕) che cambiano da telefono a telefono, la × di Chiudi è minuscola e solo la nota della musica è un disegno. Le scelte su oggetto e sfondo dell'icona si combinano. Revisione: fatta da me rileggendo le proposte (nessun revisore separato disponibile in questa sessione): contrasto contorno/sfondo ≥ 3:1 in tutti gli sfondi chiari proposti, accessorio mai sopra occhi e bocca, maskable dentro la zona sicura; tolta l'idea di uno sfondo blu notte come il fondale dell'app perché il contorno scuro non si staccherebbe. Tutte le immagini sono disegni veri generati da una copia di takotta.py in /tmp: nessun file dell'app è stato toccato.",
+  "colori": {
+    "chiaro": {
+      "--bg": "#fbf7ff",
+      "--card": "#ffffff",
+      "--ink": "#2d1b4e",
+      "--muted": "#6c5b8c",
+      "--line": "#e2d6f7",
+      "--accent": "#6a3fd8",
+      "--on": "#ffffff",
+      "--soft": "#ece4ff"
+    },
+    "scuro": {
+      "--bg": "#18112b",
+      "--card": "#221a3a",
+      "--ink": "#f3edff",
+      "--muted": "#b6a8d6",
+      "--line": "#3a2e5c",
+      "--accent": "#b49bff",
+      "--on": "#1b1233",
+      "--soft": "#33285a"
+    }
+  },
+  "proposte": [
+    {
+      "id": "P1",
+      "titolo": "Il tentacolo che manca",
+      "descrizione": "In takotta.py il tentacolo davanti n. 5 e quello dietro n. 5 hanno lo stesso id, così il browser disegna due volte quello dietro: davanti resta un buco con tre ventose sospese. Vale per l'app e per l'icona.",
+      "regole": [
+        "R01"
+      ],
+      "lavoro": "piccolo",
+      "dispositivo": "pc",
+      "pro": [
+        "Takotta torna ad avere otto tentacoli",
+        "Spariscono i puntini sospesi tra le gambe",
+        "Correzione di una riga in takotta.py, poi si rigenera"
+      ],
+      "contro": [
+        "Il nuovo tentacolo davanti ha la punta arancione: un colore in più in basso"
+      ],
+      "prima": {
+        "img": "2026-12-08-mascotte-icona/tentacoli-prima.webp",
+        "alt": "Takotta oggi: tre ventose galleggiano tra i tentacoli centrali"
+      },
+      "varianti": [
+        {
+          "id": "A",
+          "titolo": "Otto tentacoli, come previsto",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/tentacoli-A.webp",
+            "alt": "Takotta con il tentacolo centrale destro al suo posto"
+          }
+        },
+        {
+          "id": "B",
+          "titolo": "Sette tentacoli, solo senza ventose sospese",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/tentacoli-B.webp",
+            "alt": "Takotta come oggi ma senza le ventose che galleggiano"
+          }
+        }
+      ],
+      "esito": "si",
+      "variante": "A"
+    },
+    {
+      "id": "P2",
+      "titolo": "Icona: Takotta più grande, centrata e senza macchie",
+      "descrizione": "Ricomposta sul modello Ottoteca: sagoma all'82% dell'altezza, occhi al centro, ombra a terra fuori dal filtro (sparisce la macchia squadrata). Si sceglie anche l'oggetto che racconta l'app. Qui sullo sfondo attuale.",
+      "regole": [
+        "R04"
+      ],
+      "lavoro": "medio",
+      "dispositivo": "pc",
+      "pro": [
+        "Più leggibile a 48 px",
+        "Niente macchia scura sotto i piedi",
+        "Bobina vista di 3/4 con le finestrelle: si capisce che è filamento"
+      ],
+      "contro": [
+        "Va rifatta l'icona composta in tools/mascot/icona-app/ (scelta solo stamattina)"
+      ],
+      "prima": {
+        "img": "2026-12-08-mascotte-icona/icona-prima.webp",
+        "alt": "Icona attuale a 230, 96, 48 e 32 px e maskable"
+      },
+      "varianti": [
+        {
+          "id": "A",
+          "titolo": "Bobina alzata in un tentacolo",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/icona-A-bobina.webp",
+            "alt": "Takotta che solleva una bobina rosa sopra la spalla destra"
+          }
+        },
+        {
+          "id": "B",
+          "titolo": "Bobina in testa, come nell'app",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/icona-B-cappello.webp",
+            "alt": "Takotta con la bobina appoggiata sulla testa come un cappellino"
+          }
+        },
+        {
+          "id": "C",
+          "titolo": "Senza oggetto, Takotta più grande",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/icona-C-niente.webp",
+            "alt": "Takotta da sola, con il fiocco sul tentacolo alzato"
+          }
+        }
+      ],
+      "esito": "si",
+      "variante": "B"
+    },
+    {
+      "id": "P3",
+      "titolo": "Icona: sfondo",
+      "descrizione": "Lo sfondo che fa risaltare di più il lilla di Takotta. Le immagini usano la bobina alzata (P2-A), ma lo sfondo vale con qualsiasi oggetto.",
+      "regole": [
+        "R04"
+      ],
+      "lavoro": "piccolo",
+      "dispositivo": "pc",
+      "facoltativa": true,
+      "pro": [
+        "Mare chiaro: richiama il fondale dell'app",
+        "Limone: il colore opposto al lilla, si nota di più tra le altre app"
+      ],
+      "contro": [
+        "Cambiare sfondo cambia il colore con cui l'app si riconosce sul telefono"
+      ],
+      "prima": {
+        "img": "2026-12-08-mascotte-icona/icona-prima.webp",
+        "alt": "Icona attuale con gradiente pesca, lime e menta"
+      },
+      "varianti": [
+        {
+          "id": "A",
+          "titolo": "Gradiente pastello attuale",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/icona-A-bobina.webp",
+            "alt": "Gradiente pesca, lime e menta"
+          }
+        },
+        {
+          "id": "B",
+          "titolo": "Mare chiaro con raggi e bolle",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/sfondo-B-mare.webp",
+            "alt": "Azzurro acqua con raggi di luce e bollicine"
+          }
+        },
+        {
+          "id": "C",
+          "titolo": "Limone con strati di stampa",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/sfondo-C-limone.webp",
+            "alt": "Giallo limone con strisce colorate in basso, come un pezzo stampato"
+          }
+        }
+      ],
+      "esito": "si",
+      "variante": "B"
+    },
+    {
+      "id": "P4",
+      "titolo": "Versione mini per favicon e intestazione",
+      "descrizione": "Oggi la scheda del browser e il logo in alto usano l'icona intera a 16–28 px: Takotta diventa un puntino. La mini mostra solo la testa con contorno spesso (R01: versione mini per 48 px).",
+      "regole": [
+        "R01",
+        "R04"
+      ],
+      "lavoro": "piccolo",
+      "dispositivo": "pc",
+      "pro": [
+        "Viso riconoscibile anche a 16 px",
+        "Un file SVG leggero per la favicon"
+      ],
+      "contro": [
+        "Un file in più da generare in takotta.py"
+      ],
+      "prima": {
+        "img": "2026-12-08-mascotte-icona/mini-prima.webp",
+        "alt": "Icona intera a 64, 32 e 16 px, nella scheda del browser e nell'intestazione"
+      },
+      "varianti": [
+        {
+          "id": "A",
+          "titolo": "Testa con bobina, su tessera",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/mini-A.webp",
+            "alt": "Testa di Takotta con la bobina su sfondo pastello"
+          }
+        },
+        {
+          "id": "B",
+          "titolo": "Solo testa, su tessera",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/mini-B.webp",
+            "alt": "Testa di Takotta su sfondo pastello"
+          }
+        },
+        {
+          "id": "C",
+          "titolo": "Testa con bobina, trasparente",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/mini-C.webp",
+            "alt": "Testa di Takotta con la bobina senza sfondo"
+          }
+        }
+      ],
+      "esito": "si",
+      "variante": "A"
+    },
+    {
+      "id": "P5",
+      "titolo": "Quattro espressioni nuove",
+      "descrizione": "R01 chiede 8 stati; Takotta ne ha 5. Aggiungo stupita, dorme, triste e innamorata, nello stesso disegno (cambia solo il viso).",
+      "regole": [
+        "R01"
+      ],
+      "lavoro": "medio",
+      "dispositivo": "pc",
+      "pro": [
+        "Reazioni più chiare: errore (triste), file pronto (stupita), carezza (innamorata), pausa lunga (dorme)",
+        "Nessun disegno nuovo del corpo"
+      ],
+      "contro": [
+        "Il tipo Mood cresce: va aggiornato MascotDock"
+      ],
+      "prima": {
+        "img": "2026-12-08-mascotte-icona/espressioni-prima.webp",
+        "alt": "Le 5 espressioni attuali, poi 96 e 48 px, su chiaro e scuro"
+      },
+      "varianti": [
+        {
+          "id": "A",
+          "titolo": "Classica (sopracciglia, Zzz, lacrima, occhi a cuore)",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/espressioni-A.webp",
+            "alt": "Le 5 espressioni attuali più stupita, dorme con Zzz, triste con lacrima, innamorata con occhi a cuore"
+          }
+        },
+        {
+          "id": "B",
+          "titolo": "Manga anni '90 (occhi a stella, bolla dal naso, occhi lucidi, cuoricini)",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/espressioni-B.webp",
+            "alt": "Stupita con occhi a stella, dorme con bolla dal naso, triste con occhi lucidi, innamorata con cuoricini intorno"
+          }
+        }
+      ],
+      "esito": "si",
+      "variante": "A"
+    },
+    {
+      "id": "P6",
+      "titolo": "Takotta più viva al tocco",
+      "descrizione": "Oggi al tocco salta e dice una frase; da ferma parla dopo 90 s. R02 chiede anche sguardo che segue il dito, carezza, abbraccio, frase dopo 45 s e sonno dopo 2 minuti. Le varianti cambiano solo gli effetti.",
+      "regole": [
+        "R02",
+        "R09"
+      ],
+      "lavoro": "medio",
+      "dispositivo": "pc",
+      "pro": [
+        "Interazioni come nelle altre app (Ottoteca, Hari Hari)",
+        "Con «riduci movimento» resta ferma ma parla"
+      ],
+      "contro": [
+        "Frasi nuove (carezza, abbraccio, sonno) da tradurre in tutte le lingue"
+      ],
+      "prima": {
+        "testo": "Tocco: salto e frase. Fermo da 90 s: frase. Niente sguardo che segue il dito, carezza, abbraccio o sonno."
+      },
+      "varianti": [
+        {
+          "id": "A",
+          "titolo": "Cuori e coriandoli",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/gesti-A.webp",
+            "alt": "Cinque momenti: sguardo, carezza con cuori, abbraccio con coriandoli, frase dopo 45 s, sonno"
+          }
+        },
+        {
+          "id": "B",
+          "titolo": "Bolle e stelline, come il fondale",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/gesti-B.webp",
+            "alt": "Gli stessi cinque momenti con bolle e stelline"
+          }
+        }
+      ],
+      "esito": "si",
+      "variante": "B"
+    },
+    {
+      "id": "P7",
+      "titolo": "Icone dell'interfaccia disegnate",
+      "descrizione": "Al posto di caratteri ed emoji, un set di icone con simboli standard nello stile della nota della musica (tratti tondi). In alto il set, sotto l'app vera con impostazioni e chiudi cambiati.",
+      "regole": [
+        "R03",
+        "R09"
+      ],
+      "lavoro": "medio",
+      "dispositivo": "pc",
+      "pro": [
+        "Uguali su ogni telefono",
+        "La X di Chiudi diventa ben visibile",
+        "Pronto un simbolo per Condividi"
+      ],
+      "contro": [
+        "Tocca molti pulsanti: va controllato il layout a 390 px",
+        "Le icone sono SVG in linea (o un font generato): da decidere quando si realizza"
+      ],
+      "prima": {
+        "img": "2026-12-08-mascotte-icona/icone-prima.webp",
+        "alt": "Caratteri attuali: ingranaggio, x, cestino, globo, triangolo, freccia, tazza; sotto l'app con ingranaggio e x minuscola"
+      },
+      "varianti": [
+        {
+          "id": "A",
+          "titolo": "Tratto tondo",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/icone-A.webp",
+            "alt": "Icone a linea con tratto tondo da 2"
+          }
+        },
+        {
+          "id": "B",
+          "titolo": "Bicolore lilla",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/icone-B.webp",
+            "alt": "Icone a linea con riempimento lilla"
+          }
+        },
+        {
+          "id": "C",
+          "titolo": "Tratto spesso",
+          "dopo": {
+            "img": "2026-12-08-mascotte-icona/icone-C.webp",
+            "alt": "Icone a linea con tratto più spesso"
+          }
+        }
+      ],
+      "esito": "si",
+      "variante": "A"
+    }
+  ]
+}
