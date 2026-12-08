@@ -4,12 +4,17 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
-- **Supporti in zone chiuse (08/12):**
-  - Su meccanismi con parti mobili racchiuse devono comparire avvisi distinti per le zone che richiedono supporti non raggiungibili.
-  - Su un guscio con un componente mobile interno deve comparire la proposta di stampare le parti separate.
-  - Una cavità aperta verso il piatto non deve dare avvisi.
-  - Verificare anche aperture laterali e diagonali, non solo quelle perfettamente verticali.
-  - Il calcolo in più deve restare sotto il secondo anche sul telefono.
+- **Supporti in zone chiuse e rimozione con pinze a becco (09/12):**
+  - Non considerare un supporto estraibile solo perché un raggio geometrico trova un'apertura: deve poter passare una pinza a becco.
+  - Modellare l'utensile come volume con profilo configurabile: spessore/larghezza dei becchi, apertura utile, larghezza del collo e lunghezza raggiungibile.
+  - Verificare in sequenza ingresso, orientamento, apertura/chiusura dei becchi, presa sul supporto e traiettoria di estrazione, controllando le collisioni lungo tutto il movimento.
+  - La verifica deve distinguere almeno: estraibile con pinza, accesso insufficiente/manovra impossibile, non estraibile e non verificato per limite di calcolo. Non dichiarare «estraibile» se è stata verificata soltanto la raggiungibilità.
+  - Il profilo standard deve essere prudenziale e modificabile; non assumere che tutte le pinze a becco abbiano le stesse dimensioni.
+  - Aggiungere casi sintetici con apertura inferiore, laterale e diagonale: una via d'uscita stretta per un raggio può comunque essere troppo piccola per la pinza; una cavità chiusa deve restare non estraibile.
+  - Testare anche supporti in posizioni diverse dentro lo stesso guscio e impedire che il supporto stesso ostruisca l'inserimento dei becchi.
+  - Mantenere separati i controlli di accessibilità, manovrabilità e traiettoria di estrazione; non usare un singolo campionamento di raggi come prova fisica.
+  - Misurare il costo computazionale e mantenere il controllo entro il budget dell'analisi sul telefono; se il budget scade, mostrare «non verificato», non un esito positivo.
+  - **Stato CI del commit 363a728:** 328 test superati e 2 falliti su 330. Falliscono i nuovi casi di apertura laterale e diagonale in `tests/trapped.test.ts`; non correggere i test indebolendo il requisito geometrico.
 - **Takotta e icone (08/12):** su un telefono vero controllare che Takotta segua il dito con lo sguardo, che trascinando sopra arrivino la carezza (occhi a cuore, bolle) e tenendo premuto l'abbraccio, senza far scorrere la pagina; che dopo 2 minuti fermi si addormenti e si svegli al tocco. Installare l'app e controllare la nuova icona su Android (anche rotonda) e iPhone, e la favicon nella scheda del browser.
 
 - **Movimenti, animazioni e colori (08/12):**
