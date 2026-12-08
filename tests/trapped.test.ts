@@ -14,14 +14,14 @@ const run = async (d: Design) => {
 };
 
 /** Guscio chiuso con dentro una ruota su perno: caso generale di meccanismo racchiuso. */
-const housing = (open: boolean): Design => ({
+const housing = (opening: 'closed' | 'bottom' | 'side' | 'corner'): Design => ({
   ...emptyDesign('Guscio'),
   parts: [
     {
       id: 'guscio',
       name: 'Guscio',
       filamentId: 'f1',
-      shape: { op: 'difference', children: [{ op: 'box', size: [40, 40, 34] }, { op: 'box', size: [30, 30, 24], at: [5, 5, open ? -1 : 5] }] },
+      shape: { op: 'difference', children: [{ op: 'box', size: [40, 40, 34] }, { op: 'box', size: [30, 30, 24], at: opening === 'side' ? [5, -1, 5] : opening === 'corner' ? [5, -1, -1] : [5, 5, opening === 'bottom' ? -1 : 5] }] },
     },
     { id: 'ruota', name: 'Ruota', filamentId: 'f1', shape: { op: 'cylinder', r: 9, h: 6, rot: [0, 90, 0], at: [17, 20, 17] } },
   ],
@@ -31,7 +31,7 @@ const housing = (open: boolean): Design => ({
 
 describe('supporti intrappolati', () => {
   it('una ruota chiusa nel suo guscio: avviso e domanda per stamparle separate', async () => {
-    const { r, a } = await run(housing(false));
+    const { r, a } = await run(housing('closed'));
     const tr = r.printStats.trapped ?? [];
     const wheel = tr.find((x) => x.partIds.includes('ruota'));
     expect(wheel?.enclosedBy).toContain('guscio');
@@ -39,14 +39,24 @@ describe('supporti intrappolati', () => {
     expect(q.text).toContain('«Ruota»');
     expect(q.text).toContain('«Guscio»');
     const sep = q.options.find((o) => o.id === 'separate')!;
-    const d2 = applyOps(housing(false), sep.ops!);
+    const d2 = applyOps(housing('closed'), sep.ops!);
     expect(d2.printPlan.strategy).toBe('separate');
     expect(d2.joints[0].print).toBe('snap');
     expect(q.options.find((o) => o.id === 'split')?.action).toBe('ask_ai');
   });
 
   it('una cavità aperta verso il piatto non intrappola niente', async () => {
-    const { r } = await run(housing(true));
+    const { r } = await run(housing('bottom'));
+    expect(r.printStats.trapped ?? []).toEqual([]);
+  });
+
+  it('una cavità aperta lateralmente lascia uscire i supporti', async () => {
+    const { r } = await run(housing('side'));
+    expect(r.printStats.trapped ?? []).toEqual([]);
+  });
+
+  it('una cavità aperta sullo spigolo lascia uscire i supporti', async () => {
+    const { r } = await run(housing('corner'));
     expect(r.printStats.trapped ?? []).toEqual([]);
   });
 
