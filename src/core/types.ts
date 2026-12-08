@@ -123,6 +123,16 @@ export interface ButtonSpec {
   feel?: 'click' | 'soft';
 }
 
+/** Proposta di corpo snodato (parametri dell'operazione `flexi`). */
+export interface FlexiProposal {
+  id: string;
+  along: 'x' | 'y';
+  segments: number;
+  bendDeg?: number;
+  from?: number;
+  to?: number;
+}
+
 export interface Part {
   id: string;
   name: string;
@@ -208,7 +218,9 @@ export interface Design {
   /** `rests`: si usa appoggiato su un piano (true) o tenuto in mano / appeso (false); serve al controllo del baricentro.
       `hand`: per chi è pensata l'impugnatura. */
   /** `fitsOnto`: oggetto esistente su cui il modello si aggancia o calza (es. «sponda del letto Ikea Malm»). */
-  intendedUse: { children: boolean; notes?: string; rests?: boolean; hand?: HandSize; fitsOnto?: string };
+  intendedUse: { children: boolean; notes?: string; rests?: boolean; hand?: HandSize; fitsOnto?: string; /** Giocattolo o modellino: le sole cose che possono avere un corpo snodato. */ toy?: boolean };
+  /** Corpi snodati proposti dall'assistente: li applica l'app solo dopo la conferma dell'utente. */
+  flexiProposals?: FlexiProposal[];
   /** Rifinitura delle forme solo per questo progetto; se manca vale la preferenza generale (`UserSetup.style`). */
   style?: StylePrefs;
   source?: Attribution & { kind: 'remix' | 'inspiration' };

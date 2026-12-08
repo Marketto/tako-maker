@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (fester seg ikke til delene ved siden av)",
  "Cambia il colore di {name}": "Endre fargen på {name}",
  "Colore di {name}": "Farge på {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Berører {names} i {material}: {mine} og {material} fester seg ikke til hverandre."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Berører {names} i {material}: {mine} og {material} fester seg ikke til hverandre.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Skal jeg gjøre «{name}» leddet, som flexi-leker?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Jeg deler den i {n} segmenter forbundet med ledd som skrives ut ferdigmontert, og som bøyer seg mot høyre og venstre. Alt skrives ut samtidig, i samme materiale.",
+ "Sì, rendilo snodato": "Ja, gjør den leddet",
+ "No, lascialo intero": "Nei, la den være i ett stykke"
 }

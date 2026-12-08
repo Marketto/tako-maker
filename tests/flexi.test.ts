@@ -3,10 +3,13 @@ import { applyOps, DesignError } from '../src/core/design/ops';
 import { shapeBounds } from '../src/core/design/bounds';
 import { evaluateDesign } from '../src/core/geometry/evaluate';
 import { emptyDesign, type Design } from '../src/core/types';
-import { manifold } from './fixtures';
+import { manifold, printer, setup } from './fixtures';
+import { withoutUserChoices } from '../src/agent/tools';
+import { analyze } from '../src/core/analysis';
 
 const body = (): Design => ({
   ...emptyDesign('Bruco'),
+  intendedUse: { children: false, toy: true },
   parts: [
     { id: 'corpo', name: 'Corpo', filamentId: 'f1', shape: { op: 'difference', children: [{ op: 'sphere', r: 15, scale: [2, 3, 1.2], at: [0, 0, 6] }, { op: 'box', size: [100, 120, 20], at: [-50, -60, -20] }] } },
     { id: 'coda', name: 'Coda', filamentId: 'f1', shape: { op: 'sphere', r: 5, at: [0, 48, 8] } },
@@ -61,8 +64,39 @@ describe('corpo snodato (flexi)', () => {
   });
 
   it('una parte troppo sottile per lo snodo dà un errore chiaro', async () => {
-    const thin: Design = { ...emptyDesign('Lastra'), parts: [{ id: 'l', name: 'Lastra', filamentId: 'f1', shape: { op: 'box', size: [30, 60, 4] } }], joints: [] };
+    const thin: Design = { ...emptyDesign('Lastra'), intendedUse: { children: false, toy: true }, parts: [{ id: 'l', name: 'Lastra', filamentId: 'f1', shape: { op: 'box', size: [30, 60, 4] } }], joints: [] };
     const r = evaluateDesign(await manifold(), applyOps(thin, [{ op: 'flexi', id: 'l', along: 'y', segments: 3 }]));
     expect(r.errors.join(' ')).toMatch(/troppo bass/);
+  });
+
+  it('solo giocattoli e modellini', () => {
+    const d = { ...body(), intendedUse: { children: false } };
+    expect(() => applyOps(d, [{ op: 'flexi', id: 'corpo', along: 'y', segments: 3 }])).toThrow(/giocattoli e modellini/);
+    expect(() => applyOps(d, [{ op: 'suggest_flexi', id: 'corpo', along: 'y', segments: 3 }])).toThrow(/toy/);
+  });
+});
+
+describe('corpo snodato solo con la conferma dell’utente', () => {
+  it('dall’assistente arriva come proposta; l’app chiede e applica solo il sì', async () => {
+    const ai = withoutUserChoices({ op: 'flexi', id: 'corpo', along: 'y', segments: 3 });
+    expect(ai.op).toBe('suggest_flexi');
+    const d = applyOps(body(), [ai]);
+    expect(d.parts.map((p) => p.id)).toEqual(['corpo', 'coda']);
+    expect(d.flexiProposals).toHaveLength(1);
+    const r = evaluateDesign(await manifold(), d);
+    const q = analyze(d, r.parts, setup, printer('bambu-a1'), new Set()).questions.find((x) => x.key.startsWith('flexi:corpo'))!;
+    expect(q.text).toContain('Corpo');
+    const yes = applyOps(d, q.options.find((o) => o.id === 'yes')!.ops!);
+    expect(yes.parts.map((p) => p.id)).toEqual(['corpo_1', 'corpo_2', 'corpo_3', 'coda']);
+    expect(yes.flexiProposals ?? []).toHaveLength(0);
+    const no = applyOps(d, q.options.find((o) => o.id === 'no')!.ops!);
+    expect(no.parts.map((p) => p.id)).toEqual(['corpo', 'coda']);
+    expect(no.flexiProposals).toBeUndefined();
+  });
+
+  it('niente domanda se non è un giocattolo', async () => {
+    const d = { ...applyOps(body(), [{ op: 'suggest_flexi', id: 'corpo', along: 'y', segments: 3 }]), intendedUse: { children: false } };
+    const r = evaluateDesign(await manifold(), d);
+    expect(analyze(d, r.parts, setup, printer('bambu-a1'), new Set()).questions.some((x) => x.key.startsWith('flexi:'))).toBe(false);
   });
 });

@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (δεν κολλάει στα γειτονικά μέρη)",
  "Cambia il colore di {name}": "Αλλαγή χρώματος για {name}",
  "Colore di {name}": "Χρώμα: {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Ακουμπά {names}, από {material}: {mine} και {material} δεν κολλάνε μεταξύ τους."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Ακουμπά {names}, από {material}: {mine} και {material} δεν κολλάνε μεταξύ τους.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Να κάνω το «{name}» αρθρωτό, σαν τα παιχνίδια flexi;",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Θα το κόψω σε {n} τμήματα ενωμένα με αρθρώσεις τυπωμένες ήδη συναρμολογημένες, που λυγίζουν δεξιά και αριστερά. Τυπώνεται όλο μαζί, στο ίδιο υλικό.",
+ "Sì, rendilo snodato": "Ναι, κάν’ το αρθρωτό",
+ "No, lascialo intero": "Όχι, άφησέ το ολόκληρο"
 }

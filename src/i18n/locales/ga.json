@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (ní ghreamaíonn de na páirteanna in aice láimhe)",
  "Cambia il colore di {name}": "Athraigh dath {name}",
  "Colore di {name}": "Dath {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Tadhlaíonn sé {names}, in {material}: ní ghreamaíonn {mine} agus {material} dá chéile."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Tadhlaíonn sé {names}, in {material}: ní ghreamaíonn {mine} agus {material} dá chéile.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "An ndéanfaidh mé “{name}” altach, cosúil le bréagáin flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Gearrfaidh mé é ina {n} mhír atá ceangailte le hailt phriontáilte réamhchóimeáilte, a lúbann ar dheis agus ar chlé. Priontáiltear é ar fad le chéile, san ábhar céanna.",
+ "Sì, rendilo snodato": "Déan, déan altach é",
+ "No, lascialo intero": "Ná déan, fág ina phíosa amháin é"
 }

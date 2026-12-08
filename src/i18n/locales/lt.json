@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (nelimpa prie gretimų dalių)",
  "Cambia il colore di {name}": "Keisti {name} spalvą",
  "Colore di {name}": "{name} spalva",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Liečia {names} iš {material}: {mine} ir {material} nelimpa vienas prie kito."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Liečia {names} iš {material}: {mine} ir {material} nelimpa vienas prie kito.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Ar padaryti „{name}“ lankstų, kaip flexi žaislus?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Supjaustysiu jį į {n} segmentus, sujungtus jau surinktais spausdinamais lankstais, kurie lenkiasi į dešinę ir į kairę. Viskas spausdinama kartu, iš tos pačios medžiagos.",
+ "Sì, rendilo snodato": "Taip, padaryk lankstų",
+ "No, lascialo intero": "Ne, palik vientisą"
 }

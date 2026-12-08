@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (festist ekki við nærliggjandi hluta)",
  "Cambia il colore di {name}": "Breyta lit á {name}",
  "Colore di {name}": "Litur á {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Snertir {names} úr {material}: {mine} og {material} festast ekki hvort við annað."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Snertir {names} úr {material}: {mine} og {material} festast ekki hvort við annað.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Á ég gera „{name}“ liðskipt, eins og flexi-leikföng?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Ég sker það í {n} hluta sem eru tengdir með liðum prentuðum samsettum, sem beygjast til hægri og vinstri. Allt er prentað í einu, úr sama efni.",
+ "Sì, rendilo snodato": "Já, gerðu það liðskipt",
+ "No, lascialo intero": "Nei, hafðu það í einu lagi"
 }

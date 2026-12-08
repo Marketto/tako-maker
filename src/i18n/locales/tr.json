@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (yakındaki parçalara yapışmaz)",
  "Cambia il colore di {name}": "{name} rengini değiştir",
  "Colore di {name}": "{name} rengi",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{material} malzemeden {names} ile temas ediyor: {mine} ve {material} birbirine yapışmaz."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{material} malzemeden {names} ile temas ediyor: {mine} ve {material} birbirine yapışmaz.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "«{name}» parçasını flexi oyuncaklar gibi eklemli yapayım mı?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Onu sağa ve sola bükülen, monte basılan eklemlerle birleşen {n} segmente bölerim. Hepsi birlikte, aynı malzemeyle basılır.",
+ "Sì, rendilo snodato": "Evet, eklemli yap",
+ "No, lascialo intero": "Hayır, tek parça kalsın"
 }

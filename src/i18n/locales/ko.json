@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (인접한 파트에 붙지 않음)",
  "Cambia il colore di {name}": "{name}의 색상 변경",
  "Colore di {name}": "{name}의 색상",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{material}(으)로 된 {names}에 닿아 있어요. {mine}와(과) {material}은(는) 서로 붙지 않아요."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{material}(으)로 된 {names}에 닿아 있어요. {mine}와(과) {material}은(는) 서로 붙지 않아요.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "“{name}”을(를) flexi 장난감처럼 관절형으로 만들까요?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "{n}개의 마디로 나누고 조립된 채로 출력하는 관절로 이어요. 좌우로 구부러져요. 같은 재료로 한 번에 모두 출력해요.",
+ "Sì, rendilo snodato": "네, 관절형으로 만들어 주세요",
+ "No, lascialo intero": "아니요, 한 덩어리로 두세요"
 }

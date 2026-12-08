@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name}（不粘附相邻部件）",
  "Cambia il colore di {name}": "更改 {name} 的颜色",
  "Colore di {name}": "{name} 的颜色",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "接触 {material} 材质的 {names}：{mine} 和 {material} 互不粘附。"
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "接触 {material} 材质的 {names}：{mine} 和 {material} 互不粘附。",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "要把“{name}”做成可活动的关节结构，像 flexi 玩具那样吗？",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "我会把它切成 {n} 段，用一体打印（免组装）的关节连接，可以左右弯曲。全部一起打印，使用同一种材料。",
+ "Sì, rendilo snodato": "好，做成关节结构",
+ "No, lascialo intero": "不，保持整体"
 }

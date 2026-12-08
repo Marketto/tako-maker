@@ -152,6 +152,11 @@ export type ToolOutcome =
 
 /** Le scelte sugli elementi da acquistare spettano all'utente: l'AI non può impostarle. */
 export function withoutUserChoices(o: DesignOp): DesignOp {
+  // Il corpo snodato lo applica l'app dopo la conferma dell'utente: dall'assistente arriva solo come proposta.
+  if (o && o.op === 'flexi') {
+    const { op: _op, ...prop } = o;
+    return { op: 'suggest_flexi', ...prop };
+  }
   if (o && o.op === 'update_hardware' && o.patch && 'decision' in o.patch) {
     const { decision: _d, ...patch } = o.patch;
     return { ...o, patch };

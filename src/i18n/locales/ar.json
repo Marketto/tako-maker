@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (لا يلتصق بالأجزاء المجاورة)",
  "Cambia il colore di {name}": "تغيير لون {name}",
  "Colore di {name}": "لون {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "يلامس {names}، من {material}: ‏{mine} و{material} لا يلتصقان ببعضهما."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "يلامس {names}، من {material}: ‏{mine} و{material} لا يلتصقان ببعضهما.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "هل أجعل «{name}» مفصليًا، مثل ألعاب flexi؟",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "سأقطعه إلى {n} مقاطع تربطها مفاصل مطبوعة مركّبة، تنثني يمينًا ويسارًا. يُطبع كله معًا، بالخامة نفسها.",
+ "Sì, rendilo snodato": "نعم، اجعله مفصليًا",
+ "No, lascialo intero": "لا، اتركه قطعة واحدة"
 }

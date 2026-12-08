@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (doesn't stick to the nearby parts)",
  "Cambia il colore di {name}": "Change the color of {name}",
  "Colore di {name}": "Color of {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Touches {names}, in {material}: {mine} and {material} don't stick to each other."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Touches {names}, in {material}: {mine} and {material} don't stick to each other.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Shall I make “{name}” articulated, like flexi toys?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "I’ll cut it into {n} segments joined by print-in-place joints that bend left and right. It’s printed all together, in the same material.",
+ "Sì, rendilo snodato": "Yes, make it articulated",
+ "No, lascialo intero": "No, keep it in one piece"
 }

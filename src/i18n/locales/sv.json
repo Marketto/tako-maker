@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (fäster inte vid delarna intill)",
  "Cambia il colore di {name}": "Ändra färg på {name}",
  "Colore di {name}": "Färg på {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Rör {names} i {material}: {mine} och {material} fäster inte vid varandra."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Rör {names} i {material}: {mine} och {material} fäster inte vid varandra.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Ska jag göra ”{name}” ledad, som flexi-leksaker?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Jag delar den i {n} segment som förenas av leder utskrivna färdigmonterade, som böjer sig åt höger och vänster. Allt skrivs ut samtidigt, i samma material.",
+ "Sì, rendilo snodato": "Ja, gör den ledad",
+ "No, lascialo intero": "Nej, låt den vara i ett stycke"
 }

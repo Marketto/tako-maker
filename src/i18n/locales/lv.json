@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (nelīp pie blakus esošajām daļām)",
  "Cambia il colore di {name}": "Mainīt {name} krāsu",
  "Colore di {name}": "{name} krāsa",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Pieskaras {names} no {material}: {mine} un {material} nelīp viens pie otra."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Pieskaras {names} no {material}: {mine} un {material} nelīp viens pie otra.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Vai padarīt “{name}” locītavu, kā flexi rotaļlietas?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Sadalīšu to {n} segmentos, ko savieno jau samontētā veidā drukātas locītavas, kas liecas pa labi un pa kreisi. Viss tiek drukāts kopā, no viena materiāla.",
+ "Sì, rendilo snodato": "Jā, padari to locītavu",
+ "No, lascialo intero": "Nē, atstāj to veselu"
 }

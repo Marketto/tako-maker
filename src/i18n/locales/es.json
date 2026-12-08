@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (no se pega a las piezas vecinas)",
  "Cambia il colore di {name}": "Cambiar el color de {name}",
  "Colore di {name}": "Color de {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Toca {names}, en {material}: {mine} y {material} no se pegan entre sí."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Toca {names}, en {material}: {mine} y {material} no se pegan entre sí.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "¿Hago articulado «{name}», como los juguetes flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Lo corto en {n} segmentos unidos por articulaciones impresas ya montadas, que se doblan a derecha e izquierda. Se imprime todo junto, con el mismo material.",
+ "Sì, rendilo snodato": "Sí, hazlo articulado",
+ "No, lascialo intero": "No, déjalo entero"
 }

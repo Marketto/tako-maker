@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (ei kleepu naaberosade külge)",
  "Cambia il colore di {name}": "Muuda osa {name} värvi",
  "Colore di {name}": "Osa {name} värv",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Puudutab osa {names} materjalist {material}: {mine} ja {material} ei kleepu üksteise külge."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Puudutab osa {names} materjalist {material}: {mine} ja {material} ei kleepu üksteise külge.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Kas teen „{name}“ liigendiga, nagu flexi-mänguasjad?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Lõikan selle {n} segmendiks, mida ühendavad kokkupandult prinditud liigendid, mis painduvad paremale ja vasakule. Kõik prinditakse korraga, samast materjalist.",
+ "Sì, rendilo snodato": "Jah, tee liigendiga",
+ "No, lascialo intero": "Ei, jäta tervikuks"
 }

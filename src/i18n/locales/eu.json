@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (ez zaie ondoko piezei itsasten)",
  "Cambia il colore di {name}": "Aldatu {name} piezaren kolorea",
  "Colore di {name}": "{name} piezaren kolorea",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{names} ukitzen du, {material}-z eginda: {mine} eta {material} ez zaizkio elkarri itsasten."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{names} ukitzen du, {material}-z eginda: {mine} eta {material} ez zaizkio elkarri itsasten.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "«{name}» artikulatu egingo dut, flexi jostailuak bezala?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "{n} segmentutan zatituko dut, muntatuta inprimatutako artikulazioekin lotuta, eskuinera eta ezkerrera tolesten direnak. Dena batera inprimatzen da, material berean.",
+ "Sì, rendilo snodato": "Bai, artikulatu ezazu",
+ "No, lascialo intero": "Ez, utzi osorik"
 }
