@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "На одном столе было бы цветов: {k}. Принтер одновременно справляется с {max}.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "На одном столе цветов: {k}, но {printer} печатает одновременно не больше {max}: уменьши число цветов или печатай детали по отдельности.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "На одном столе цветов: {k}, но {printer} печатает только одним цветом за раз: используй один цвет, печатай детали по отдельности или сделай ручную смену цвета на высоте.",
- "Tutti i movimenti": "Все движения"
+ "Tutti i movimenti": "Все движения",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} требует поддержек в закрытой зоне внутри себя: после печати их не удалить.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} требует поддержек в закрытой зоне внутри {inside}: после печати их не удалить.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} требуют поддержек в закрытой зоне внутри себя: после печати их не удалить.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} требуют поддержек в закрытой зоне внутри {inside}: после печати их не удалить.",
+ "Chiedi all’assistente come dividere il modello": "Спроси помощника, как разделить модель",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Около {area} mm² нависаний. Лучше разделить модель на отдельные детали для печати и сборки: каждая деталь печатается с доступными внутренними зонами.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Около {area} mm² нависаний. Лучше напечатать детали отдельно и собрать их: каждая деталь печатается с доступными внутренними зонами.",
+ "i perni diventano a scatto, da montare a mano": "штифты становятся на защёлке, собираются вручную",
+ "Sì, stampa le parti separate e montale": "Да, напечатай детали отдельно и собери их"
 }

@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Det skulle bli {k} färger på samma platta: skrivaren klarar {max} åt gången.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Det finns {k} färger på samma platta, men {printer} skriver ut högst {max} åt gången: minska antalet färger eller skriv ut delarna separat.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Det finns {k} färger på samma platta, men {printer} skriver ut en åt gången: använd en enda färg, skriv ut delarna separat eller använd manuellt färgbyte på viss höjd.",
- "Tutti i movimenti": "Alla rörelser"
+ "Tutti i movimenti": "Alla rörelser",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} behöver stöd i ett slutet område inuti: det går inte att ta bort efter utskriften.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} behöver stöd i ett slutet område inuti {inside}: det går inte att ta bort efter utskriften.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} behöver stöd i ett slutet område inuti: det går inte att ta bort efter utskriften.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} behöver stöd i ett slutet område inuti {inside}: det går inte att ta bort efter utskriften.",
+ "Chiedi all’assistente come dividere il modello": "Fråga assistenten hur modellen kan delas upp",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Cirka {area} mm² överhäng. Bäst att dela upp modellen i separata delar som skrivs ut var för sig och monteras: varje del skrivs ut med åtkomliga inre ytor.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Cirka {area} mm² överhäng. Bäst att skriva ut delarna var för sig och montera dem: varje del skrivs ut med åtkomliga inre ytor.",
+ "i perni diventano a scatto, da montare a mano": "stiften blir snäppstift som monteras för hand",
+ "Sì, stampa le parti separate e montale": "Ja, skriv ut delarna var för sig och montera dem"
 }

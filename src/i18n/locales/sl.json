@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Na isti plošči bi bilo barv: {k}. Tiskalnik zmore {max} hkrati.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Na isti plošči je barv: {k}, vendar {printer} tiska največ {max} hkrati: zmanjšaj število barv ali natisni dele ločeno.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Na isti plošči je barv: {k}, vendar {printer} tiska le eno barvo naenkrat: uporabi eno barvo, natisni dele ločeno ali uporabi ročno menjavo barve na višini.",
- "Tutti i movimenti": "Vsi gibi"
+ "Tutti i movimenti": "Vsi gibi",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} potrebuje podpore v zaprtem območju v notranjosti: po tisku jih ni mogoče odstraniti.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} potrebuje podpore v zaprtem območju znotraj {inside}: po tisku jih ni mogoče odstraniti.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} potrebujejo podpore v zaprtem območju v notranjosti: po tisku jih ni mogoče odstraniti.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} potrebujejo podpore v zaprtem območju znotraj {inside}: po tisku jih ni mogoče odstraniti.",
+ "Chiedi all’assistente come dividere il modello": "Vprašaj pomočnika, kako razdeliti model",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Približno {area} mm² previsov. Bolje je razdeliti model na ločene dele za tisk in sestavljanje: vsak kos se natisne z dostopnimi notranjimi območji.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Približno {area} mm² previsov. Bolje je natisniti dele ločeno in jih sestaviti: vsak kos se natisne z dostopnimi notranjimi območji.",
+ "i perni diventano a scatto, da montare a mano": "zatiči postanejo zaskočni, sestaviš jih ročno",
+ "Sì, stampa le parti separate e montale": "Da, natisni dele ločeno in jih sestavi"
 }

@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Fl-istess pjanċa jkun hemm kuluri: {k}. Il-printer jimmaniġġja {max} flimkien.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Fl-istess pjanċa hemm kuluri: {k}, iżda l-{printer} tistampa massimu ta' {max} flimkien: naqqas il-kuluri jew stampa l-partijiet separati.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Fl-istess pjanċa hemm kuluri: {k}, iżda l-{printer} tistampa kulur wieħed kull darba: uża kulur wieħed, stampa l-partijiet separati jew uża bidla manwali tal-kulur f'ċertu għoli.",
- "Tutti i movimenti": "Il-movimenti kollha"
+ "Tutti i movimenti": "Il-movimenti kollha",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} jeħtieġ supports f'żona magħluqa minn ġewwa: wara l-istampar ma jistgħux jitneħħew.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} jeħtieġ supports f'żona magħluqa ġewwa {inside}: wara l-istampar ma jistgħux jitneħħew.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} jeħtieġu supports f'żona magħluqa minn ġewwa: wara l-istampar ma jistgħux jitneħħew.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} jeħtieġu supports f'żona magħluqa ġewwa {inside}: wara l-istampar ma jistgħux jitneħħew.",
+ "Chiedi all’assistente come dividere il modello": "Staqsi lill-assistent kif taqsam il-mudell",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Madwar {area} mm² ta' overhangs. Aħjar taqsam il-mudell f'partijiet separati biex tistampahom u tmuntahom: kull biċċa tiġi stampata biż-żoni ta' ġewwa li jintlaħqu.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Madwar {area} mm² ta' overhangs. Aħjar tistampa l-partijiet separati u tmuntahom: kull biċċa tiġi stampata biż-żoni ta' ġewwa li jintlaħqu.",
+ "i perni diventano a scatto, da montare a mano": "il-pins isiru bi klikk u jiġu mmuntati bl-idejn",
+ "Sì, stampa le parti separate e montale": "Iva, stampa l-partijiet separati u mmuntahom"
 }

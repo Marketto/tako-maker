@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Samalla alustalla olisi {k} väriä: tulostin hallitsee {max} kerrallaan.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Samalla alustalla on {k} väriä, mutta {printer} tulostaa enintään {max} kerrallaan: vähennä värejä tai tulosta osat erikseen.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Samalla alustalla on {k} väriä, mutta {printer} tulostaa vain yhden kerrallaan: käytä yhtä väriä, tulosta osat erikseen tai käytä manuaalista värinvaihtoa tietyllä korkeudella.",
- "Tutti i movimenti": "Kaikki liikkeet"
+ "Tutti i movimenti": "Kaikki liikkeet",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} tarvitsee tukia sisällään olevaan suljettuun kohtaan: niitä ei voi poistaa tulostuksen jälkeen.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} tarvitsee tukia suljettuun kohtaan osan {inside} sisällä: niitä ei voi poistaa tulostuksen jälkeen.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} tarvitsevat tukia sisällään olevaan suljettuun kohtaan: niitä ei voi poistaa tulostuksen jälkeen.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} tarvitsevat tukia suljettuun kohtaan osan {inside} sisällä: niitä ei voi poistaa tulostuksen jälkeen.",
+ "Chiedi all’assistente come dividere il modello": "Kysy avustajalta, miten malli jaetaan",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Noin {area} mm² ulokkeita. Kannattaa jakaa malli erillisiin osiin, jotka tulostetaan erikseen ja kootaan: jokainen osa tulostuu niin, että sisäosiin ylettyy.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Noin {area} mm² ulokkeita. Kannattaa tulostaa osat erikseen ja koota ne: jokainen osa tulostuu niin, että sisäosiin ylettyy.",
+ "i perni diventano a scatto, da montare a mano": "tapeista tulee napsautettavia, ne kootaan käsin",
+ "Sì, stampa le parti separate e montale": "Kyllä, tulosta osat erikseen ja kokoa ne"
 }

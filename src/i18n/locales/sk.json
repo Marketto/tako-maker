@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Na jednej podložke by bolo farieb: {k}. Tlačiareň zvládne {max} naraz.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Na jednej podložke je farieb: {k}, ale {printer} tlačí najviac {max} naraz: zníž počet farieb alebo tlač diely zvlášť.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Na jednej podložke je farieb: {k}, ale {printer} tlačí len jednu farbu naraz: použi jednu farbu, tlač diely zvlášť alebo použi ručnú výmenu farby vo výške.",
- "Tutti i movimenti": "Všetky pohyby"
+ "Tutti i movimenti": "Všetky pohyby",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} potrebuje podpery v uzavretej oblasti vnútri: po tlači sa nedajú odstrániť.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} potrebuje podpery v uzavretej oblasti vnútri {inside}: po tlači sa nedajú odstrániť.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} potrebujú podpery v uzavretej oblasti vnútri: po tlači sa nedajú odstrániť.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} potrebujú podpery v uzavretej oblasti vnútri {inside}: po tlači sa nedajú odstrániť.",
+ "Chiedi all’assistente come dividere il modello": "Spýtaj sa asistenta, ako rozdeliť model",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Asi {area} mm² previsov. Oplatí sa rozdeliť model na samostatné diely na tlač a zmontovanie: každý diel sa tlačí s prístupnými vnútornými oblasťami.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Asi {area} mm² previsov. Oplatí sa vytlačiť diely zvlášť a zmontovať ich: každý diel sa tlačí s prístupnými vnútornými oblasťami.",
+ "i perni diventano a scatto, da montare a mano": "kolíky budú zacvakávacie, zmontuješ ich ručne",
+ "Sì, stampa le parti separate e montale": "Áno, vytlač diely zvlášť a zmontuj ich"
 }

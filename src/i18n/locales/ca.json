@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "A la mateixa placa hi hauria {k} colors: la impressora en gestiona {max} alhora.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "A la mateixa placa hi ha {k} colors, però la {printer} n’imprimeix com a màxim {max} alhora: redueix els colors o imprimeix les peces per separat.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "A la mateixa placa hi ha {k} colors, però la {printer} n’imprimeix un cada vegada: fes servir un sol color, imprimeix les peces per separat o fes un canvi de color manual a una alçada.",
- "Tutti i movimenti": "Tots els moviments"
+ "Tutti i movimenti": "Tots els moviments",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} necessita suports en una zona tancada al seu interior: en acabar la impressió no es poden treure.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} necessita suports en una zona tancada dins de {inside}: en acabar la impressió no es poden treure.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} necessiten suports en una zona tancada al seu interior: en acabar la impressió no es poden treure.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} necessiten suports en una zona tancada dins de {inside}: en acabar la impressió no es poden treure.",
+ "Chiedi all’assistente come dividere il modello": "Pregunta a l’assistent com dividir el model",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Uns {area} mm² de voladissos. Convé dividir el model en peces separades per imprimir i muntar: cada peça s’imprimeix amb les zones interiors accessibles.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Uns {area} mm² de voladissos. Convé imprimir les peces per separat i muntar-les: cada peça s’imprimeix amb les zones interiors accessibles.",
+ "i perni diventano a scatto, da montare a mano": "els passadors passen a ser a pressió, per muntar a mà",
+ "Sì, stampa le parti separate e montale": "Sí, imprimeix les peces per separat i munta-les"
 }

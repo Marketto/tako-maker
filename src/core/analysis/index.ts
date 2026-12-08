@@ -2,6 +2,7 @@ import type { Design, HandSize, PrinterSpec, Question, UserSetup, Vec3 } from '.
 import type { MotionReport } from '../kinematics/motion';
 import { motionWarnings } from './motion';
 import { tooManyColors } from './filamentChoice';
+import { trappedAdvice } from './trapped';
 import type { DesignOp } from '../design/ops';
 import { walkShape } from '../design/ops';
 import { findContacts, overhangBeyond, PEG_SPACING, type PrintStats, type BodyStats, type ButtonReport, type ConnectorReport, type OverlapReport, type DetentReport } from '../geometry/evaluate';
@@ -927,6 +928,9 @@ export function analyze(
       : '';
 
   if (extras.motion) warnings.push(...motionWarnings(design, extras.motion));
+  const trapped = trappedAdvice(design, extras.printStats?.trapped, answered);
+  warnings.push(...trapped.warnings);
+  questions.push(...trapped.questions);
   const colorLimit = tooManyColors(design, printer, setup);
   if (colorLimit) warnings.unshift(colorLimit);
   return { estimates, recommended, questions, warnings, tips, materialNotes, summary, printHints, motion: extras.motion ?? undefined };

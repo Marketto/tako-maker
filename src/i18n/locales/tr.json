@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Aynı tablada {k} renk olacaktı: yazıcı aynı anda {max} renk kullanabiliyor.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Aynı tablada {k} renk var, ancak {printer} aynı anda en fazla {max} renk basıyor: renkleri azalt ya da parçaları ayrı bas.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Aynı tablada {k} renk var, ancak {printer} tek seferde bir renk basıyor: tek renk kullan, parçaları ayrı bas ya da belli yükseklikte elle renk değişimi kullan.",
- "Tutti i movimenti": "Tüm hareketler"
+ "Tutti i movimenti": "Tüm hareketler",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} içindeki kapalı bir bölgede destek gerektiriyor: baskıdan sonra çıkarılamaz.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}, {inside} içindeki kapalı bir bölgede destek gerektiriyor: baskıdan sonra çıkarılamaz.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} içlerindeki kapalı bir bölgede destek gerektiriyor: baskıdan sonra çıkarılamaz.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}, {inside} içindeki kapalı bir bölgede destek gerektiriyor: baskıdan sonra çıkarılamaz.",
+ "Chiedi all’assistente come dividere il modello": "Modelin nasıl bölüneceğini asistana sor",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Yaklaşık {area} mm² çıkıntı var. Modeli ayrı basılıp monte edilecek parçalara bölmek daha iyi: her parça iç bölgelerine erişilebilir şekilde basılır.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Yaklaşık {area} mm² çıkıntı var. Parçaları ayrı basıp monte etmek daha iyi: her parça iç bölgelerine erişilebilir şekilde basılır.",
+ "i perni diventano a scatto, da montare a mano": "pimler geçmeli olur, elle takılır",
+ "Sì, stampa le parti separate e montale": "Evet, parçaları ayrı bas ve monte et"
 }
