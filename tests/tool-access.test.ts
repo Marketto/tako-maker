@@ -8,6 +8,7 @@ const tool: NeedleNoseTool = {
   neckWidthMm: 5,
   neckThicknessMm: 3,
   jawLengthMm: 18,
+  neckLengthMm: 20,
   insertionLengthMm: 20,
 };
 
