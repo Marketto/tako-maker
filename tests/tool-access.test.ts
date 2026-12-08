@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { checkNeedleNoseAccess, type NeedleNoseTool } from '../src/core/kinematics/tool-access';
+
+const tool: NeedleNoseTool = {
+  jawWidthMm: 3,
+  jawThicknessMm: 1.5,
+  jawOpeningMm: 8,
+  neckWidthMm: 5,
+  neckThicknessMm: 3,
+  jawLengthMm: 18,
+  insertionLengthMm: 20,
+};
+
+describe('accesso pinza a becco (pre-screening AABB)', () => {
+  it('rifiuta un corridoio ostruito', () => {
+    const r = checkNeedleNoseAccess({
+      target: [0,0,0], approach: [0,0,1], tool,
+      obstacles: [{ min: [-8,-8,-12], max: [8,8,-8] }],
+    });
+    expect(r.status).toBe('blocked');
+  });
+
+  it('segnala soltanto accesso libero, non estraibilità certificata', () => {
+    const r = checkNeedleNoseAccess({
+      target: [0,0,0], approach: [0,0,1], tool, obstacles: [],
+    });
+    expect(r.status).toBe('reach-clear');
+    if(r.status === 'reach-clear') {
+      expect(r.note).toContain('non sono certificate');
+      expect(r.samples).toBeGreaterThan(1);
+    }
+  });
+
+  it('rifiuta una direzione non unitaria e dimensioni non valide', () => {
+    expect(checkNeedleNoseAccess({
+      target: [0,0,0], approach: [0,0,2], tool, obstacles: [],
+    }).status).toBe('invalid');
+    expect(checkNeedleNoseAccess({
+      target: [0,0,0], approach: [0,0,1], tool: {...tool, jawWidthMm: 0}, obstacles: [],
+    }).status).toBe('invalid');
+  });
+
+  it('verifica anche il collo della pinza, non soltanto le punte', () => {
+    const r = checkNeedleNoseAccess({
+      target: [0,0,0], approach: [0,0,1], tool,
+      obstacles: [{ min: [-3,-3,-35], max: [3,3,-30] }],
+    });
+    expect(r.status).toBe('blocked');
+  });
+});
