@@ -21,6 +21,8 @@ export interface NeedleNoseTool {
   neckThicknessMm: number;
   /** Distanza tra punta e inizio del collo (mm). */
   jawLengthMm: number;
+  /** Lunghezza del collo/corpo inserito dietro ai becchi (mm). */
+  neckLengthMm: number;
   /** Lunghezza di inserimento necessaria per raggiungere il supporto (mm). */
   insertionLengthMm: number;
 }
@@ -77,7 +79,7 @@ function obbIntersectsAabb(center: Vec3, axes: [Vec3,Vec3,Vec3], half: Vec3, box
  */
 export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult {
   const {tool}=input;
-  const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.insertionLengthMm];
+  const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.neckLengthMm,tool.insertionLengthMm];
   if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0)
     return {status:'invalid',reason:'Dimensioni utensile non valide'};
   if(!input.obstacles.every(validBox)) return {status:'invalid',reason:'AABB ostacolo non valido'};
@@ -93,17 +95,25 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   const unit=(v:Vec3):Vec3=>{const n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];};
   const x=unit(cross(seed,z)), y=unit(cross(z,x));
   const axes:[Vec3,Vec3,Vec3]=[x,y,z];
-  const halfJaw:Vec3=[tool.jawWidthMm/2,tool.jawThicknessMm/2,tool.jawLengthMm/2];
-  const halfNeck:Vec3=[tool.neckWidthMm/2,tool.neckThicknessMm/2,tool.insertionLengthMm/2];
+  // Due becchi separati: il loro ingombro laterale include l'apertura impostata.
+  const halfJaw:Vec3=[tool.jawThicknessMm/2,tool.jawWidthMm/2,tool.jawLengthMm/2];
+  const halfNeck:Vec3=[tool.neckThicknessMm/2,tool.neckWidthMm/2,tool.neckLengthMm/2];
   const samples=Math.ceil(tool.insertionLengthMm/step);
   for(let i=0;i<=samples;i++) {
+    // t è la distanza residua della punta dal bersaglio: entrambi i volumi
+    // traslano rigidamente, mantenendo invariata la distanza reciproca.
     const depth=Math.min(i*step,tool.insertionLengthMm);
-    // Punta al target alla fine: i due volumi sono arretrati lungo l'asse di avvicinamento.
-    const jawCenter=addScaled(input.target,z,-depth-tool.jawLengthMm/2);
-    const neckCenter=addScaled(input.target,z,-depth-tool.jawLengthMm-tool.insertionLengthMm/2);
+    const retreat=tool.insertionLengthMm-depth;
+    const jawBase=addScaled(input.target,z,-retreat-tool.jawLengthMm/2);
+    const neckCenter=addScaled(input.target,z,-retreat-tool.jawLengthMm-tool.neckLengthMm/2);
+    const jawOffset=tool.jawOpeningMm/2+tool.jawThicknessMm/2;
+    const leftJaw=addScaled(jawBase,x,-jawOffset);
+    const rightJaw=addScaled(jawBase,x,jawOffset);
     for(let j=0;j<input.obstacles.length;j++) {
       const box=input.obstacles[j];
-      if(obbIntersectsAabb(jawCenter,axes,halfJaw,box,pad) || obbIntersectsAabb(neckCenter,axes,halfNeck,box,pad))
+      if(obbIntersectsAabb(leftJaw,axes,halfJaw,box,pad) ||
+         obbIntersectsAabb(rightJaw,axes,halfJaw,box,pad) ||
+         obbIntersectsAabb(neckCenter,axes,halfNeck,box,pad))
         return {status:'blocked',atMm:depth,obstacleIndex:j};
     }
   }
