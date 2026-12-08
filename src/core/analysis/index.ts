@@ -1,4 +1,7 @@
 import type { Design, HandSize, PrinterSpec, Question, UserSetup, Vec3 } from '../types';
+import type { MotionReport } from '../kinematics/motion';
+import { motionWarnings } from './motion';
+import { tooManyColors } from './filamentChoice';
 import type { DesignOp } from '../design/ops';
 import { walkShape } from '../design/ops';
 import { findContacts, overhangBeyond, PEG_SPACING, type PrintStats, type BodyStats, type ButtonReport, type ConnectorReport, type OverlapReport, type DetentReport } from '../geometry/evaluate';
@@ -45,6 +48,8 @@ export interface AnalysisReport {
   summary: string;
   /** Impostazioni di stampa per parte da scrivere nel file per lo slicer (supporti, brim, interfaccia). */
   printHints: Record<string, PrintHint>;
+  /** Controllo dei movimenti (arriva dopo il calcolo, se il modello ha giunti). */
+  motion?: MotionReport;
 }
 
 /** Cilindro del test "small parts" (diametro 31,7 mm, profondità 57,1 mm). */
@@ -67,7 +72,7 @@ export function analyze(
   setup: UserSetup,
   printer: PrinterSpec,
   answered: Set<string>,
-  extras: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][] } = {},
+  extras: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][]; motion?: MotionReport | null } = {},
 ): AnalysisReport {
   const questions: Question[] = [];
   const warnings: string[] = [];
@@ -921,7 +926,10 @@ export function analyze(
       ? t('Nessuna strategia di stampa possibile con la configurazione attuale.')
       : '';
 
-  return { estimates, recommended, questions, warnings, tips, materialNotes, summary, printHints };
+  if (extras.motion) warnings.push(...motionWarnings(design, extras.motion));
+  const colorLimit = tooManyColors(design, printer, setup);
+  if (colorLimit) warnings.unshift(colorLimit);
+  return { estimates, recommended, questions, warnings, tips, materialNotes, summary, printHints, motion: extras.motion ?? undefined };
 }
 
 /** Come è appoggiato il pezzo rispetto al disegno, in parole semplici (per frasi come «lo appoggio …»).

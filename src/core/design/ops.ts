@@ -116,6 +116,12 @@ export function validateDesign(d: Design, filamentIds?: Set<string>): void {
     if (!ids.has(j.partA) || !ids.has(j.partB)) throw new DesignError(`Il giunto "${j.id}" collega parti inesistenti`);
     if (!isVec3(j.origin)) throw new DesignError(`Il giunto "${j.id}" ha un'origine non valida`);
     if (!['x', 'y', 'z'].includes(j.axis)) throw new DesignError(`Il giunto "${j.id}" ha un asse non valido`);
+    if (j.range !== undefined) {
+      const r = j.range;
+      const lim = j.type === 'slider' ? 1000 : 360;
+      if (!Array.isArray(r) || r.length !== 2 || !r.every((v) => typeof v === 'number' && Math.abs(v) <= lim) || !(r[0] <= 0 && r[1] >= 0 && r[1] > r[0]))
+        throw new DesignError(`Il giunto "${j.id}": "range" è [min, max] con min ≤ 0 ≤ max (${j.type === 'slider' ? 'mm' : 'gradi'}; 0 = posizione disegnata)`);
+    }
     if (j.fit !== undefined && (j.type !== 'hinge' || typeof j.fit !== 'boolean')) throw new DesignError(`Il giunto "${j.id}": "fit" vale solo per le cerniere (hinge)`);
     if (j.print !== undefined && (j.type !== 'rotary' || !['in-place', 'snap'].includes(j.print))) throw new DesignError(`Il giunto "${j.id}": "print" vale solo per i giunti rotary ("in-place" o "snap")`);
   }

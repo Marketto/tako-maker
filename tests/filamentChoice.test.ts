@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { filamentChoices } from '../src/core/analysis/filamentChoice';
+import { colorsPerPlate, colorsTogether, filamentChoices, tooManyColors } from '../src/core/analysis/filamentChoice';
+import { analyze } from '../src/core/analysis';
 import { evaluateDesign } from '../src/core/geometry/evaluate';
 import { emptyDesign, type Design } from '../src/core/types';
-import { manifold, setup } from './fixtures';
+import { manifold, printer, setup } from './fixtures';
 
 const toy = (strategy: Design['printPlan']['strategy']): Design => ({
   ...emptyDesign('Pesce'),
@@ -32,5 +33,19 @@ describe('scelta del colore di una parte', () => {
     const d = toy('separate');
     const r = evaluateDesign(await manifold(), d);
     expect(filamentChoices(d, r.touching, setup.filaments, 'occhio').every((x) => x.ok)).toBe(true);
+  });
+
+  it('avvisa se un piatto ha più colori di quelli che la stampante gestisce insieme', async () => {
+    const d = toy('multicolor');
+    const p = printer('bambu-a1');
+    expect(colorsTogether(d)).toBe(2);
+    expect(colorsTogether(toy('separate'))).toBe(1);
+    expect(colorsPerPlate(p, { hasMulti: true })).toBe(4);
+    expect(colorsPerPlate(p, { hasMulti: false })).toBe(1);
+    expect(tooManyColors(d, p, { hasMulti: true })).toBeNull();
+    const warn = tooManyColors(d, p, { hasMulti: false })!;
+    expect(warn).toContain('2 colori');
+    const r = evaluateDesign(await manifold(), d);
+    expect(analyze(d, r.parts, { ...setup, hasMulti: false }, p, new Set()).warnings[0]).toBe(warn);
   });
 });
