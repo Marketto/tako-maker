@@ -79,7 +79,11 @@ e non calcola tempi o costi: modifica un documento JSON piccolo e valida, il res
 
 `vite-plugin-pwa` genera manifest e service worker (precache di app e WASM). L’app funziona offline
 per tutto ciò che non richiede l’AI: anteprima, analisi, montaggio, esportazione. Quando esce una
-nuova versione compare una barra “Aggiorna”.
+nuova versione (controllata all'apertura, a ogni ritorno in primo piano e ogni ora), questa si installa da sola:
+- se arriva nei primi 8 secondi dall'apertura;
+- appena l'app va in secondo piano.
+
+Mentre la si usa compare solo la barra “Aggiorna”, così l'app non si ricarica sotto le dita (`src/main.tsx`).
 
 ## Takotta e atmosfera
 
