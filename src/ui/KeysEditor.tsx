@@ -5,6 +5,7 @@ import { PROVIDERS, type ProviderId } from '../agent/config';
 import { FAIL_LABEL } from '../agent/providers/keyRouter';
 import type { KeyEntry } from '../agent/providers/types';
 import { t } from '../i18n';
+import { Icon } from './Icon';
 
 /* Gestione delle chiavi AI: più chiavi per provider, ordinate per priorità.
    Il router prova la prima disponibile e passa alla successiva se finisce
@@ -85,9 +86,9 @@ export function KeysEditor({ compact = false }: { compact?: boolean }) {
                 )}
                 <a className="small" href={info.keyUrl} target="_blank" rel="noreferrer">{t('Crea una chiave')}</a>
                 <span className="spacer" />
-                <button className="icon-btn" aria-label={t('Sposta su (più priorità)')} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
-                <button className="icon-btn" aria-label={t('Sposta giù (meno priorità)')} disabled={i === keys.length - 1} onClick={() => move(i, 1)}>↓</button>
-                <button className="icon-btn" aria-label={t('Elimina {name}', { name: k.label })} onClick={() => store.setKeys(keys.filter((x) => x.id !== k.id))}>🗑</button>
+                <button className="icon-btn" aria-label={t('Sposta su (più priorità)')} disabled={i === 0} onClick={() => move(i, -1)}><Icon name="up" /></button>
+                <button className="icon-btn" aria-label={t('Sposta giù (meno priorità)')} disabled={i === keys.length - 1} onClick={() => move(i, 1)}><Icon name="down" /></button>
+                <button className="icon-btn" aria-label={t('Elimina {name}', { name: k.label })} onClick={() => store.setKeys(keys.filter((x) => x.id !== k.id))}><Icon name="trash" /></button>
               </div>
             </li>
           );

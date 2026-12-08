@@ -13,7 +13,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['icons/icon.svg', 'icons/apple-touch-icon.png'],
+      includeAssets: ['icons/icon.svg', 'icons/favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'Printopus',
         short_name: 'Printopus',

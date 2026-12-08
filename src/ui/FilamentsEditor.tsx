@@ -6,6 +6,7 @@ import type { Filament } from '../core/types';
 import { ColorPicker } from './ColorPicker';
 import { t } from '../i18n';
 import { SeaButton, SeaIconButton, SeaPebble } from './sea/controls';
+import { Icon } from './Icon';
 
 /** Scelta dei filamenti: materiale, colori posseduti ed elenco con «togli». Usata dal wizard e dalla finestra di modifica. */
 export function FilamentsEditor({ filaments, onChange }: { filaments: Filament[]; onChange: (f: Filament[]) => void }) {
@@ -29,7 +30,7 @@ export function FilamentsEditor({ filaments, onChange }: { filaments: Filament[]
           {filaments.map((f) => (
             <span key={f.id} className="chip">
               <span className="dot" style={{ background: f.hex }} /> {f.material} {t(f.colorName)}
-              <button aria-label={t('Rimuovi {name}', { name: `${f.material} ${t(f.colorName)}` })} onClick={() => onChange(filaments.filter((x) => x !== f))}>×</button>
+              <button aria-label={t('Rimuovi {name}', { name: `${f.material} ${t(f.colorName)}` })} onClick={() => onChange(filaments.filter((x) => x !== f))}><Icon name="close" size={14} /></button>
             </span>
           ))}
         </div>
@@ -57,7 +58,7 @@ export function FilamentsDialog({ onClose }: { onClose: () => void }) {
       <div className="sheet sea" role="dialog" aria-modal="true" aria-label={t('I tuoi filamenti')} onClick={(e) => e.stopPropagation()}>
         <header className="sheet-head">
           <h2>{t('I tuoi filamenti')}</h2>
-          <SeaIconButton shell="dollar" small onClick={onClose} aria-label={t('Chiudi')}>×</SeaIconButton>
+          <SeaIconButton shell="dollar" small onClick={onClose} aria-label={t('Chiudi')}><Icon name="close" size={20} /></SeaIconButton>
         </header>
         <p className="muted">{t('Scegli il materiale, poi tocca i colori che possiedi.')}</p>
         <FilamentsEditor filaments={filaments} onChange={setFilaments} />

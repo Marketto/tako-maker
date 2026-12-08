@@ -17,6 +17,7 @@ import { downloadBlob } from '../app/download';
 import { t } from '../i18n';
 import { plateKeepFree } from '../core/plate';
 import { SeaBackdrop, SeaIconButton, SeaMessage, SeaPebble } from './sea/controls';
+import { Icon } from './Icon';
 
 type Tab = 'chat' | 'print' | 'assembly';
 
@@ -100,13 +101,13 @@ function WorkspaceInner({ session, onBack, onSettings }: { session: ProjectSessi
     <div className="workspace sea">
       <SeaBackdrop />
       <header className="topbar">
-        <SeaIconButton shell="dollar" small onClick={onBack} aria-label={t('Torna ai modelli')}>‹</SeaIconButton>
+        <SeaIconButton shell="dollar" small onClick={onBack} aria-label={t('Torna ai modelli')}><Icon name="back" size={20} /></SeaIconButton>
         <div className="title" title={snap.project.design.name}>{snap.project.design.name}</div>
         <div className="row gap">
           <BudgetBadge usage={snap.project.usage} />
           <MusicButton sea small />
-          <SeaIconButton shell="dollar" small disabled={!snap.project.undo.length || !!snap.busy} onClick={() => session.undo()} aria-label={t('Annulla ultima modifica')} title={t('Annulla')}>↶</SeaIconButton>
-          <SeaIconButton shell="dollar" small onClick={onSettings} aria-label={t('Impostazioni')}>⚙</SeaIconButton>
+          <SeaIconButton shell="dollar" small disabled={!snap.project.undo.length || !!snap.busy} onClick={() => session.undo()} aria-label={t('Annulla ultima modifica')} title={t('Annulla')}><Icon name="undo" size={20} /></SeaIconButton>
+          <SeaIconButton shell="dollar" small onClick={onSettings} aria-label={t('Impostazioni')}><Icon name="settings" size={20} /></SeaIconButton>
         </div>
       </header>
 
@@ -116,10 +117,10 @@ function WorkspaceInner({ session, onBack, onSettings }: { session: ProjectSessi
           {motion && !assemblyView && (
             <div className="motion-bar">
               <button className={`motion-play ${moving ? 'on' : ''}`} onClick={() => setMoving(!moving)} aria-pressed={moving} aria-label={moving ? t('Ferma i movimenti') : t('Mostra i movimenti delle parti mobili')}>
-                <span aria-hidden="true">{moving ? '⏸' : '▶'}</span> {moving ? t('Ferma') : t('Muovi')}
+                <Icon name={moving ? 'pause' : 'play'} size={18} /> {moving ? t('Ferma') : t('Muovi')}
               </button>
               <button className="motion-play" onClick={downloadMotion} aria-label={t('Scarica l’animazione 3D (.glb), da aprire in un visualizzatore 3D')} title={t('Scarica l’animazione 3D (.glb), da aprire in un visualizzatore 3D')}>
-                <span aria-hidden="true">⬇</span> 3D
+                <Icon name="download" size={18} /> 3D
               </button>
             </div>
           )}

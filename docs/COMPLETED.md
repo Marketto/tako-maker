@@ -4,7 +4,8 @@ Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.
 
 ## Dicembre 2026
 
-- **08/12 – Icona nuova sul modello di Ottoteca.** Scelta nella pagina di proposte di app-forge (R04): Takotta intera e centrata sugli occhi, rifinita (contorno, ombre, lucido), con una bobina di filamento in un tentacolo, di lato, su gradiente pastello. La fonte è `tools/mascot/icona-app/`: `takotta.py` la copia in `public/icons/` invece di disegnare l'icona, così rigenerando resta uguale.
+- **08/12 – Revisione di Takotta e delle icone con app-forge (R01–R04).** Scelte nella pagina di proposte `docs/proposte/2026-12-08-mascotte-icona.html` (esiti nella spec accanto). Corretto il tentacolo che mancava (due tentacoli avevano lo stesso id SVG e il browser ne disegnava uno due volte). Icona rifatta in `takotta.py` (la cartella `tools/mascot/icona-app/` non serve più): Takotta con la bobina-cappello su «mare chiaro», all'82% dell'altezza e centrata sugli occhi, senza la macchia squadrata sotto i piedi; `takotta.py` scrive anche le PNG. Nuova favicon mini (solo la testa), usata anche nell'intestazione. Quattro espressioni nuove (stupita, dorme, triste, innamorata), sguardo che segue il dito, carezza, abbraccio, pisolino dopo 2 minuti, con bolle e stelline e frasi nuove in tutte le lingue. Icone dell'interfaccia disegnate (`ui/Icon.tsx`) al posto di emoji e caratteri.
+- **08/12 – Icona nuova sul modello di Ottoteca.** Scelta nella pagina di proposte di app-forge (R04): Takotta intera e centrata sugli occhi, rifinita (contorno, ombre, lucido), con una bobina di filamento in un tentacolo, di lato, su gradiente pastello. Sostituita lo stesso giorno dalla revisione qui sopra.
 
 ## Novembre 2026
 

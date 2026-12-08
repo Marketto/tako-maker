@@ -83,9 +83,11 @@ nuova versione compare una barra “Aggiorna”.
 
 ## Takotta e atmosfera
 
-- **Sprite**: `tools/mascot/takotta.py` genera `src/ui/mascot/sprites.ts` (un corpo comune + un viso per umore, ~7 KB compressi) e le icone in `public/icons/`. Le punte dei tentacoli usano le variabili CSS `--tip0…--tip6`, impostate con i colori dei filamenti dell'utente.
-- **Umori**: `MascotDock` deriva l'espressione dallo stato del progetto (in attesa dell'AI → pensierosa, calcolo → concentrata, errore → confusa, modifica riuscita/esportazione → felice).
+- **Sprite**: `tools/mascot/takotta.py` genera `src/ui/mascot/sprites.ts` (un corpo comune + un viso per ognuno dei 9 umori) e le icone in `public/icons/`: `icon.svg` e `icon-maskable.svg` (Takotta con la bobina-cappello su «mare chiaro», regola R04 di app-forge), `favicon.svg` (versione mini: solo la testa, usata anche nell'intestazione) e, se c'è `rsvg-convert`, le PNG del manifest e di iOS. Le punte dei tentacoli usano le variabili CSS `--tip0…--tip6`, impostate con i colori dei filamenti dell'utente; le iridi si spostano con `--look-x`/`--look-y`.
+- **Umori**: `MascotDock` deriva l'espressione dallo stato del progetto (in attesa dell'AI → pensierosa, calcolo → concentrata, errore → triste, modifica riuscita → felice, esportazione → stupita, carezza → innamorata, pausa di 2 minuti → dorme).
+- **Gesti** (R02): segue il dito con lo sguardo e da sola si guarda intorno; tocco = salto, trascinare sopra = carezza, tenere premuto = abbraccio, con bolle e stelline. Calcoli in `ui/mascot/gestures.ts` (testati). Con «riduci movimento» resta ferma ma parla.
 - **Frasi**: `ui/mascot/phrases.ts`, scelte localmente senza ripetizioni consecutive.
+- **Icone dell'interfaccia** (R03): `ui/Icon.tsx`, SVG in linea a tratto tondo con simboli standard (impostazioni, chiudi, cestino, lingua, avviso, link esterno…); niente emoji o caratteri come icone.
 
 ## Transizioni tra le schermate
 

@@ -4,6 +4,7 @@ import type { DesignOp } from '../core/design/ops';
 import type { PrinterSpec, UserSetup } from '../core/types';
 import { colorsPerPlate, colorsTogether, filamentChoices } from '../core/analysis/filamentChoice';
 import { t } from '../i18n';
+import { Icon } from './Icon';
 
 type Snap = ReturnType<ProjectSession['getSnapshot']>;
 
@@ -31,7 +32,7 @@ export function PartColorChooser({ session, snap, setup, printer, partId, onClos
     <div className="part-colors" role="dialog" aria-label={t('Colore di {name}', { name: part.name })}>
       <div className="part-colors-head">
         <strong>{t('Colore di {name}', { name: part.name })}</strong>
-        <button className="icon-close" onClick={onClose} aria-label={t('Chiudi')}>✕</button>
+        <button className="icon-close" onClick={onClose} aria-label={t('Chiudi')}><Icon name="close" size={20} /></button>
       </div>
       {siblings.length > 0 && current && (
         <label className="part-colors-all">

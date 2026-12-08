@@ -158,6 +158,7 @@
  "Cerco i tuoi progetti su {provider}…": "Cerco i tuoi progetti su {provider}…",
  "Cerco modelli online…": "Cerco modelli online…",
  "Cerniera (gioco)": "Cerniera (gioco)",
+ "Che coccole! Mi fai arrossire ♡": "Che coccole! Mi fai arrossire ♡",
  "Che idea carina!": "Che idea carina!",
  "Che marca è la tua stampante?": "Che marca è la tua stampante?",
  "Chi pubblica l’app può attivarlo (vedi docs/CONNETTORE.md), oppure puoi indicare l’indirizzo di un connettore nelle impostazioni.": "Chi pubblica l’app può attivarlo (vedi docs/CONNETTORE.md), oppure puoi indicare l’indirizzo di un connettore nelle impostazioni.",
@@ -433,9 +434,11 @@
  "Messaggio": "Messaggio",
  "Metallizzati": "Metallizzati",
  "Metti la colla sulla faccia di contatto, poi accosta \"{name}\" a {target} {from} usando i perni di centraggio.": "Metti la colla sulla faccia di contatto, poi accosta \"{name}\" a {target} {from} usando i perni di centraggio.",
+ "Mi riposo un attimo tra le alghe… zzz": "Mi riposo un attimo tra le alghe… zzz",
  "Mi serve il tuo parere, capo!": "Mi serve il tuo parere, capo!",
  "Mi si è annodato un tentacolo… riprova tra un attimo!": "Mi si è annodato un tentacolo… riprova tra un attimo!",
  "Mi sono ricordata di bere acqua. E tu?": "Mi sono ricordata di bere acqua. E tu?",
+ "Mmm, che bello… blub ♡": "Mmm, che bello… blub ♡",
  "Modalità risparmio: usa sempre il modello veloce di ogni provider (es. {model}): più economico, modelli un po’ meno curati": "Modalità risparmio: usa sempre il modello veloce di ogni provider (es. {model}): più economico, modelli un po’ meno curati",
  "Modifica filamenti": "Modifica filamenti",
  "Modifico il modello…": "Modifico il modello…",
@@ -714,6 +717,7 @@
  "Sto mescolando idee e filamenti ✦": "Sto mescolando idee e filamenti ✦",
  "Strategie a confronto": "Strategie a confronto",
  "Strato dopo strato, ci arriviamo!": "Strato dopo strato, ci arriviamo!",
+ "Stringi stringi, ti voglio bene ✦": "Stringi stringi, ti voglio bene ✦",
  "su una faccia inclinata": "su una faccia inclinata",
  "Sul PEI ruvido il brim in PETG si toglie male: meglio le “orecchie” (dischetti sottili agli angoli).": "Sul PEI ruvido il brim in PETG si toglie male: meglio le “orecchie” (dischetti sottili agli angoli).",
  "Sul piatto PEI liscio si attacca troppo: usa la colla stick come distaccante.": "Sul piatto PEI liscio si attacca troppo: usa la colla stick come distaccante.",
@@ -763,6 +767,7 @@
  "ugello {n0}–{n1} °C · piatto {b0}–{b1} °C": "ugello {n0}–{n1} °C · piatto {b0}–{b1} °C",
  "ugello {nozzle} °C, piatto {bed} °C": "ugello {nozzle} °C, piatto {bed} °C",
  "Ultimo tentativo non riuscito ({error}): riprovo alla prossima modifica.": "Ultimo tentativo non riuscito ({error}): riprovo alla prossima modifica.",
+ "Un abbraccio a otto tentacoli!": "Un abbraccio a otto tentacoli!",
  "Un blocco con il perno e 3 blocchi forati, segnati da ● a ●●●.": "Un blocco con il perno e 3 blocchi forati, segnati da ● a ●●●.",
  "Un blocco con il perno, ritagliato da «{a}», e 3 blocchi forati ritagliati da «{b}», segnati da ● a ●●●.": "Un blocco con il perno, ritagliato da «{a}», e 3 blocchi forati ritagliati da «{b}», segnati da ● a ●●●.",
  "Un foglio bianco! Raccontami la tua idea ♪": "Un foglio bianco! Raccontami la tua idea ♪",
@@ -800,5 +805,6 @@
  "Volume della musica": "Volume della musica",
  "Volume di stampa (mm)": "Volume di stampa (mm)",
  "Vuoi anche armonizzare le forme?": "Vuoi anche armonizzare le forme?",
- "Wow, sei proprio un maker!": "Wow, sei proprio un maker!"
+ "Wow, sei proprio un maker!": "Wow, sei proprio un maker!",
+ "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… faccio un pisolino, svegliami quando vuoi"
 }
