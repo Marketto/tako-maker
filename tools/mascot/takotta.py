@@ -403,6 +403,12 @@ def icon_svg(size=512, maskable=False, square=False):
     m = 14 + (76 if maskable else 0)  # margine ai lati (la maskable resta nella zona sicura)
     s = min(s, (200 - m) / (EYES_X - x + INK_R), (200 - m) / (x + w - EYES_X + INK_R))
     tx, ty = 200 - EYES_X * s, 200 - (y + h / 2) * s
+    if maskable:  # app-forge R04: tutto l'ingombro, angoli compresi, nel cerchio sicuro dell'80% (i telefoni ritagliano a cerchio)
+        corners = [(cx * s + tx - 200, cy * s + ty - 200) for cx in (x - INK_R, x + w + INK_R) for cy in (y - INK_R, y + h + INK_R)]
+        d = max(math.hypot(a, b) for a, b in corners)
+        if d > 160:
+            s *= 160 / d
+            tx, ty = 200 - EYES_X * s, 200 - (y + h / 2) * s
     stops = ''.join(f'<stop offset="{i / 2:.1f}" stop-color="{c}"/>' for i, c in enumerate(SEA))
     rays = '<g fill="#fff" opacity=".22"><path d="M60,0 L120,0 L40,400 L-20,400Z"/><path d="M170,0 L205,0 L150,400 L115,400Z"/></g>'
     bubbles = ''.join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/>'
