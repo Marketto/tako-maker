@@ -21,6 +21,7 @@ const ICONS = {
   down: '<path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/>',
   cloud: '<path d="M7 18.5h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18.5Z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  ruler: '<path d="M3.5 15.5 15.5 3.5l5 5-12 12Z"/><path d="M7 12l2 2M10 9l1.5 1.5M13 6l2 2"/>',
 } as const;
 
 export type IconName = keyof typeof ICONS;
