@@ -82,7 +82,8 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.neckLengthMm,tool.insertionLengthMm];
   if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0)
     return {status:'invalid',reason:'Dimensioni utensile non valide'};
-  if(!input.obstacles.every(validBox)) return {status:'invalid',reason:'AABB ostacolo non valido'};
+  if(!input.target.every(Number.isFinite)) return {status:'invalid',reason:'Punto bersaglio non valido'};
+  if(!Array.isArray(input.obstacles) || !input.obstacles.every(validBox)) return {status:'invalid',reason:'AABB ostacolo non valido'};
   const length=norm(input.approach);
   if(!Number.isFinite(length) || Math.abs(length-1)>1e-3) return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
   const step=input.sampleStepMm ?? 1;
@@ -96,8 +97,10 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   const x=unit(cross(seed,z)), y=unit(cross(z,x));
   const axes:[Vec3,Vec3,Vec3]=[x,y,z];
   // Due becchi separati: il loro ingombro laterale include l'apertura impostata.
-  const halfJaw:Vec3=[tool.jawThicknessMm/2,tool.jawWidthMm/2,tool.jawLengthMm/2];
-  const halfNeck:Vec3=[tool.neckThicknessMm/2,tool.neckWidthMm/2,tool.neckLengthMm/2];
+  // L'inflazione di mezzo passo lungo l'asse di moto copre anche gli spazi
+  // attraversati tra due campioni, evitando collisioni perse per tunnelling.
+  const halfJaw:Vec3=[tool.jawThicknessMm/2,tool.jawWidthMm/2,tool.jawLengthMm/2+step/2];
+  const halfNeck:Vec3=[tool.neckThicknessMm/2,tool.neckWidthMm/2,tool.neckLengthMm/2+step/2];
   const samples=Math.ceil(tool.insertionLengthMm/step);
   for(let i=0;i<=samples;i++) {
     // t è la distanza residua della punta dal bersaglio: entrambi i volumi
