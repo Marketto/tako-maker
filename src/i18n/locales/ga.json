@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Thart ar {area} mm² de ró-chrochadh. Is fearr an tsamhail a roinnt ina páirteanna ar leith le priontáil agus le cóimeáil: priontáiltear gach píosa agus a limistéir istigh inrochtana.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Thart ar {area} mm² de ró-chrochadh. Is fearr na páirteanna a phriontáil ar leith agus iad a chóimeáil: priontáiltear gach píosa agus a limistéir istigh inrochtana.",
  "i perni diventano a scatto, da montare a mano": "beidh na bioráin le clic, le cóimeáil de láimh",
- "Sì, stampa le parti separate e montale": "Sea, priontáil na páirteanna ar leith agus cóimeáil iad"
+ "Sì, stampa le parti separate e montale": "Sea, priontáil na páirteanna ar leith agus cóimeáil iad",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Leithead × doimhneacht × airde an earra chríochnaithe",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Toisí an earra chríochnaithe: leithead {w} mm, doimhneacht {d} mm, airde {h} mm. Tapáil chun iad a thaispeáint ar an tsamhail."
 }

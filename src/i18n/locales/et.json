@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Umbes {area} mm² üleulatuvaid osi. Parem on jagada mudel eraldi prinditavateks ja kokkupandavateks osadeks: iga osa prinditakse nii, et sisemised alad on ligipääsetavad.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Umbes {area} mm² üleulatuvaid osi. Parem on printida osad eraldi ja need kokku panna: iga osa prinditakse nii, et sisemised alad on ligipääsetavad.",
  "i perni diventano a scatto, da montare a mano": "tihvtid kinnituvad klõpsuga, need pannakse kokku käsitsi",
- "Sì, stampa le parti separate e montale": "Jah, prindi osad eraldi ja pane need kokku"
+ "Sì, stampa le parti separate e montale": "Jah, prindi osad eraldi ja pane need kokku",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Valmis eseme laius × sügavus × kõrgus",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Valmis eseme mõõdud: laius {w} mm, sügavus {d} mm, kõrgus {h} mm. Puuduta, et näha neid mudelil."
 }

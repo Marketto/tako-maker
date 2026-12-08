@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Aptuveni {area} mm² pārkaru. Labāk sadalīt modeli atsevišķās daļās, ko drukāt atsevišķi un samontēt: katra daļa drukājas ar pieejamām iekšējām zonām.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Aptuveni {area} mm² pārkaru. Labāk drukāt daļas atsevišķi un tās samontēt: katra daļa drukājas ar pieejamām iekšējām zonām.",
  "i perni diventano a scatto, da montare a mano": "tapas saslēdzas ar klikšķi, tās montē ar rokām",
- "Sì, stampa le parti separate e montale": "Jā, drukā daļas atsevišķi un samontē tās"
+ "Sì, stampa le parti separate e montale": "Jā, drukā daļas atsevišķi un samontē tās",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Gatavā priekšmeta platums × dziļums × augstums",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Gatavā priekšmeta izmēri: platums {w} mm, dziļums {d} mm, augstums {h} mm. Pieskarieties, lai tos parādītu modelī."
 }

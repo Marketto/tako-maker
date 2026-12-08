@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Environ {area} mm² de porte-à-faux. Mieux vaut diviser le modèle en pièces séparées à imprimer puis à assembler : chaque pièce s’imprime avec ses zones intérieures accessibles.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Environ {area} mm² de porte-à-faux. Mieux vaut imprimer les pièces séparément puis les assembler : chaque pièce s’imprime avec ses zones intérieures accessibles.",
  "i perni diventano a scatto, da montare a mano": "les pions deviennent à clipser, à monter à la main",
- "Sì, stampa le parti separate e montale": "Oui, imprime les pièces séparément et assemble-les"
+ "Sì, stampa le parti separate e montale": "Oui, imprime les pièces séparément et assemble-les",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Largeur × profondeur × hauteur de l’objet fini",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Dimensions de l’objet fini : largeur {w} mm, profondeur {d} mm, hauteur {h} mm. Touche pour les afficher sur le modèle."
 }

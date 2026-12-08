@@ -196,6 +196,9 @@ code { background: var(--surface-2); padding: 0 4px; border-radius: 4px; }
 .viewer-legend > span, .viewer-legend > button { display: inline-flex; align-items: center; gap: 0.3rem; background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: 999px; padding: 0.15rem 0.55rem; font-size: 0.78rem; }
 .viewer-legend button { pointer-events: auto; border: 1.5px solid transparent; color: inherit; font: inherit; font-size: 0.78rem; min-height: 40px; cursor: pointer; }
 .viewer-legend button.on { border-color: var(--accent); }
+.size-badge { position: absolute; top: 0.6rem; inset-inline-end: 0.6rem; z-index: 3; min-height: 40px; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.75rem; border-radius: 999px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--ink); font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
+.size-badge.on { border-color: var(--accent); background: var(--accent); color: #1a0b26; }
+.sea .size-badge { background: rgb(10 20 48 / 0.8); color: var(--sea-ink); border-color: #3a4a7e; }
 .motion-bar { position: absolute; top: 0.6rem; inset-inline-start: 0.6rem; z-index: 3; display: flex; gap: 0.4rem; }
 .motion-play { min-height: 40px; min-width: 40px; padding: 0.2rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
 .motion-play.on { border-color: var(--accent); background: var(--accent); color: #1a0b26; }
@@ -909,7 +912,8 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
   }
   .viewer-legend::-webkit-scrollbar { display: none; }
   .viewer-legend > span, .viewer-legend > button { flex: none; white-space: nowrap; font-size: 0.72rem; padding: 0.1rem 0.5rem; }
-  .motion-bar { top: 3.3rem; }
+  .motion-bar { top: 6.2rem; }
+  .size-badge { top: 3.3rem; font-size: 0.85rem; padding: 0.2rem 0.6rem; }
   .part-colors { top: 3.2rem; bottom: auto; max-height: calc(100% - 3.8rem); max-width: none; z-index: 6; }
   /* Titolo su due righe invece di troncarlo dopo poche lettere. */
   .topbar .title {

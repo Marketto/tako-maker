@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Um {area} mm² af yfirhengi. Betra að skipta líkaninu í aðskilda hluta sem eru prentaðir sér og settir saman: hver hluti prentast með aðgengileg innri svæði.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Um {area} mm² af yfirhengi. Betra að prenta hlutana sér og setja þá saman: hver hluti prentast með aðgengileg innri svæði.",
  "i perni diventano a scatto, da montare a mano": "pinnarnir verða smellupinnar, settir saman í höndunum",
- "Sì, stampa le parti separate e montale": "Já, prentaðu hlutana sér og settu þá saman"
+ "Sì, stampa le parti separate e montale": "Já, prentaðu hlutana sér og settu þá saman",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Breidd × dýpt × hæð fullbúna hlutarins",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Mál fullbúna hlutarins: breidd {w} mm, dýpt {d} mm, hæð {h} mm. Ýttu til að sýna þau á líkaninu."
 }

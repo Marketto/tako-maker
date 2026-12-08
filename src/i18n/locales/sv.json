@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Cirka {area} mm² överhäng. Bäst att dela upp modellen i separata delar som skrivs ut var för sig och monteras: varje del skrivs ut med åtkomliga inre ytor.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Cirka {area} mm² överhäng. Bäst att skriva ut delarna var för sig och montera dem: varje del skrivs ut med åtkomliga inre ytor.",
  "i perni diventano a scatto, da montare a mano": "stiften blir snäppstift som monteras för hand",
- "Sì, stampa le parti separate e montale": "Ja, skriv ut delarna var för sig och montera dem"
+ "Sì, stampa le parti separate e montale": "Ja, skriv ut delarna var för sig och montera dem",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Bredd × djup × höjd på det färdiga föremålet",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Mått på det färdiga föremålet: bredd {w} mm, djup {d} mm, höjd {h} mm. Tryck för att visa dem på modellen."
 }

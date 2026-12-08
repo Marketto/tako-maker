@@ -14,10 +14,11 @@ import { buildChain } from '../core/kinematics/chain';
 import { motionProgram } from '../core/kinematics/animation';
 import { animatedGlb } from '../core/export/glb';
 import { downloadBlob } from '../app/download';
-import { t } from '../i18n';
+import { fmtNum, t } from '../i18n';
 import { plateKeepFree } from '../core/plate';
 import { SeaBackdrop, SeaIconButton, SeaMessage, SeaPebble } from './sea/controls';
 import { Icon } from './Icon';
+import { overallSize } from '../core/analysis/size';
 
 type Tab = 'chat' | 'print' | 'assembly';
 
@@ -52,6 +53,8 @@ function WorkspaceInner({ session, onBack, onSettings }: { session: ProjectSessi
   const [playing, setPlaying] = useState(false);
   const [colorOf, setColorOf] = useState<string | null>(null);
   const [moving, setMoving] = useState(false);
+  const [showSize, setShowSize] = useState(false);
+  const finished = useMemo(() => overallSize(snap.parts), [snap.parts]);
   const printer = printerOf(setup!);
   const bed = bedOf(setup!, printer);
   // La zona della torre si mostra quando l'anteprima coincide con il piatto (stampa multicolore unica).
@@ -113,7 +116,19 @@ function WorkspaceInner({ session, onBack, onSettings }: { session: ProjectSessi
 
       <div className="ws-body">
         <div className="ws-viewer">
-          <Viewer3D parts={snap.parts} colors={colors} bed={bed} assembly={assemblyView} keepFree={keepFree} motion={moving && !assemblyView ? motion : null} />
+          <Viewer3D parts={snap.parts} colors={colors} bed={bed} assembly={assemblyView} keepFree={keepFree} motion={moving && !assemblyView ? motion : null} showSize={showSize && !assemblyView} />
+          {finished && !assemblyView && (
+            <button
+              className={`size-badge ${showSize ? 'on' : ''}`}
+              onClick={() => setShowSize(!showSize)}
+              aria-pressed={showSize}
+              aria-label={t('Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.', { w: fmtNum(finished.size[0], 1, 0), d: fmtNum(finished.size[1], 1, 0), h: fmtNum(finished.size[2], 1, 0) })}
+              title={t('Larghezza × profondità × altezza dell’oggetto finito')}
+            >
+              <Icon name="ruler" size={18} />
+              <span>{t('{w} × {d} × {h} mm', { w: fmtNum(finished.size[0], 1, 0), d: fmtNum(finished.size[1], 1, 0), h: fmtNum(finished.size[2], 1, 0) })}</span>
+            </button>
+          )}
           {motion && !assemblyView && (
             <div className="motion-bar">
               <button className={`motion-play ${moving ? 'on' : ''}`} onClick={() => setMoving(!moving)} aria-pressed={moving} aria-label={moving ? t('Ferma i movimenti') : t('Mostra i movimenti delle parti mobili')}>

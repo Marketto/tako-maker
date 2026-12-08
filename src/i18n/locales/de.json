@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Etwa {area} mm² Überhänge. Besser das Modell in getrennte Teile zum Drucken und Zusammenbauen aufteilen: Jedes Teil wird mit erreichbaren Innenbereichen gedruckt.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Etwa {area} mm² Überhänge. Besser die Teile getrennt drucken und zusammenbauen: Jedes Teil wird mit erreichbaren Innenbereichen gedruckt.",
  "i perni diventano a scatto, da montare a mano": "die Stifte rasten ein und werden von Hand eingesetzt",
- "Sì, stampa le parti separate e montale": "Ja, Teile getrennt drucken und zusammenbauen"
+ "Sì, stampa le parti separate e montale": "Ja, Teile getrennt drucken und zusammenbauen",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Breite × Tiefe × Höhe des fertigen Objekts",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Maße des fertigen Objekts: Breite {w} mm, Tiefe {d} mm, Höhe {h} mm. Tippe, um sie am Modell anzuzeigen."
 }

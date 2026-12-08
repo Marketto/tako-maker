@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Asi {area} mm² previsov. Oplatí sa rozdeliť model na samostatné diely na tlač a zmontovanie: každý diel sa tlačí s prístupnými vnútornými oblasťami.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Asi {area} mm² previsov. Oplatí sa vytlačiť diely zvlášť a zmontovať ich: každý diel sa tlačí s prístupnými vnútornými oblasťami.",
  "i perni diventano a scatto, da montare a mano": "kolíky budú zacvakávacie, zmontuješ ich ručne",
- "Sì, stampa le parti separate e montale": "Áno, vytlač diely zvlášť a zmontuj ich"
+ "Sì, stampa le parti separate e montale": "Áno, vytlač diely zvlášť a zmontuj ich",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Šírka × hĺbka × výška hotového predmetu",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Rozmery hotového predmetu: šírka {w} mm, hĺbka {d} mm, výška {h} mm. Ťuknutím ich zobrazíte na modeli."
 }
