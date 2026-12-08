@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Madwar {area} mm² ta' overhangs. Aħjar taqsam il-mudell f'partijiet separati biex tistampahom u tmuntahom: kull biċċa tiġi stampata biż-żoni ta' ġewwa li jintlaħqu.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Madwar {area} mm² ta' overhangs. Aħjar tistampa l-partijiet separati u tmuntahom: kull biċċa tiġi stampata biż-żoni ta' ġewwa li jintlaħqu.",
  "i perni diventano a scatto, da montare a mano": "il-pins isiru bi klikk u jiġu mmuntati bl-idejn",
- "Sì, stampa le parti separate e montale": "Iva, stampa l-partijiet separati u mmuntahom"
+ "Sì, stampa le parti separate e montale": "Iva, stampa l-partijiet separati u mmuntahom",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Wisa’ × fond × għoli tal-oġġett lest",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Qisien tal-oġġett lest: wisa’ {w} mm, fond {d} mm, għoli {h} mm. Agħfas biex turihom fuq il-mudell."
 }

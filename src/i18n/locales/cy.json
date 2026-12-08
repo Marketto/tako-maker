@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Tua {area} mm² o fargodion. Gwell rhannu'r model yn rhannau ar wahân i'w hargraffu a'u cydosod: mae pob darn yn argraffu gyda'r mannau mewnol o fewn cyrraedd.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Tua {area} mm² o fargodion. Gwell argraffu'r rhannau ar wahân a'u cydosod: mae pob darn yn argraffu gyda'r mannau mewnol o fewn cyrraedd.",
  "i perni diventano a scatto, da montare a mano": "mae'r pinnau'n troi'n rhai clipio, i'w cydosod â llaw",
- "Sì, stampa le parti separate e montale": "Ie, argraffa'r rhannau ar wahân a'u cydosod"
+ "Sì, stampa le parti separate e montale": "Ie, argraffa'r rhannau ar wahân a'u cydosod",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Lled × dyfnder × uchder y gwrthrych gorffenedig",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Maint y gwrthrych gorffenedig: lled {w} mm, dyfnder {d} mm, uchder {h} mm. Tapiwch i’w dangos ar y model."
 }

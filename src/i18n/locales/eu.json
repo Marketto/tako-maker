@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "{area} mm² inguru hegal. Hobe da eredua bereizita inprimatu eta muntatzeko piezetan zatitzea: pieza bakoitza barruko eremuak eskuragarri dituela inprimatzen da.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "{area} mm² inguru hegal. Hobe da piezak bereizita inprimatu eta muntatzea: pieza bakoitza barruko eremuak eskuragarri dituela inprimatzen da.",
  "i perni diventano a scatto, da montare a mano": "ziriak klik eginez lotzen dira, eskuz muntatzeko",
- "Sì, stampa le parti separate e montale": "Bai, inprimatu piezak bereizita eta muntatu"
+ "Sì, stampa le parti separate e montale": "Bai, inprimatu piezak bereizita eta muntatu",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Objektu amaituaren zabalera × sakonera × altuera",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Objektu amaituaren neurriak: zabalera {w} mm, sakonera {d} mm, altuera {h} mm. Sakatu ereduan erakusteko."
 }

@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "オーバーハングが約 {area} mm² あります。モデルを別々に印刷して組み立てるパーツに分けるのがおすすめです。各パーツは内側に手が届く状態で印刷できます。",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "オーバーハングが約 {area} mm² あります。パーツを別々に印刷して組み立てるのがおすすめです。各パーツは内側に手が届く状態で印刷できます。",
  "i perni diventano a scatto, da montare a mano": "ピンははめ込み式になり、手で組み立てます",
- "Sì, stampa le parti separate e montale": "はい、パーツを別々に印刷して組み立てる"
+ "Sì, stampa le parti separate e montale": "はい、パーツを別々に印刷して組み立てる",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "完成品の幅 × 奥行き × 高さ",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "完成品のサイズ：幅 {w} mm、奥行き {d} mm、高さ {h} mm。タップするとモデル上に表示します。"
 }

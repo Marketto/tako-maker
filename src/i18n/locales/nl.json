@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Ongeveer {area} mm² overhang. Beter het model opdelen in losse delen om apart te printen en in elkaar te zetten: elk deel print met een bereikbare binnenkant.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Ongeveer {area} mm² overhang. Beter de delen los printen en in elkaar zetten: elk deel print met een bereikbare binnenkant.",
  "i perni diventano a scatto, da montare a mano": "de pinnen worden klikpinnen, met de hand te monteren",
- "Sì, stampa le parti separate e montale": "Ja, print de delen los en zet ze in elkaar"
+ "Sì, stampa le parti separate e montale": "Ja, print de delen los en zet ze in elkaar",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Breedte × diepte × hoogte van het eindproduct",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Afmetingen van het eindproduct: breedte {w} mm, diepte {d} mm, hoogte {h} mm. Tik om ze op het model te tonen."
 }

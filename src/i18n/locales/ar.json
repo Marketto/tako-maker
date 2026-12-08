@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "نحو {area} mm² من الأجزاء البارزة. الأفضل تقسيم النموذج إلى أجزاء منفصلة تُطبع وحدها ثم تُركّب: تُطبع كل قطعة ومناطقها الداخلية في المتناول.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "نحو {area} mm² من الأجزاء البارزة. الأفضل طباعة الأجزاء منفصلة ثم تركيبها: تُطبع كل قطعة ومناطقها الداخلية في المتناول.",
  "i perni diventano a scatto, da montare a mano": "تصبح الأوتاد بالكبس وتُركّب يدويًا",
- "Sì, stampa le parti separate e montale": "نعم، اطبع الأجزاء منفصلة وركّبها"
+ "Sì, stampa le parti separate e montale": "نعم، اطبع الأجزاء منفصلة وركّبها",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "العرض × العمق × الارتفاع للقطعة النهائية",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "مقاسات القطعة النهائية: العرض {w} mm، العمق {d} mm، الارتفاع {h} mm. اضغط لعرضها على النموذج."
 }

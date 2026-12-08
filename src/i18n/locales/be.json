@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Каля {area} mm² навісанняў. Лепш падзяліць мадэль на асобныя дэталі для друку і зборкі: кожная дэталь друкуецца з даступнымі ўнутранымі зонамі.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Каля {area} mm² навісанняў. Лепш надрукаваць дэталі асобна і сабраць іх: кожная дэталь друкуецца з даступнымі ўнутранымі зонамі.",
  "i perni diventano a scatto, da montare a mano": "штыфты становяцца на зашчапцы, збіраюцца ўручную",
- "Sì, stampa le parti separate e montale": "Так, надрукуй дэталі асобна і сабяры іх"
+ "Sì, stampa le parti separate e montale": "Так, надрукуй дэталі асобна і сабяры іх",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Шырыня × глыбіня × вышыня гатовага прадмета",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Памеры гатовага прадмета: шырыня {w} mm, глыбіня {d} mm, вышыня {h} mm. Націсніце, каб паказаць іх на мадэлі."
 }

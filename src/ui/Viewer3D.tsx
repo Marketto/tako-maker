@@ -4,7 +4,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { PartResult } from '../core/geometry/evaluate';
 import type { AssemblyStep } from '../core/assembly/plan';
 import type { Vec3 } from '../core/types';
-import { t } from '../i18n';
+import { fmtNum, t } from '../i18n';
+import { overallSize } from '../core/analysis/size';
 import { placeAvoiding, type Rect } from '../core/plate/primeTower';
 import { setViewerCapture } from './viewerCapture';
 import { poseMatrices, type Chain } from '../core/kinematics/chain';
@@ -23,6 +24,8 @@ interface Props {
   keepFree?: Rect | null;
   /** Movimenti da animare (parti mobili), quando l'utente preme «Muovi». */
   motion?: { chain: Chain; program: MotionProgram } | null;
+  /** Mostra le quote dell'oggetto finito (larghezza, profondità, altezza). */
+  showSize?: boolean;
 }
 
 interface SceneRefs {
@@ -34,6 +37,8 @@ interface SceneRefs {
   bed: THREE.Group;
   meshes: Map<string, THREE.Mesh>;
   anim: { partId: string; from: THREE.Vector3; start: number } | null;
+  /** Quote dell'ingombro disegnate sul modello. */
+  size: THREE.Group | null;
   /** Animazione dei movimenti in corso. */
   motion: { chain: Chain; program: MotionProgram; start: number } | null;
   lastFitKey: string;
@@ -68,7 +73,7 @@ async function renderCover(r: SceneRefs): Promise<Uint8Array | undefined> {
   }
 }
 
-export function Viewer3D({ parts, colors, bed, assembly, keepFree = null, motion = null }: Props) {
+export function Viewer3D({ parts, colors, bed, assembly, keepFree = null, motion = null, showSize = false }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const refs = useRef<SceneRefs | null>(null);
 
@@ -95,7 +100,7 @@ export function Viewer3D({ parts, colors, bed, assembly, keepFree = null, motion
     const group = new THREE.Group();
     const bedGroup = new THREE.Group();
     scene.add(group, bedGroup);
-    const r: SceneRefs = { renderer, scene, camera, controls, group, bed: bedGroup, meshes: new Map(), anim: null, motion: null, lastFitKey: '' };
+    const r: SceneRefs = { renderer, scene, camera, controls, group, bed: bedGroup, meshes: new Map(), anim: null, motion: null, size: null, lastFitKey: '' };
     refs.current = r;
 
     const resize = () => {
@@ -257,6 +262,65 @@ export function Viewer3D({ parts, colors, bed, assembly, keepFree = null, motion
       r.anim = { partId: cur.partId, from, start: performance.now() };
     } else r.anim = null;
   }, [assembly, parts]);
+
+  // Quote dell'oggetto finito: scatola sottile e tre misure in mm sui lati.
+  useEffect(() => {
+    const r = refs.current!;
+    if (r.size) {
+      r.group.remove(r.size);
+      r.size.traverse((o) => {
+        const m = o as THREE.Mesh;
+        m.geometry?.dispose();
+        const mat = m.material as THREE.Material & { map?: THREE.Texture };
+        mat?.map?.dispose();
+        mat?.dispose();
+      });
+      r.size = null;
+    }
+    const all = overallSize(parts);
+    if (!showSize || !all) return;
+    const [w, d, h] = all.size;
+    const [x0, y0, z0] = all.min;
+    const [x1, y1, z1] = all.max;
+    const g = new THREE.Group();
+    const color = 0xff4fa0;
+    const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, d, h)), new THREE.LineDashedMaterial({ color, dashSize: 2, gapSize: 1.5, transparent: true, opacity: 0.8 }));
+    box.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    box.computeLineDistances();
+    g.add(box);
+    const big = Math.max(w, d, h);
+    const off = big * 0.06;
+    const line = (a: THREE.Vector3, b: THREE.Vector3) => g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color })));
+    const label = (text: string, at: THREE.Vector3) => {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 96;
+      const ctx = c.getContext('2d')!;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.beginPath();
+      ctx.roundRect(4, 14, 248, 68, 34);
+      ctx.fill();
+      ctx.fillStyle = '#7a1450';
+      ctx.font = 'bold 44px Fredoka Variable, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 128, 50);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
+      s.position.copy(at);
+      s.scale.set(big * 0.22, big * 0.0825, 1);
+      s.renderOrder = 10;
+      g.add(s);
+    };
+    // Larghezza sul bordo davanti in basso, profondità sul lato destro in basso, altezza sullo spigolo davanti a destra.
+    line(new THREE.Vector3(x0, y0 - off, z0), new THREE.Vector3(x1, y0 - off, z0));
+    label(t('{n} mm', { n: fmtNum(w, 1, 0) }), new THREE.Vector3((x0 + x1) / 2, y0 - off * 2.2, z0));
+    line(new THREE.Vector3(x1 + off, y0, z0), new THREE.Vector3(x1 + off, y1, z0));
+    label(t('{n} mm', { n: fmtNum(d, 1, 0) }), new THREE.Vector3(x1 + off * 2.6, (y0 + y1) / 2, z0));
+    line(new THREE.Vector3(x1 + off, y0 - off, z0), new THREE.Vector3(x1 + off, y0 - off, z1));
+    label(t('{n} mm', { n: fmtNum(h, 1, 0) }), new THREE.Vector3(x1 + off * 2.6, y0 - off, (z0 + z1) / 2));
+    r.group.add(g);
+    r.size = g;
+  }, [showSize, parts]);
 
   // Movimenti: animazione delle parti mobili
   useEffect(() => {

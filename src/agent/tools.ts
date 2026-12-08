@@ -1,5 +1,6 @@
 import type { Design, PrinterSpec, Question, UserSetup } from '../core/types';
 import { motionSummary } from '../core/analysis/motion';
+import { overallSize } from '../core/analysis/size';
 import type { MotionReport } from '../core/kinematics/motion';
 import { applyOps, DesignError, type DesignOp } from '../core/design/ops';
 import type { AnalysisReport } from '../core/analysis';
@@ -145,7 +146,9 @@ export function partsText(d: Design, parts: PartStat[], setup: UserSetup): strin
 
 /** Parti e analisi in testo per l'AI (usato anche dall'app per il connettore). */
 export function analysisText(d: Design, parts: PartStat[], setup: UserSetup, r: AnalysisReport): string {
-  return `Parti: ${partsText(d, parts, setup)}\nAnalisi:\n${reportText(r)}\n${r.summary}`;
+  const all = overallSize(parts);
+  const size = all ? `\nOggetto finito (montato): ${all.size.map((v) => v.toFixed(0)).join('×')} mm (larghezza×profondità×altezza)` : '';
+  return `Parti: ${partsText(d, parts, setup)}${size}\nAnalisi:\n${reportText(r)}\n${r.summary}`;
 }
 
 export type ToolOutcome =
@@ -197,7 +200,9 @@ export async function runTool(name: string, input: unknown, env: ToolEnv): Promi
       } catch {
         image = undefined; // l'istantanea è un aiuto: se fallisce si prosegue senza
       }
-      return { kind: 'result', content: `OK. Parti: ${partsText(next, ev.parts, env.setup)}\nAnalisi:\n${reportText(report)}`, image };
+      const all = overallSize(ev.parts);
+      const size = all ? `\nOggetto finito (montato): ${all.size.map((v) => v.toFixed(0)).join('×')} mm (larghezza×profondità×altezza)` : '';
+      return { kind: 'result', content: `OK. Parti: ${partsText(next, ev.parts, env.setup)}${size}\nAnalisi:\n${reportText(report)}`, image };
     }
     case 'consulta_catalogo': {
       const topics = Array.isArray(args.argomenti) ? args.argomenti.map(String) : undefined;

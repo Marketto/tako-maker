@@ -4,6 +4,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
+- **Misure dell'oggetto finito (08/12):** in alto a destra sull'anteprima c'è la pastiglia «L × P × A mm». Toccandola compaiono sul modello 3D la scatola tratteggiata e le tre quote. Controllare a 390 px che non copra i pulsanti «Muovi» e «3D», che sul telefono ora sono sotto.
 - **Supporti in zone chiuse (08/12):**
   - Sulla seppia a spinta devono comparire gli avvisi «zona chiusa» per il corpo, per le braccia e per le camme.
   - Su un guscio con una ruota dentro deve comparire la proposta di stampare le parti separate.

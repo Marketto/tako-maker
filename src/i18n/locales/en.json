@@ -815,5 +815,8 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "About {area} mm² of overhangs. Better to split the model into separate parts to print and assemble: each piece prints with its inner areas reachable.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "About {area} mm² of overhangs. Better to print the parts separately and assemble them: each piece prints with its inner areas reachable.",
  "i perni diventano a scatto, da montare a mano": "pins become snap-fit, assembled by hand",
- "Sì, stampa le parti separate e montale": "Yes, print the parts separately and assemble them"
+ "Sì, stampa le parti separate e montale": "Yes, print the parts separately and assemble them",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Width × depth × height of the finished object",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Size of the finished object: width {w} mm, depth {d} mm, height {h} mm. Tap to show them on the model."
 }
