@@ -9,6 +9,7 @@ import { locale, t } from '../i18n';
 import { CloudHomeNotice } from './CloudBackup';
 import { cloud, CLOUD_NAME, useCloud } from '../app/cloud';
 import { SeaBackdrop, SeaButton, SeaChoice, SeaDelete, SeaIconButton, SeaNotice, SeaSlab } from './sea/controls';
+import { Icon } from './Icon';
 
 export function Home({ onOpen, onSettings, onFilaments }: { onOpen: (id: string) => void; onSettings: () => void; onFilaments: () => void }) {
   const { setup, keys } = useStore();
@@ -36,13 +37,13 @@ export function Home({ onOpen, onSettings, onFilaments }: { onOpen: (id: string)
       <SeaBackdrop />
       <header className="topbar">
         <div className="brand">
-          <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" width={28} height={28} />
+          <img src={`${import.meta.env.BASE_URL}icons/favicon.svg`} alt="" width={28} height={28} />
           <span>Printopus</span>
         </div>
         <div className="row gap">
           <InstallButton />
           <MusicButton sea />
-          <SeaIconButton shell="dollar" onClick={onSettings} aria-label={t('Impostazioni')}>⚙</SeaIconButton>
+          <SeaIconButton shell="dollar" onClick={onSettings} aria-label={t('Impostazioni')}><Icon name="settings" size={22} /></SeaIconButton>
         </div>
       </header>
 
@@ -66,7 +67,7 @@ export function Home({ onOpen, onSettings, onFilaments }: { onOpen: (id: string)
         )}
 
         <SeaButton big className="new-project-sea" onClick={() => create()}>
-          <span className="plus" aria-hidden="true">+</span>
+          <span className="plus" aria-hidden="true"><Icon name="plus" size={24} /></span>
           <span className="new-project-text">
             <strong>{t('Nuovo modello')}</strong>
             <span className="small">{t('Descrivi cosa vuoi stampare')}</span>

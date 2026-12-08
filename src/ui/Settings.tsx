@@ -8,6 +8,7 @@ import { fmtNum, t } from '../i18n';
 import { LanguagePicker } from './LanguagePicker';
 import { CloudSettings } from './CloudBackup';
 import { SeaButton, SeaIconButton, SeaSwitch } from './sea/controls';
+import { Icon } from './Icon';
 
 function useSpend() {
   const { settings } = useStore();
@@ -90,7 +91,7 @@ export function SettingsDialog({ onClose, onEditSetup, onFilaments }: { onClose:
       <div className="sheet sea" role="dialog" aria-modal="true" aria-label={t('Impostazioni')} onClick={(e) => e.stopPropagation()}>
         <header className="sheet-head">
           <h2>{t('Impostazioni')}</h2>
-          <SeaIconButton shell="dollar" small onClick={onClose} aria-label={t('Chiudi')}>×</SeaIconButton>
+          <SeaIconButton shell="dollar" small onClick={onClose} aria-label={t('Chiudi')}><Icon name="close" size={20} /></SeaIconButton>
         </header>
 
         <section>

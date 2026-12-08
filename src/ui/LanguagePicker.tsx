@@ -1,11 +1,12 @@
 import { store } from '../app/store';
 import { LOCALES, locale, setLocale, t } from '../i18n';
+import { Icon } from './Icon';
 
 /** Scelta della lingua: salvata nelle impostazioni, applicata subito. */
 export function LanguagePicker() {
   return (
     <label className="lang-picker">
-      <span aria-hidden="true">🌐</span>
+      <Icon name="globe" size={18} />
       <span className="sr-only">{t('Lingua')}</span>
       <select
         value={locale()}

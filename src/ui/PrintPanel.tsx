@@ -13,6 +13,7 @@ import { orientLabel } from '../core/analysis';
 import { isDesignDown, supportGrams } from '../core/geometry/orient';
 import { material } from '../data/materials';
 import { PublishPanel } from './PublishPanel';
+import { Icon } from './Icon';
 
 export function PrintPanel({ session, snap }: { session: ProjectSession; snap: Snapshot }) {
   const { setup } = useStore();
@@ -160,7 +161,7 @@ export function PrintPanel({ session, snap }: { session: ProjectSession; snap: S
       {(report?.warnings.length ?? 0) + snap.geometryErrors.length > 0 && (
         <div className="warnings">
           {[...snap.geometryErrors, ...(report?.warnings ?? [])].map((w, i) => (
-            <div key={i}>⚠ {w}</div>
+            <div key={i}><Icon name="warning" size={16} /> {w}</div>
           ))}
         </div>
       )}

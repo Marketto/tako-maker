@@ -10,6 +10,7 @@ import { fmtTokens } from './Settings';
 import { SeaChoice, SeaError, SeaGlass } from './sea/controls';
 import { GLOW } from './sea/shapes';
 import { connectorBase, mcpUrl } from '../app/connector';
+import { Icon } from './Icon';
 
 /** Sotto una risposta: costo (chiavi API) e token, esatti o stimati. */
 function costLine(m: ChatItem): string {
@@ -217,7 +218,7 @@ function ManualCard({ session, snap }: { session: ProjectSession; snap: Snapshot
             {'share' in navigator && <button className="btn small" onClick={() => void share()}>{t('Condividi')}</button>}
             {!m.correction &&
               CHAT_LINKS.map((c) => (
-                <a key={c.name} className="btn small ghost" href={c.url} target="_blank" rel="noreferrer">{c.name} ↗</a>
+                <a key={c.name} className="btn small ghost" href={c.url} target="_blank" rel="noreferrer">{c.name} <Icon name="external" size={16} /></a>
               ))}
           </div>
           <details>
@@ -272,7 +273,7 @@ function ConnectorPanel({ session, snap }: { session: ProjectSession; snap: Snap
   // quindi quando è lunga conviene ripartire. Modello e ultimi messaggi restano nel connettore.
   const newChat = (
     <a className="btn small ghost" href={`https://claude.ai/new?q=${encodeURIComponent(starter)}`} target="_blank" rel="noreferrer" onClick={() => void copy('start', starter)} title={t('Apre una conversazione nuova con il codice: consuma meno token di una chat lunga.')}>
-      {t('Nuova chat')} ↗
+      {t('Nuova chat')} <Icon name="external" size={16} />
     </a>
   );
   // Quando la chat ha aperto il progetto il pannello si chiude: restano «Scollega» ed «Espandi».
@@ -305,7 +306,7 @@ function ConnectorPanel({ session, snap }: { session: ProjectSession; snap: Snap
           <div className="row gap wrap">
             <code className="connector-url">{starter}</code>
             <button className="btn small primary" onClick={() => void copy('start', starter)}>{copied === 'start' ? t('Copiato ✓') : t('Copia')}</button>
-            <a className="btn small ghost" href={`https://claude.ai/new?q=${encodeURIComponent(starter)}`} target="_blank" rel="noreferrer">Claude ↗</a>
+            <a className="btn small ghost" href={`https://claude.ai/new?q=${encodeURIComponent(starter)}`} target="_blank" rel="noreferrer">Claude <Icon name="external" size={16} /></a>
           </div>
         </li>
         <li>

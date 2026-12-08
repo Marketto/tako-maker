@@ -3,6 +3,7 @@ import { cloud, cloudKinds, CLOUD_NAME, exportAll, importFile, useCloud } from '
 import { downloadBlob } from '../app/download';
 import { locale, t } from '../i18n';
 import { SeaButton, SeaNotice } from './sea/controls';
+import { Icon } from './Icon';
 
 /* Backup dei progetti: cloud facoltativo (Dropbox, Google Drive) e file da scaricare. */
 
@@ -125,7 +126,7 @@ export function CloudHomeNotice({ onSettings }: { onSettings: () => void }) {
   if (c.kind)
     return (
       <p className="muted small cloud-line" role="status">
-        ☁ {c.status === 'busy' ? t('Sincronizzo con {provider}…', { provider: CLOUD_NAME[c.kind] }) : t('Salvati anche su {provider}', { provider: CLOUD_NAME[c.kind] })}
+        <Icon name="cloud" size={16} /> {c.status === 'busy' ? t('Sincronizzo con {provider}…', { provider: CLOUD_NAME[c.kind] }) : t('Salvati anche su {provider}', { provider: CLOUD_NAME[c.kind] })}
       </p>
     );
   return (
@@ -140,7 +141,7 @@ export function RestoreChoices() {
   const kinds = cloudKinds();
   const imp = useImport();
   const c = useCloud();
-  if (c.kind && c.status === 'busy') return <p className="muted small" role="status">☁ {t('Cerco i tuoi progetti su {provider}…', { provider: CLOUD_NAME[c.kind] })}</p>;
+  if (c.kind && c.status === 'busy') return <p className="muted small" role="status"><Icon name="cloud" size={16} /> {t('Cerco i tuoi progetti su {provider}…', { provider: CLOUD_NAME[c.kind] })}</p>;
   return (
     <div className="restore">
       <p className="muted small">{t('Hai già usato Printopus? Ritrova stampante e progetti:')}</p>

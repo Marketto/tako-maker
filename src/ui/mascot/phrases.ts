@@ -12,7 +12,10 @@ export type PhraseKind =
   | 'export'
   | 'montaggio'
   | 'coccola'
-  | 'ozio';
+  | 'carezza'
+  | 'abbraccio'
+  | 'ozio'
+  | 'sonno';
 
 export const PHRASES: Record<PhraseKind, string[]> = {
   benvenuto: [
@@ -65,10 +68,22 @@ export const PHRASES: Record<PhraseKind, string[]> = {
     msg('Ancora! Ancora!'),
     msg('Mi sono ricordata di bere acqua. E tu?'),
   ],
+  carezza: [
+    msg('Che coccole! Mi fai arrossire ♡'),
+    msg('Mmm, che bello… blub ♡'),
+  ],
+  abbraccio: [
+    msg('Un abbraccio a otto tentacoli!'),
+    msg('Stringi stringi, ti voglio bene ✦'),
+  ],
   ozio: [
     msg('Fai una pausa se ti serve, io ti aspetto ♪'),
     msg('Ricordati di sgranchirti un po’!'),
     msg('Tutto bene? Sono qui se ti serve.'),
+  ],
+  sonno: [
+    msg('Zzz… faccio un pisolino, svegliami quando vuoi'),
+    msg('Mi riposo un attimo tra le alghe… zzz'),
   ],
 };
 
