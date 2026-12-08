@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "сапло {nozzle} °C, стол {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Падабаецца Printopus? Падтрымай праект на Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Гэтыя дэталі злучаюцца намаляванымі мацаваннямі, без адкалібраваных зазораў: {pairs}. Калі дэталь мае круціцца або фіксавацца пстрычкай у становішчы, папрасі асістэнта зрабіць шарнір (паваротны штыфт з зашчапкай, фіксатары): зазор разлічыць праграма. Астатнія мацаванні правер на пробных узорах, перш чым друкаваць усё.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Візуальная праверка: пасля кожнай змены асістэнт глядзіць на мадэль і выпраўляе яе, калі яна атрымалася дрэнна (каля 800 токенаў дадаткова на выяву)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Візуальная праверка: пасля кожнай змены асістэнт глядзіць на мадэль і выпраўляе яе, калі яна атрымалася дрэнна (каля 800 токенаў дадаткова на выяву)",
+ "{name} (non si attacca alle parti vicine)": "{name} (не прыліпае да суседніх частак)",
+ "Cambia il colore di {name}": "Змяніць колер {name}",
+ "Colore di {name}": "Колер: {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Датыкаецца да {names} з {material}: {mine} і {material} не зліпаюцца паміж сабой."
 }

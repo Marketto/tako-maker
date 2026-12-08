@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "ffroenell {nozzle} °C, gwely {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Wyt ti'n hoffi Printopus? Cefnoga'r prosiect ar Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Mae'r rhannau hyn yn cael eu cysylltu â chysylltiadau wedi'u lluniadu, heb y bylchau wedi'u graddnodi: {pairs}. Os oes rhaid i ran droi neu glicio i'w lle, gofyn i'r cynorthwyydd am gymal (pin troi sy'n clicio, safleoedd clicio): mae'r ap yn cyfrifo'r bwlch. Profa'r cysylltiadau eraill gyda'r darnau prawf cyn argraffu'r cyfan.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Gwiriad gweledol: ar ôl pob newid mae’r cynorthwyydd yn edrych ar y model ac yn ei gywiro os nad yw wedi dod allan yn dda (tua 800 tocyn ychwanegol i bob delwedd)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Gwiriad gweledol: ar ôl pob newid mae’r cynorthwyydd yn edrych ar y model ac yn ei gywiro os nad yw wedi dod allan yn dda (tua 800 tocyn ychwanegol i bob delwedd)",
+ "{name} (non si attacca alle parti vicine)": "{name} (ddim yn glynu wrth y rhannau cyfagos)",
+ "Cambia il colore di {name}": "Newid lliw {name}",
+ "Colore di {name}": "Lliw {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Yn cyffwrdd â {names}, mewn {material}: dydy {mine} a {material} ddim yn glynu wrth ei gilydd."
 }

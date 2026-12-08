@@ -159,6 +159,8 @@ export interface Joint {
       undefined = sceglie l'app (quello con meno supporti). `loose` (solo per i campioni di prova):
       perno liscio senza fermo, i due pezzi si infilano a mano. */
   print?: RotaryPrint | 'loose';
+  /** Solo `hinge`: lunghezza e quota dell'origine lungo l'asse si adattano allo spessore delle due parti (snodi dei corpi flexi). */
+  fit?: boolean;
 }
 
 export type RotaryPrint = 'in-place' | 'snap';

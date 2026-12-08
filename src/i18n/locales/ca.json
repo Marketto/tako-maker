@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "broquet {nozzle} °C, llit {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "T’agrada Printopus? Dona suport al projecte a Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Aquestes peces s’uneixen amb encaixos dibuixats, sense els jocs calibrats: {pairs}. Si una peça ha de girar o encaixar en posició, demana a l’assistent una articulació (eix giratori a pressió, retencions): el joc el calcula l’app. Prova els altres encaixos amb les mostres de prova abans d’imprimir-ho tot.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Control visual: després de cada canvi l’assistent mira el model i el corregeix si ha sortit malament (uns 800 tokens més per imatge)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Control visual: després de cada canvi l’assistent mira el model i el corregeix si ha sortit malament (uns 800 tokens més per imatge)",
+ "{name} (non si attacca alle parti vicine)": "{name} (no s'enganxa a les peces veïnes)",
+ "Cambia il colore di {name}": "Canvia el color de {name}",
+ "Colore di {name}": "Color de {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Toca {names}, en {material}: {mine} i {material} no s'enganxen entre si."
 }

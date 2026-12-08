@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "nozzle {nozzle} °C, bed {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Like Printopus? Support the project on Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "These parts are joined by hand-drawn couplings, without calibrated clearances: {pairs}. If a part has to turn or click into position, ask the assistant for a joint (snap-fit rotating pin, detents): the app calculates the clearance. Test the other couplings with the test pieces before printing everything.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visual check: after every change the assistant looks at the model and fixes it if it came out badly (about 800 extra tokens per image)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visual check: after every change the assistant looks at the model and fixes it if it came out badly (about 800 extra tokens per image)",
+ "{name} (non si attacca alle parti vicine)": "{name} (doesn't stick to the nearby parts)",
+ "Cambia il colore di {name}": "Change the color of {name}",
+ "Colore di {name}": "Color of {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Touches {names}, in {material}: {mine} and {material} don't stick to each other."
 }

@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "喷嘴 {nozzle} °C，热床 {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "喜欢 Printopus？在 Ko-fi 上支持这个项目",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "这些零件通过手工绘制的连接结构相连，没有使用校准后的间隙：{pairs}。如果某个零件需要转动或卡入定位，请让助手改用关节（卡扣式转轴、定位卡点）：间隙由应用计算。其他连接请先用测试样件试过，再打印全部。",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "视觉检查：每次修改后，助手会查看模型，如果效果不好就修正（每张图片约多用 800 个 token）"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "视觉检查：每次修改后，助手会查看模型，如果效果不好就修正（每张图片约多用 800 个 token）",
+ "{name} (non si attacca alle parti vicine)": "{name}（不粘附相邻部件）",
+ "Cambia il colore di {name}": "更改 {name} 的颜色",
+ "Colore di {name}": "{name} 的颜色",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "接触 {material} 材质的 {names}：{mine} 和 {material} 互不粘附。"
 }
