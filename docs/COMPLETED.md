@@ -2,6 +2,10 @@
 
 Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.md](TODO.md).
 
+## Dicembre 2026
+
+- **08/12 – Icona nuova sul modello di Ottoteca.** Scelta nella pagina di proposte di app-forge (R04): Takotta intera e centrata sugli occhi, rifinita (contorno, ombre, lucido), con una bobina di filamento in un tentacolo, di lato, su gradiente pastello. La fonte è `tools/mascot/icona-app/`: `takotta.py` la copia in `public/icons/` invece di disegnare l'icona, così rigenerando resta uguale.
+
 ## Novembre 2026
 
 - **18/11 – Meccanismi sui giunti, non disegnati a mano.** Nato dal cruscotto da bracciolo stampato: il perno a baionetta del volante si sfilava, la manetta scendeva al minimo urto e la raganella non scattava. Causa comune: l'assistente aveva disegnato a mano baionetta, lamelle e ruota dentata, mentre lo scatto dei giunti dell'app era spento e tra volante e supporto non c'era nessun giunto. Così né i giochi calibrati né il precarico delle lamelle venivano applicati. Ora le istruzioni dell'assistente (`dsl.md`, catalogo «cerniere» e «fermi») chiedono un giunto `rotary` per ogni parte che gira, `print: snap` per montarla a scatto, `detent` per le posizioni e la raganella con molte posizioni (testata con 12 scatti ogni 30°). Gli agganci disegnati a mano tra parti separate fanno scattare un avviso. Corretto anche `fitPairs`: non vedeva la spina di un pezzo grande infilata in un pezzo piccolo, quindi mancava il campione «Aggancio». Infine, se il modello imita un oggetto vero (manetta, leva del cambio), l'assistente parte dalla forma tipica e la descrive, così l'utente può correggerla prima di stampare.

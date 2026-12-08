@@ -389,6 +389,13 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(root, 'src/ui/mascot'), exist_ok=True)
     open(os.path.join(root, 'src/ui/mascot/sprites.ts'), 'w').write(ts)
     icons = os.path.join(root, 'public/icons')
-    open(os.path.join(icons, 'icon.svg'), 'w').write(icon_svg(512))
-    open(os.path.join(icons, 'icon-maskable.svg'), 'w').write(icon_svg(512, pad=0.12))
+    # Icona dell'app composta con app-forge (R04, modello Ottoteca, proposte del 2026-12-08): Takotta rifinita con la
+    # bobina di filamento. Se c'è in tools/mascot/icona-app/ vince su icon_svg (per rifarla: proposte in app-forge).
+    composta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icona-app')
+    if os.path.isdir(composta):
+        for src, dst in (('icon.svg', 'icon.svg'), ('maskable.svg', 'icon-maskable.svg')):
+            open(os.path.join(icons, dst), 'w').write(open(os.path.join(composta, src)).read())
+    else:
+        open(os.path.join(icons, 'icon.svg'), 'w').write(icon_svg(512))
+        open(os.path.join(icons, 'icon-maskable.svg'), 'w').write(icon_svg(512, pad=0.12))
     print('sprites e icone generati')
