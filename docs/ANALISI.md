@@ -198,3 +198,44 @@ nella posizione d'uso; il 3MF e gli STL escono già girati.
 - **Scelta dell'utente**: scheda Stampa → «Come appoggiarlo sul piatto», salvata in `printPlan.orient`. Se la posizione
   scelta ha supporti fragili, l'analisi avvisa e propone (domanda a opzioni, zero token) la migliore senza zone fragili.
 - I risultati sono in cache nel Worker: scegliere una posizione o cambiare colore non ricalcola le posizioni.
+
+## Movimenti delle parti mobili (`src/core/kinematics/`)
+
+Il controllo parte dopo l'anteprima: nel worker della geometria, su una copia delle mesh finali, con un limite di 2,5 s. Se il tempo finisce prima, il risultato è segnato come parziale e c'è un avviso.
+
+**Catena (`chain.ts`)**
+- Ogni giunto muove la sua parte B e tutto quello che è appeso a lei.
+- Le parti senza giunto che toccano una parte mobile (occhi, decorazioni: coppie `touching` del calcolo) si muovono con lei.
+- Una parte che è B di due giunti, o un anello di giunti, è un errore.
+- Rotazioni con la regola della mano destra attorno all'asse, cursori in mm.
+- Le stesse matrici servono al controllo, all'anteprima animata e al file `.glb`.
+
+**Controllo (`motion.ts`)**
+1. **Ogni giunto da solo.**
+   - Con `range`: si percorre tutto il movimento previsto e si segnala il primo urto.
+   - Senza `range`: si cerca fin dove si muove, a passi di 7,5° o di 1 mm, e quale parte lo ferma.
+   - Perni: giro completo se non urtano mai.
+   - Cerniere: fino a ±180°.
+   - Cursori: finché la parte esce del tutto dalla guida, e allora «si sfila».
+2. **Combinazioni.** Tutti i giunti al minimo, tutti al massimo, alternati, più 12 posizioni a caso dentro i movimenti liberi. Un urto che compare solo qui è segnalato come «muovendo più parti insieme».
+3. **Presa.** Nella posizione disegnata e agli estremi, la parte mobile (con quelle appese) viene spinta in linea retta lungo l'asse e le due perpendicolari, da 1 mm fino a uscire del tutto. Se non tocca mai niente «si sfila». Per i cursori si prova solo di lato.
+
+Un urto è una compenetrazione oltre 0,5 mm³ (8 mm³ tra le due parti di un giunto con gli scatti, dove la costola entra nelle scanalature). Gli avvisi tradotti sono in `analysis/motion.ts`. All'AI arriva anche «Movimenti liberi senza urti», cioè fin dove va ogni giunto e cosa lo ferma.
+
+**Animazione (`animation.ts`)**
+- Ogni giunto oscilla dalla posizione disegnata ai suoi estremi liberi (85%), con uno sfasamento tra giunti vicini, così le catene ondeggiano.
+- I perni liberi fanno un giro intero.
+- Nell'app c'è il pulsante «Muovi» sull'anteprima.
+- «⬇ 3D» scarica un `.glb` (glTF 2.0, `core/export/glb.ts`) che contiene:
+  - le parti con i loro colori;
+  - un'animazione «Tutti i movimenti» e una per ogni parte mobile;
+  - unità in metri, asse Y in alto, base a terra.
+
+## Colori per piatto
+
+`tooManyColors` (`analysis/filamentChoice.ts`) avvisa quando un piatto ha più filamenti diversi di quelli che la stampante stampa insieme:
+- gli slot del sistema multicolore, se l'utente lo ha;
+- altrimenti 1.
+
+Con le parti separate o il cambio colore a quota ogni piatto ha un colore solo. Lo stesso avviso compare nella scelta del colore di una parte. Nella stessa scelta, una casella permette di ricolorare insieme tutte le parti dello stesso colore, saltando quelle a cui il nuovo materiale non si attaccherebbe.
+

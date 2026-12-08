@@ -7,6 +7,8 @@ import type { Vec3 } from '../core/types';
 import { t } from '../i18n';
 import { placeAvoiding, type Rect } from '../core/plate/primeTower';
 import { setViewerCapture } from './viewerCapture';
+import { poseMatrices, type Chain } from '../core/kinematics/chain';
+import type { MotionProgram } from '../core/kinematics/animation';
 
 /* Anteprima 3D: rotazione (un dito / tasto sinistro), zoom (pizzico / rotellina),
    spostamento (due dita / tasto destro). In modalità montaggio anima il pezzo
@@ -19,6 +21,8 @@ interface Props {
   assembly?: { steps: AssemblyStep[]; step: number } | null;
   /** Zona del piatto lasciata libera per la torre di spurgo. */
   keepFree?: Rect | null;
+  /** Movimenti da animare (parti mobili), quando l'utente preme «Muovi». */
+  motion?: { chain: Chain; program: MotionProgram } | null;
 }
 
 interface SceneRefs {
@@ -30,6 +34,8 @@ interface SceneRefs {
   bed: THREE.Group;
   meshes: Map<string, THREE.Mesh>;
   anim: { partId: string; from: THREE.Vector3; start: number } | null;
+  /** Animazione dei movimenti in corso. */
+  motion: { chain: Chain; program: MotionProgram; start: number } | null;
   lastFitKey: string;
 }
 
@@ -62,7 +68,7 @@ async function renderCover(r: SceneRefs): Promise<Uint8Array | undefined> {
   }
 }
 
-export function Viewer3D({ parts, colors, bed, assembly, keepFree = null }: Props) {
+export function Viewer3D({ parts, colors, bed, assembly, keepFree = null, motion = null }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const refs = useRef<SceneRefs | null>(null);
 
@@ -89,7 +95,7 @@ export function Viewer3D({ parts, colors, bed, assembly, keepFree = null }: Prop
     const group = new THREE.Group();
     const bedGroup = new THREE.Group();
     scene.add(group, bedGroup);
-    const r: SceneRefs = { renderer, scene, camera, controls, group, bed: bedGroup, meshes: new Map(), anim: null, lastFitKey: '' };
+    const r: SceneRefs = { renderer, scene, camera, controls, group, bed: bedGroup, meshes: new Map(), anim: null, motion: null, lastFitKey: '' };
     refs.current = r;
 
     const resize = () => {
@@ -112,6 +118,15 @@ export function Viewer3D({ parts, colors, bed, assembly, keepFree = null }: Prop
         const e = 1 - Math.pow(1 - t, 3);
         if (m) m.position.copy(r.anim.from).multiplyScalar(1 - e);
         if (t >= 1) r.anim = null;
+      }
+      if (r.motion) {
+        const mats = poseMatrices(r.motion.chain, r.motion.program.valuesAt((now - r.motion.start) / 1000));
+        for (const [id, m] of r.meshes) {
+          const mat = mats.get(id);
+          m.matrixAutoUpdate = false;
+          if (mat) m.matrix.fromArray(mat);
+          else m.matrix.identity();
+        }
       }
       controls.update();
       renderer.render(scene, camera);
@@ -242,6 +257,19 @@ export function Viewer3D({ parts, colors, bed, assembly, keepFree = null }: Prop
       r.anim = { partId: cur.partId, from, start: performance.now() };
     } else r.anim = null;
   }, [assembly, parts]);
+
+  // Movimenti: animazione delle parti mobili
+  useEffect(() => {
+    const r = refs.current!;
+    if (motion && !assembly) r.motion = { ...motion, start: performance.now() };
+    else {
+      r.motion = null;
+      for (const m of r.meshes.values()) {
+        m.matrixAutoUpdate = true;
+        m.updateMatrix();
+      }
+    }
+  }, [motion, assembly, parts]);
 
   return <div ref={host} className="viewer" aria-label={t('Anteprima 3D: trascina per ruotare, pizzica o usa la rotellina per lo zoom')} />;
 }

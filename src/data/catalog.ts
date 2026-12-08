@@ -23,7 +23,8 @@ export type CatalogTopic =
   | 'multimateriale'
   | 'slicer'
   | 'diagnosi'
-  | 'giocattoli';
+  | 'giocattoli'
+  | 'movimenti';
 
 export interface CatalogEntry {
   topic: CatalogTopic;
@@ -216,6 +217,17 @@ export const CATALOG: CatalogEntry[] = [
       '3–4 colori: uno principale, uno per pancia e dettagli, uno scuro per gli occhi. Le parti mobili di un colore diverso fanno capire cosa si muove.',
       'Appoggio: taglio piano di pochi mm sotto il corpo e baricentro basso. Prese tonde da 15–25 mm per manine; misura complessiva 70–120 mm per un giocattolo da tenere in mano.',
       'Sotto i 3 anni: nessun pezzo che si può staccare deve entrare in un cilindro di 32 mm di diametro e 57 mm di altezza (pericolo di soffocamento). Usa giunti che non si sfilano e niente parti sottili sotto 2,4 mm.',
+    ],
+  },
+  {
+    topic: 'movimenti',
+    title: 'Parti mobili: movimenti liberi e agganciati',
+    rules: [
+      'Ogni parte che si muove ha un giunto verso la parte che la regge; una parte si muove con un giunto solo. Le catene (braccio → avambraccio → mano) si fanno appendendo un giunto alla parte mobile del precedente.',
+      'Indica con `range` il movimento voluto quando ha dei limiti (coperchio [0,110], leva [-30,30]); senza, l’app trova da sola fin dove si muove.',
+      'L’app prova ogni giunto da solo e tutti insieme (estremi e posizioni a caso): gli avvisi «urta» dicono quali parti si toccano e in che posizione. Correggi la forma (smussi, tagli di sgombero, parti più corte) o riduci `range`.',
+      'Una parte mobile deve restare agganciata in ogni posizione: «si sfila» vuol dire che spingendola in una direzione esce. Perni con testa o battuta, nocche chiuse ai due lati, cursori con battute alle due estremità.',
+      'Le parti attaccate a una parte mobile (occhi, decorazioni) si muovono con lei: non devono toccare anche il pezzo vicino, altrimenti bloccano lo snodo.',
     ],
   },
 ];

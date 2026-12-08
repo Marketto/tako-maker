@@ -1,6 +1,6 @@
 import { analyze, type AnalysisReport } from '../core/analysis';
 import { applyOps, type DesignOp } from '../core/design/ops';
-import { evaluateInWorker, GeometryWorkerError } from '../core/geometry/engine';
+import { evaluateInWorker, GeometryWorkerError, motionInWorker } from '../core/geometry/engine';
 import { withStyle } from '../core/design/style';
 import { tolerancesByPart } from '../core/calibration/tolerances';
 import { buildCalibrationFiles, type CalibrationFiles } from '../core/calibration/export';
@@ -27,6 +27,7 @@ import { analysisText, runTool, type SearchResult, type ToolEnv } from '../agent
 import type { ImportedMeshInfo } from '../agent/context';
 import { cachedSearch, loadMesh, printerOf, saveMesh, saveProject, store, storeSearch, uid, type ChatItem, type Project } from './store';
 import { designSnapshot } from '../core/render/snapshot';
+import type { MotionReport } from '../core/kinematics/motion';
 import { localeInfo, t } from '../i18n';
 import { shoppingListText } from '../core/hardware';
 import { printedTogether, type JointModes } from '../core/design/links';
@@ -56,6 +57,8 @@ export interface Snapshot {
   jointModes: JointModes;
   /** Parti che si toccano (escluse quelle unite da giunti): per la scelta dei colori. */
   touching: [string, string][];
+  /** Controllo dei movimenti dell'ultimo calcolo (null senza giunti o mentre si calcola). */
+  motion: MotionReport | null;
   /** Il calcolo della geometria non è partito: si propone di ricaricare la pagina. */
   geometryStalled: boolean;
   /** Modalità copia e incolla: richiesta pronta da copiare nella chat. */
@@ -96,7 +99,7 @@ export class ProjectSession {
   private unsubStore: (() => void) | null = null;
 
   private constructor(project: Project) {
-    this.snap = { project, parts: [], geometryErrors: [], report: null, assembly: null, questions: [], busy: null, error: null, meshInfo: [], manual: null, orient: [], jointModes: {}, touching: [], geometryStalled: false };
+    this.snap = { project, parts: [], geometryErrors: [], report: null, assembly: null, questions: [], busy: null, error: null, meshInfo: [], manual: null, orient: [], jointModes: {}, touching: [], motion: null, geometryStalled: false };
   }
 
   /** Se l'utente toglie un filamento usato, i pezzi passano a uno rimasto (stesso materiale se c'è). */
@@ -165,7 +168,7 @@ export class ProjectSession {
     const d = this.snap.project.design;
     const answered = this.snap.project.answered;
     if (!d.parts.length) {
-      this.set({ parts: [], report: null, assembly: null, questions: this.pendingQuestions(), geometryErrors: [], orient: [], jointModes: {}, touching: [] });
+      this.set({ parts: [], report: null, assembly: null, questions: this.pendingQuestions(), geometryErrors: [], orient: [], jointModes: {}, touching: [], motion: null });
       this.setConnectorReport({ key: designKey({ design: d, answered }), text: 'Il modello è vuoto.', questions: [], errors: [] });
       return;
     }
@@ -188,9 +191,11 @@ export class ProjectSession {
         orient: r.printStats.orient ?? [],
         jointModes: r.jointModes,
         touching: r.touching ?? [],
+        motion: null,
         geometryStalled: false,
         questions: [...this.pendingQuestions(), ...report.questions],
       });
+      const extras = { connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents, touching: r.touching };
       // Istantanea per il controllo visivo della chat, solo se il progetto è collegato.
       let image: string | undefined;
       if (this.snap.project.connector && store.get().settings.visualCheck) {
@@ -201,6 +206,14 @@ export class ProjectSession {
         }
       }
       this.setConnectorReport({ key: designKey({ design: d, answered }), text: analysisText(d, r.parts, this.setup, report), questions: report.questions, errors: r.errors, image });
+      // Movimenti: dopo l'anteprima, perché provare tutte le posizioni richiede un po' di tempo.
+      if (d.joints.length) {
+        const motion = await motionInWorker().catch(() => null);
+        if (seq !== this.evalSeq || !motion) return;
+        const full = analyze(d, r.parts, this.setup, this.printer, new Set(answered), { ...extras, motion });
+        this.set({ report: full, motion, questions: [...this.pendingQuestions(), ...full.questions] });
+        this.setConnectorReport({ key: designKey({ design: d, answered }), text: analysisText(d, r.parts, this.setup, full), questions: full.questions, errors: r.errors, image });
+      }
     } catch (e) {
       if (e instanceof GeometryWorkerError) this.set({ geometryStalled: true });
       else this.set({ error: t('Errore nel calcolo della geometria: {error}', { error: (e as Error).message }) });
@@ -431,7 +444,9 @@ export class ProjectSession {
       printer: this.printer,
       evaluate: async (d) => {
         const r = await this.evaluate(d);
-        return { parts: r.parts, errors: r.errors, connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents, touching: r.touching };
+        // L'assistente deve sapere subito se le parti mobili urtano o si sfilano.
+        const motion = d.joints.length && !r.errors.length ? await motionInWorker().catch(() => null) : null;
+        return { parts: r.parts, errors: r.errors, connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents, touching: r.touching, motion };
       },
       analyze: (d, parts, extras) => analyze(d, parts, this.setup, this.printer, new Set(this.snap.project.answered), extras),
       snapshot: store.get().settings.visualCheck ? (parts) => designSnapshot(parts, this.setup.filaments) : undefined,

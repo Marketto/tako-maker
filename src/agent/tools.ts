@@ -1,4 +1,6 @@
 import type { Design, PrinterSpec, Question, UserSetup } from '../core/types';
+import { motionSummary } from '../core/analysis/motion';
+import type { MotionReport } from '../core/kinematics/motion';
 import { applyOps, DesignError, type DesignOp } from '../core/design/ops';
 import type { AnalysisReport } from '../core/analysis';
 import type { ButtonReport, ConnectorReport, DetentReport, OverlapReport, PrintStats } from '../core/geometry/evaluate';
@@ -28,10 +30,10 @@ export interface ToolEnv {
   setup: UserSetup;
   printer: PrinterSpec;
   /** Calcola la geometria (Web Worker) e restituisce statistiche per parte. */
-  evaluate(d: Design): Promise<{ parts: PartStat[]; errors: string[]; connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][] }>;
+  evaluate(d: Design): Promise<{ parts: PartStat[]; errors: string[]; connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][]; motion?: MotionReport | null }>;
   /** Istantanea del modello (PNG base64) per il controllo visivo dell'AI; assente se disattivato. */
   snapshot?(parts: PartStat[]): string | null;
-  analyze(d: Design, parts: PartStat[], extras?: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][] }): AnalysisReport;
+  analyze(d: Design, parts: PartStat[], extras?: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][]; motion?: MotionReport | null }): AnalysisReport;
 }
 
 export const TOOL_DEFS: Record<string, ToolDef | ServerTool> = {
@@ -126,6 +128,7 @@ export function reportText(r: AnalysisReport): string {
     (e) => `- ${STRATEGY_LABEL[e.strategy]}: ${e.feasible ? `${fmtTime(e.timeS)}, ${e.filamentG.toFixed(0)} g, scarto ${e.wasteG.toFixed(0)} g, piatti ${e.plates}` : `non possibile (${e.reason})`}`,
   );
   if (r.warnings.length) lines.push(...r.warnings.map((w) => `! ${w}`));
+  if (r.motion?.joints.length) lines.push(motionSummary(r.motion));
   return lines.join('\n');
 }
 

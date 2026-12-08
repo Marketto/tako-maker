@@ -10,6 +10,10 @@ import { BudgetBadge } from './Settings';
 import { MusicButton } from './MusicButton';
 import { MascotDock } from './mascot/MascotDock';
 import { PartColorChooser } from './PartColors';
+import { buildChain } from '../core/kinematics/chain';
+import { motionProgram } from '../core/kinematics/animation';
+import { animatedGlb } from '../core/export/glb';
+import { downloadBlob } from '../app/download';
 import { t } from '../i18n';
 import { plateKeepFree } from '../core/plate';
 import { SeaBackdrop, SeaIconButton, SeaMessage, SeaPebble } from './sea/controls';
@@ -46,6 +50,7 @@ function WorkspaceInner({ session, onBack, onSettings }: { session: ProjectSessi
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [colorOf, setColorOf] = useState<string | null>(null);
+  const [moving, setMoving] = useState(false);
   const printer = printerOf(setup!);
   const bed = bedOf(setup!, printer);
   // La zona della torre si mostra quando l'anteprima coincide con il piatto (stampa multicolore unica).
@@ -70,6 +75,25 @@ function WorkspaceInner({ session, onBack, onSettings }: { session: ProjectSessi
   }, [tab, hasAssembly]);
 
   const assemblyView = tab === 'assembly' && snap.assembly ? { steps: snap.assembly.steps, step } : null;
+  // Movimenti delle parti mobili: programma dell'animazione dal controllo dei movimenti.
+  const motion = useMemo(() => {
+    const program = motionProgram(snap.motion);
+    return program ? { chain: buildChain(snap.project.design, snap.touching), program } : null;
+  }, [snap.motion, snap.project.design, snap.touching]);
+  // Animazione 3D da scaricare: tutti i movimenti insieme, poi uno per ogni parte mobile.
+  const downloadMotion = () => {
+    if (!motion || !snap.motion) return;
+    const d = snap.project.design;
+    const clips = [{ name: t('Tutti i movimenti'), program: motion.program }];
+    for (const id of motion.program.joints) {
+      const j = d.joints.find((x) => x.id === id);
+      const program = motionProgram(snap.motion, [id]);
+      if (j && program) clips.push({ name: t('Movimento di {part}', { part: d.parts.find((p) => p.id === j.partB)?.name ?? j.partB }), program });
+    }
+    const glb = animatedGlb(snap.parts.map((p) => ({ id: p.id, name: p.name, mesh: p.mesh, color: colors[p.id] ?? '#c9c4b8' })), motion.chain, clips, d.name || snap.project.name);
+    const slug = (d.name || snap.project.name || 'modello').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'modello';
+    downloadBlob(new Blob([glb.buffer as ArrayBuffer], { type: 'model/gltf-binary' }), `${slug}-animazione.glb`);
+  };
   const pendingQuestions = snap.questions.length;
 
   return (
@@ -88,9 +112,19 @@ function WorkspaceInner({ session, onBack, onSettings }: { session: ProjectSessi
 
       <div className="ws-body">
         <div className="ws-viewer">
-          <Viewer3D parts={snap.parts} colors={colors} bed={bed} assembly={assemblyView} keepFree={keepFree} />
+          <Viewer3D parts={snap.parts} colors={colors} bed={bed} assembly={assemblyView} keepFree={keepFree} motion={moving && !assemblyView ? motion : null} />
+          {motion && !assemblyView && (
+            <div className="motion-bar">
+              <button className={`motion-play ${moving ? 'on' : ''}`} onClick={() => setMoving(!moving)} aria-pressed={moving} aria-label={moving ? t('Ferma i movimenti') : t('Mostra i movimenti delle parti mobili')}>
+                <span aria-hidden="true">{moving ? '⏸' : '▶'}</span> {moving ? t('Ferma') : t('Muovi')}
+              </button>
+              <button className="motion-play" onClick={downloadMotion} aria-label={t('Scarica l’animazione 3D (.glb), da aprire in un visualizzatore 3D')} title={t('Scarica l’animazione 3D (.glb), da aprire in un visualizzatore 3D')}>
+                <span aria-hidden="true">⬇</span> 3D
+              </button>
+            </div>
+          )}
           {!snap.parts.length && <div className="viewer-hint">{t('L’anteprima 3D comparirà qui')}</div>}
-          {colorOf && <PartColorChooser session={session} snap={snap} filaments={setup!.filaments} partId={colorOf} onClose={() => setColorOf(null)} />}
+          {colorOf && <PartColorChooser session={session} snap={snap} setup={setup!} printer={printer} partId={colorOf} onClose={() => setColorOf(null)} />}
           {settings.mascotOn && <MascotDock snap={snap} tips={tips} compact={compact} />}
           {snap.parts.length > 0 && (
             <div className="viewer-legend">

@@ -1,5 +1,6 @@
 import type { Design, Tolerances } from '../types';
 import type { EvalResult, OrientInput, RawMesh } from './evaluate';
+import type { MotionReport } from '../kinematics/motion';
 
 /* Interfaccia del thread principale verso il Web Worker della geometria. */
 
@@ -13,7 +14,8 @@ export class GeometryWorkerError extends Error {
 
 let worker: Worker | null = null;
 let seq = 0;
-const pending = new Map<number, { resolve: (r: EvalResult) => void; reject: (e: Error) => void }>();
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const pending = new Map<number, { resolve: (r: any) => void; reject: (e: Error) => void }>();
 
 /** Rifiuta le richieste in attesa e butta il worker: la prossima richiesta ne crea uno nuovo. */
 function fail(detail: string) {
@@ -27,12 +29,12 @@ function fail(detail: string) {
 function getWorker(): Worker {
   if (!worker) {
     worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-    worker.onmessage = (ev: MessageEvent<{ id: number; result?: EvalResult; error?: string }>) => {
+    worker.onmessage = (ev: MessageEvent<{ id: number; result?: EvalResult; motion?: MotionReport | null; error?: string }>) => {
       const p = pending.get(ev.data.id);
       if (!p) return;
       pending.delete(ev.data.id);
       if (ev.data.error) p.reject(new Error(ev.data.error));
-      else p.resolve(ev.data.result!);
+      else p.resolve('motion' in ev.data ? ev.data.motion : ev.data.result!);
     };
     // Senza questi, un worker che non si carica lascia le richieste in attesa per sempre.
     worker.onerror = (ev) => {
@@ -50,5 +52,14 @@ export function evaluateInWorker(design: Design, meshes: Record<string, RawMesh>
     pending.set(id, { resolve, reject });
     // Le mesh importate vengono copiate (non trasferite) perché servono ancora qui.
     getWorker().postMessage({ id, design, meshes, tol, orient });
+  });
+}
+
+/** Controllo dei movimenti sull'ultimo modello calcolato (null se non ha giunti). */
+export function motionInWorker(): Promise<MotionReport | null> {
+  const id = ++seq;
+  return new Promise((resolve, reject) => {
+    pending.set(id, { resolve, reject });
+    getWorker().postMessage({ id, kind: 'motion' });
   });
 }

@@ -171,6 +171,9 @@ export interface Joint {
   print?: RotaryPrint | 'loose';
   /** Solo `hinge`: lunghezza e quota dell'origine lungo l'asse si adattano allo spessore delle due parti (snodi dei corpi flexi). */
   fit?: boolean;
+  /** Movimento previsto di B: [min, max] in gradi (cerniere e perni) o mm (cursori), 0 = posizione disegnata.
+      Se manca, l'app trova da sola fin dove si muove senza urti. */
+  range?: [number, number];
 }
 
 export type RotaryPrint = 'in-place' | 'snap';
