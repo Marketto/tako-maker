@@ -5,6 +5,7 @@ import { jointPrint, pairKey, printedTogether, type JointModes } from '../design
 import { ARCH_SAG_MM, BASE_TOLERANCES, PIN_DETENT, ROTARY_SNAP, ROTARY_SNAP_EXTRA_SUPPORT_G } from '../../data/guidelines';
 import { msg } from '../../i18n';
 import { settleIslands } from './islands';
+import { trappedSupports, type TrappedSupport } from './trapped';
 import { roundShape, styleRadius } from '../design/style';
 import { junctionFillets } from './fillets';
 import { evaluateOrientation, isDesignDown, orientOptions, pickOrientation, rotateMesh, supportGrams, type OrientOption } from './orient';
@@ -119,6 +120,8 @@ export interface PrintStats {
   together: (BodyStats & { partIds: string[] })[];
   /** Posizioni sul piatto provate: una per il modello montato (`*`) o una per parte separata. `parts` e `together` sono già nella posizione scelta. */
   orient?: OrientGroup[];
+  /** Supporti in zone chiuse, da cui non si possono togliere (nella posizione di stampa scelta). */
+  trapped?: TrappedSupport[];
 }
 
 export interface OrientGroup {
@@ -1213,6 +1216,30 @@ export function evaluateDesign(
     } catch (e) {
       errors.push(`Posizione sul piatto: ${(e as Error).message}`);
     }
+  }
+  // Supporti intrappolati: il modello montato (o ogni parte, se stampate separate) nella posizione di stampa.
+  try {
+    const turn = (key: string, blocks: { partIds: string[]; mesh: RawMesh }[]) => {
+      const g = printStats.orient?.find((o) => o.key === key);
+      const pick = g?.options[g.chosen];
+      return pick && !isDesignDown(pick.down) ? blocks.map((b) => ({ partIds: b.partIds, mesh: rotateMesh(b.mesh, pick.rot, false) })) : blocks;
+    };
+    const lowest = (blocks: { mesh: RawMesh }[]) => Math.min(...blocks.map((b) => { let z = Infinity; for (let i = 2; i < b.mesh.positions.length; i += 3) z = Math.min(z, b.mesh.positions[i]); return z; }));
+    const limit = (ids: string[]) => Math.min(...ids.map((id) => orientInput?.overhangDeg[id] ?? 45));
+    const found: TrappedSupport[] = [];
+    if (design.printPlan.strategy !== 'separate') {
+      const blocks = turn('*', comps);
+      if (blocks.length) found.push(...trappedSupports(blocks, lowest(blocks), limit(parts.map((p) => p.id))));
+    } else {
+      for (const p of parts) {
+        if (!p.manifold) continue;
+        const blocks = turn(p.id, [{ partIds: [p.id], mesh: settleIslands(p.mesh) }]);
+        found.push(...trappedSupports(blocks, lowest(blocks), limit([p.id])));
+      }
+    }
+    if (found.length) printStats.trapped = found;
+  } catch (e) {
+    errors.push(`Supporti interni: ${(e as Error).message}`);
   }
   ctx.dispose();
   return { parts, errors, connectors, overlaps, buttons, printStats, jointModes, detents, touching };

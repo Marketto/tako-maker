@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Samal alusel oleks värve {k}: printer saab korraga hakkama {max} värviga.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Samal alusel on värve {k}, kuid {printer} prindib korraga kõige rohkem {max}: vähenda värve või prindi osad eraldi.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Samal alusel on värve {k}, kuid {printer} prindib korraga ainult ühte: kasuta ühte värvi, prindi osad eraldi või kasuta käsitsi värvivahetust kindlal kõrgusel.",
- "Tutti i movimenti": "Kõik liikumised"
+ "Tutti i movimenti": "Kõik liikumised",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} vajab tugesid enda sees olevas suletud alas: pärast printimist ei saa neid eemaldada.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} vajab tugesid suletud alas osa {inside} sees: pärast printimist ei saa neid eemaldada.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} vajavad tugesid enda sees olevas suletud alas: pärast printimist ei saa neid eemaldada.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} vajavad tugesid suletud alas osa {inside} sees: pärast printimist ei saa neid eemaldada.",
+ "Chiedi all’assistente come dividere il modello": "Küsi assistendilt, kuidas mudel osadeks jagada",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Umbes {area} mm² üleulatuvaid osi. Parem on jagada mudel eraldi prinditavateks ja kokkupandavateks osadeks: iga osa prinditakse nii, et sisemised alad on ligipääsetavad.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Umbes {area} mm² üleulatuvaid osi. Parem on printida osad eraldi ja need kokku panna: iga osa prinditakse nii, et sisemised alad on ligipääsetavad.",
+ "i perni diventano a scatto, da montare a mano": "tihvtid kinnituvad klõpsuga, need pannakse kokku käsitsi",
+ "Sì, stampa le parti separate e montale": "Jah, prindi osad eraldi ja pane need kokku"
 }

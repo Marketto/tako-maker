@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Bheadh dathanna ar an bpláta céanna: {k}. Láimhseálann an printéir {max} ag an am céanna.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Tá dathanna ar an bpláta céanna: {k}, ach ní phriontálann {printer} níos mó ná {max} ag an am céanna: laghdaigh na dathanna nó priontáil na páirteanna ar leith.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Tá dathanna ar an bpláta céanna: {k}, ach ní phriontálann {printer} ach dath amháin ag an am: úsáid dath amháin, priontáil na páirteanna ar leith nó úsáid athrú datha de láimh ag airde áirithe.",
- "Tutti i movimenti": "Na gluaiseachtaí go léir"
+ "Tutti i movimenti": "Na gluaiseachtaí go léir",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "Tá tacaí de dhíth ar {parts} i limistéar iata taobh istigh: ní féidir iad a bhaint tar éis an phriontála.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "Tá tacaí de dhíth ar {parts} i limistéar iata taobh istigh de {inside}: ní féidir iad a bhaint tar éis an phriontála.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "Tá tacaí de dhíth ar {parts} i limistéar iata taobh istigh: ní féidir iad a bhaint tar éis an phriontála.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "Tá tacaí de dhíth ar {parts} i limistéar iata taobh istigh de {inside}: ní féidir iad a bhaint tar éis an phriontála.",
+ "Chiedi all’assistente come dividere il modello": "Fiafraigh den chúntóir conas an tsamhail a roinnt",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Thart ar {area} mm² de ró-chrochadh. Is fearr an tsamhail a roinnt ina páirteanna ar leith le priontáil agus le cóimeáil: priontáiltear gach píosa agus a limistéir istigh inrochtana.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Thart ar {area} mm² de ró-chrochadh. Is fearr na páirteanna a phriontáil ar leith agus iad a chóimeáil: priontáiltear gach píosa agus a limistéir istigh inrochtana.",
+ "i perni diventano a scatto, da montare a mano": "beidh na bioráin le clic, le cóimeáil de láimh",
+ "Sì, stampa le parti separate e montale": "Sea, priontáil na páirteanna ar leith agus cóimeáil iad"
 }

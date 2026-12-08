@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Στην ίδια πλάκα θα υπήρχαν {k} χρώματα: ο εκτυπωτής χειρίζεται {max} μαζί.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Στην ίδια πλάκα υπάρχουν {k} χρώματα, αλλά ο {printer} τυπώνει το πολύ {max} μαζί: μείωσε τα χρώματα ή τύπωσε τα μέρη χωριστά.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Στην ίδια πλάκα υπάρχουν {k} χρώματα, αλλά ο {printer} τυπώνει ένα τη φορά: χρησιμοποίησε ένα χρώμα, τύπωσε τα μέρη χωριστά ή κάνε χειροκίνητη αλλαγή χρώματος σε ύψος.",
- "Tutti i movimenti": "Όλες οι κινήσεις"
+ "Tutti i movimenti": "Όλες οι κινήσεις",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} χρειάζεται στηρίγματα σε κλειστή ζώνη στο εσωτερικό: μετά την εκτύπωση δεν αφαιρούνται.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} χρειάζεται στηρίγματα σε κλειστή ζώνη μέσα σε {inside}: μετά την εκτύπωση δεν αφαιρούνται.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} χρειάζονται στηρίγματα σε κλειστή ζώνη στο εσωτερικό: μετά την εκτύπωση δεν αφαιρούνται.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} χρειάζονται στηρίγματα σε κλειστή ζώνη μέσα σε {inside}: μετά την εκτύπωση δεν αφαιρούνται.",
+ "Chiedi all’assistente come dividere il modello": "Ρώτα τον βοηθό πώς να χωρίσεις το μοντέλο",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Περίπου {area} mm² προεξοχών. Καλύτερα να χωρίσεις το μοντέλο σε χωριστά κομμάτια για εκτύπωση και συναρμολόγηση: κάθε κομμάτι τυπώνεται με προσβάσιμες εσωτερικές ζώνες.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Περίπου {area} mm² προεξοχών. Καλύτερα να τυπώσεις τα κομμάτια χωριστά και να τα συναρμολογήσεις: κάθε κομμάτι τυπώνεται με προσβάσιμες εσωτερικές ζώνες.",
+ "i perni diventano a scatto, da montare a mano": "οι πείροι γίνονται κουμπωτοί και συναρμολογούνται με το χέρι",
+ "Sì, stampa le parti separate e montale": "Ναι, τύπωσε τα κομμάτια χωριστά και συναρμολόγησέ τα"
 }

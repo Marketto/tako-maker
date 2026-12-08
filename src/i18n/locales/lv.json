@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Uz vienas plāksnes būtu krāsas: {k}. Printeris vienlaikus apstrādā {max}.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Uz vienas plāksnes ir krāsas: {k}, bet {printer} vienlaikus drukā ne vairāk kā {max}: samazini krāsu skaitu vai drukā daļas atsevišķi.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Uz vienas plāksnes ir krāsas: {k}, bet {printer} drukā tikai vienu krāsu vienlaikus: izmanto vienu krāsu, drukā daļas atsevišķi vai izmanto manuālu krāsas maiņu noteiktā augstumā.",
- "Tutti i movimenti": "Visas kustības"
+ "Tutti i movimenti": "Visas kustības",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} prasa balstus slēgtā zonā savā iekšpusē: pēc drukāšanas tos nevar izņemt.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} prasa balstus slēgtā zonā {inside} iekšpusē: pēc drukāšanas tos nevar izņemt.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} prasa balstus slēgtā zonā savā iekšpusē: pēc drukāšanas tos nevar izņemt.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} prasa balstus slēgtā zonā {inside} iekšpusē: pēc drukāšanas tos nevar izņemt.",
+ "Chiedi all’assistente come dividere il modello": "Pajautā asistentam, kā sadalīt modeli",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Aptuveni {area} mm² pārkaru. Labāk sadalīt modeli atsevišķās daļās, ko drukāt atsevišķi un samontēt: katra daļa drukājas ar pieejamām iekšējām zonām.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Aptuveni {area} mm² pārkaru. Labāk drukāt daļas atsevišķi un tās samontēt: katra daļa drukājas ar pieejamām iekšējām zonām.",
+ "i perni diventano a scatto, da montare a mano": "tapas saslēdzas ar klikšķi, tās montē ar rokām",
+ "Sì, stampa le parti separate e montale": "Jā, drukā daļas atsevišķi un samontē tās"
 }

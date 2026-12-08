@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Na jednym stole byłoby kolorów: {k}. Drukarka obsługuje {max} jednocześnie.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Na jednym stole jest kolorów: {k}, ale {printer} drukuje najwyżej {max} jednocześnie: zmniejsz liczbę kolorów albo drukuj części osobno.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Na jednym stole jest kolorów: {k}, ale {printer} drukuje tylko jednym kolorem naraz: użyj jednego koloru, drukuj części osobno albo zrób ręczną zmianę koloru na wysokości.",
- "Tutti i movimenti": "Wszystkie ruchy"
+ "Tutti i movimenti": "Wszystkie ruchy",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} potrzebuje podpór w zamkniętej strefie we wnętrzu: po wydruku nie da się ich usunąć.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} potrzebuje podpór w zamkniętej strefie wewnątrz {inside}: po wydruku nie da się ich usunąć.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} potrzebują podpór w zamkniętej strefie we wnętrzu: po wydruku nie da się ich usunąć.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} potrzebują podpór w zamkniętej strefie wewnątrz {inside}: po wydruku nie da się ich usunąć.",
+ "Chiedi all’assistente come dividere il modello": "Zapytaj asystenta, jak podzielić model",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Około {area} mm² nawisów. Lepiej podzielić model na osobne części do wydrukowania i złożenia: każdy element drukuje się z dostępnymi strefami wewnętrznymi.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Około {area} mm² nawisów. Lepiej wydrukować części osobno i je złożyć: każdy element drukuje się z dostępnymi strefami wewnętrznymi.",
+ "i perni diventano a scatto, da montare a mano": "kołki stają się zatrzaskowe, do złożenia ręcznie",
+ "Sì, stampa le parti separate e montale": "Tak, wydrukuj części osobno i złóż je"
 }

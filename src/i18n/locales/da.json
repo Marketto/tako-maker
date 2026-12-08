@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Der ville være {k} farver på samme plade: printeren kan klare {max} ad gangen.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Der er {k} farver på samme plade, men {printer} printer højst {max} ad gangen: brug færre farver, eller print delene hver for sig.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Der er {k} farver på samme plade, men {printer} printer kun én ad gangen: brug kun én farve, print delene hver for sig, eller brug manuelt farveskift i en bestemt højde.",
- "Tutti i movimenti": "Alle bevægelser"
+ "Tutti i movimenti": "Alle bevægelser",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} har brug for supports i et lukket område indeni: de kan ikke fjernes, når printet er færdigt.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} har brug for supports i et lukket område inde i {inside}: de kan ikke fjernes, når printet er færdigt.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} har brug for supports i et lukket område indeni: de kan ikke fjernes, når printet er færdigt.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} har brug for supports i et lukket område inde i {inside}: de kan ikke fjernes, når printet er færdigt.",
+ "Chiedi all’assistente come dividere il modello": "Spørg assistenten, hvordan modellen kan deles op",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Omkring {area} mm² udhæng. Det er bedre at dele modellen op i separate dele, der printes hver for sig og samles: hver del printes med indvendige områder, der kan nås.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Omkring {area} mm² udhæng. Det er bedre at printe delene hver for sig og samle dem: hver del printes med indvendige områder, der kan nås.",
+ "i perni diventano a scatto, da montare a mano": "stifterne bliver klikstifter, der samles i hånden",
+ "Sì, stampa le parti separate e montale": "Ja, print delene hver for sig og saml dem"
 }

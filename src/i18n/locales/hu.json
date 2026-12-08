@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Ugyanazon a tálcán {k} szín lenne: a nyomtató egyszerre {max} színt kezel.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Ugyanazon a tálcán {k} szín van, de a(z) {printer} egyszerre legfeljebb {max} színnel nyomtat: csökkentsd a színeket, vagy nyomtasd külön a részeket.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Ugyanazon a tálcán {k} szín van, de a(z) {printer} egyszerre csak egy színnel nyomtat: használj egy színt, nyomtasd külön a részeket, vagy használj kézi színcserét adott magasságnál.",
- "Tutti i movimenti": "Minden mozgás"
+ "Tutti i movimenti": "Minden mozgás",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} támaszokat igényel egy belső zárt részen: nyomtatás után ezek nem távolíthatók el.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} támaszokat igényel egy zárt részen, amely ebben van: {inside}. Nyomtatás után ezek nem távolíthatók el.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} támaszokat igényelnek egy belső zárt részen: nyomtatás után ezek nem távolíthatók el.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} támaszokat igényelnek egy zárt részen, amely ebben van: {inside}. Nyomtatás után ezek nem távolíthatók el.",
+ "Chiedi all’assistente come dividere il modello": "Kérdezd meg az asszisztenst, hogyan oszd fel a modellt",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Kb. {area} mm² túlnyúlás. Érdemes a modellt külön nyomtatandó és összeszerelendő részekre osztani: minden darab elérhető belső részekkel nyomtatódik.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Kb. {area} mm² túlnyúlás. Érdemes a részeket külön nyomtatni és összeszerelni: minden darab elérhető belső részekkel nyomtatódik.",
+ "i perni diventano a scatto, da montare a mano": "a csapok bepattintósak lesznek, kézzel kell összerakni",
+ "Sì, stampa le parti separate e montale": "Igen, nyomtasd külön a részeket, és szereld össze őket"
 }

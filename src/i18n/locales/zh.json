@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "同一块打印板上会有 {k} 种颜色：打印机一次能处理 {max} 种。",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "同一块打印板上有 {k} 种颜色，但 {printer} 一次最多打印 {max} 种：减少颜色，或把部件分开打印。",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "同一块打印板上有 {k} 种颜色，但 {printer} 一次只能打印一种：只用一种颜色、把部件分开打印，或在指定高度手动换色。",
- "Tutti i movimenti": "所有运动"
+ "Tutti i movimenti": "所有运动",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts}内部的封闭区域需要支撑：打印完成后无法取出。",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}在{inside}内部的封闭区域需要支撑：打印完成后无法取出。",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts}内部的封闭区域需要支撑：打印完成后无法取出。",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}在{inside}内部的封闭区域需要支撑：打印完成后无法取出。",
+ "Chiedi all’assistente come dividere il modello": "问问助手如何拆分模型",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "约 {area} mm² 的悬垂。建议把模型拆成分开打印再组装的部件：每个部件打印时内部区域都够得着。",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "约 {area} mm² 的悬垂。建议把部件分开打印再组装：每个部件打印时内部区域都够得着。",
+ "i perni diventano a scatto, da montare a mano": "销钉改为卡扣式，手动组装",
+ "Sì, stampa le parti separate e montale": "是的，分开打印部件再组装"
 }

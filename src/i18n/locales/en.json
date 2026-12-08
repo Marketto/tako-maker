@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "There would be {k} colors on the same plate: the printer handles {max} at a time.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "There are {k} colors on the same plate, but the {printer} prints at most {max} at a time: reduce the colors or print the parts separately.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "There are {k} colors on the same plate, but the {printer} prints one at a time: use a single color, print the parts separately, or use a manual color change at a set height.",
- "Tutti i movimenti": "All movements"
+ "Tutti i movimenti": "All movements",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} needs supports in a closed area inside it: they can't be removed after printing.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} needs supports in a closed area inside {inside}: they can't be removed after printing.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} need supports in a closed area inside them: they can't be removed after printing.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} need supports in a closed area inside {inside}: they can't be removed after printing.",
+ "Chiedi all’assistente come dividere il modello": "Ask the assistant how to split the model",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "About {area} mm² of overhangs. Better to split the model into separate parts to print and assemble: each piece prints with its inner areas reachable.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "About {area} mm² of overhangs. Better to print the parts separately and assemble them: each piece prints with its inner areas reachable.",
+ "i perni diventano a scatto, da montare a mano": "pins become snap-fit, assembled by hand",
+ "Sì, stampa le parti separate e montale": "Yes, print the parts separately and assemble them"
 }

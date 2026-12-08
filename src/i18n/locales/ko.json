@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "같은 플레이트에 {k}가지 색이 생겨요. 프린터는 한 번에 {max}가지까지 다룰 수 있어요.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "같은 플레이트에 {k}가지 색이 있지만 {printer}은(는) 한 번에 최대 {max}가지만 출력해요. 색을 줄이거나 부품을 따로 출력하세요.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "같은 플레이트에 {k}가지 색이 있지만 {printer}은(는) 한 번에 한 색만 출력해요. 한 가지 색만 쓰거나, 부품을 따로 출력하거나, 지정 높이에서 수동 색 변경을 쓰세요.",
- "Tutti i movimenti": "모든 움직임"
+ "Tutti i movimenti": "모든 움직임",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts}의 내부 닫힌 공간에 서포트가 필요해요. 출력 후에는 떼어 낼 수 없어요.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}에는 {inside} 안쪽 닫힌 공간에 서포트가 필요해요. 출력 후에는 떼어 낼 수 없어요.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts}의 내부 닫힌 공간에 서포트가 필요해요. 출력 후에는 떼어 낼 수 없어요.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}에는 {inside} 안쪽 닫힌 공간에 서포트가 필요해요. 출력 후에는 떼어 낼 수 없어요.",
+ "Chiedi all’assistente come dividere il modello": "모델을 어떻게 나눌지 어시스턴트에게 물어보기",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "오버행이 약 {area} mm² 있어요. 모델을 따로 출력해서 조립할 부품으로 나누는 게 좋아요. 각 부품은 안쪽에 손이 닿는 상태로 출력돼요.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "오버행이 약 {area} mm² 있어요. 부품을 따로 출력해서 조립하는 게 좋아요. 각 부품은 안쪽에 손이 닿는 상태로 출력돼요.",
+ "i perni diventano a scatto, da montare a mano": "핀은 끼워 맞추는 방식이 되고, 손으로 조립해요",
+ "Sì, stampa le parti separate e montale": "네, 부품을 따로 출력해서 조립해요"
 }

@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Plaka berean {k} kolore egongo lirateke: inprimagailuak {max} kudeatzen ditu aldi berean.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Plaka berean {k} kolore daude, baina {printer}(e)k gehienez {max} inprimatzen ditu aldi berean: murriztu koloreak edo inprimatu piezak bereizita.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Plaka berean {k} kolore daude, baina {printer}(e)k bat bakarrik inprimatzen du aldi berean: erabili kolore bakarra, inprimatu piezak bereizita edo egin kolore-aldaketa eskuz altuera jakin batean.",
- "Tutti i movimenti": "Mugimendu guztiak"
+ "Tutti i movimenti": "Mugimendu guztiak",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} piezak euskarriak behar ditu bere barruko eremu itxi batean: inprimatu ondoren ezin dira kendu.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} piezak euskarriak behar ditu {inside} barruko eremu itxi batean: inprimatu ondoren ezin dira kendu.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} piezek euskarriak behar dituzte beren barruko eremu itxi batean: inprimatu ondoren ezin dira kendu.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} piezek euskarriak behar dituzte {inside} barruko eremu itxi batean: inprimatu ondoren ezin dira kendu.",
+ "Chiedi all’assistente come dividere il modello": "Galdetu laguntzaileari nola zatitu eredua",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "{area} mm² inguru hegal. Hobe da eredua bereizita inprimatu eta muntatzeko piezetan zatitzea: pieza bakoitza barruko eremuak eskuragarri dituela inprimatzen da.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "{area} mm² inguru hegal. Hobe da piezak bereizita inprimatu eta muntatzea: pieza bakoitza barruko eremuak eskuragarri dituela inprimatzen da.",
+ "i perni diventano a scatto, da montare a mano": "ziriak klik eginez lotzen dira, eskuz muntatzeko",
+ "Sì, stampa le parti separate e montale": "Bai, inprimatu piezak bereizita eta muntatu"
 }

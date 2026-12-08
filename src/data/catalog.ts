@@ -152,6 +152,7 @@ export const CATALOG: CatalogEntry[] = [
       'Supporti ad albero nel file per lo slicer, impostati dall’app: non disegnarli nella geometria.',
       'Interfaccia nel materiale opposto: PETG sotto il PLA va bene; PLA sotto il PETG solo con più ugelli, perché con un ugello solo il PETG vicino diventa fragile e si spacca.',
       'Strati alternati PLA/PETG nello stesso supporto non funzionano.',
+      'Niente sporgenze dentro zone chiuse (cavità di un corpo, meccanismi stampati già montati dentro un guscio): i supporti lì non si tolgono più. Dividi in pezzi da montare: guscio in due metà, perni a scatto, coperchio a incastro. L’app lo segnala come «zona chiusa».',
       'Un cuneo di supporto staccabile deve essere largo almeno 1,2 mm sul pezzo e 8 mm sul piatto: una striscia sottile viene buttata giù dall’ugello.',
     ],
   },

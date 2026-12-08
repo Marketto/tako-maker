@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Á sömu plötu yrðu {k} litir: prentarinn ræður við {max} í einu.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Á sömu plötu eru {k} litir, en {printer} prentar í mesta lagi {max} í einu: fækkaðu litunum eða prentaðu hlutana sér.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Á sömu plötu eru {k} litir, en {printer} prentar aðeins einn í einu: notaðu einn lit, prentaðu hlutana sér eða notaðu handvirk litaskipti í ákveðinni hæð.",
- "Tutti i movimenti": "Allar hreyfingar"
+ "Tutti i movimenti": "Allar hreyfingar",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} þarf stuðning á lokuðu svæði inni í sér: ekki er hægt að fjarlægja hann eftir prentun.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} þarf stuðning á lokuðu svæði inni í {inside}: ekki er hægt að fjarlægja hann eftir prentun.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} þurfa stuðning á lokuðu svæði inni í sér: ekki er hægt að fjarlægja hann eftir prentun.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} þurfa stuðning á lokuðu svæði inni í {inside}: ekki er hægt að fjarlægja hann eftir prentun.",
+ "Chiedi all’assistente come dividere il modello": "Spyrðu aðstoðarmanninn hvernig á að skipta líkaninu",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Um {area} mm² af yfirhengi. Betra að skipta líkaninu í aðskilda hluta sem eru prentaðir sér og settir saman: hver hluti prentast með aðgengileg innri svæði.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Um {area} mm² af yfirhengi. Betra að prenta hlutana sér og setja þá saman: hver hluti prentast með aðgengileg innri svæði.",
+ "i perni diventano a scatto, da montare a mano": "pinnarnir verða smellupinnar, settir saman í höndunum",
+ "Sì, stampa le parti separate e montale": "Já, prentaðu hlutana sér og settu þá saman"
 }

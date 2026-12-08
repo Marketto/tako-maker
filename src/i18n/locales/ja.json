@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "同じプレートに{k}色が並びます。プリンターが一度に扱えるのは{max}色です。",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "同じプレートに{k}色ありますが、{printer}が一度に印刷できるのは最大{max}色です。色を減らすか、パーツを分けて印刷してください。",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "同じプレートに{k}色ありますが、{printer}は一度に1色しか印刷できません。1色にするか、パーツを分けて印刷するか、指定の高さで手動で色替えしてください。",
- "Tutti i movimenti": "すべての動き"
+ "Tutti i movimenti": "すべての動き",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts}は内部の閉じた部分にサポートが必要です。印刷後に取り除けません。",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}は{inside}の内部の閉じた部分にサポートが必要です。印刷後に取り除けません。",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts}はいずれも内部の閉じた部分にサポートが必要です。印刷後に取り除けません。",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts}はいずれも{inside}の内部の閉じた部分にサポートが必要です。印刷後に取り除けません。",
+ "Chiedi all’assistente come dividere il modello": "モデルの分け方をアシスタントに聞く",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "オーバーハングが約 {area} mm² あります。モデルを別々に印刷して組み立てるパーツに分けるのがおすすめです。各パーツは内側に手が届く状態で印刷できます。",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "オーバーハングが約 {area} mm² あります。パーツを別々に印刷して組み立てるのがおすすめです。各パーツは内側に手が届く状態で印刷できます。",
+ "i perni diventano a scatto, da montare a mano": "ピンははめ込み式になり、手で組み立てます",
+ "Sì, stampa le parti separate e montale": "はい、パーツを別々に印刷して組み立てる"
 }

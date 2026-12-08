@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Il y aurait {k} couleurs sur le même plateau : l’imprimante en gère {max} à la fois.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Il y a {k} couleurs sur le même plateau, mais la {printer} en imprime au maximum {max} à la fois : réduis les couleurs ou imprime les pièces séparément.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Il y a {k} couleurs sur le même plateau, mais la {printer} en imprime une seule à la fois : utilise une seule couleur, imprime les pièces séparément ou fais un changement de couleur manuel à une hauteur.",
- "Tutti i movimenti": "Tous les mouvements"
+ "Tutti i movimenti": "Tous les mouvements",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} a besoin de supports dans une zone fermée à l’intérieur : impossible de les retirer après l’impression.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} a besoin de supports dans une zone fermée à l’intérieur de {inside} : impossible de les retirer après l’impression.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} ont besoin de supports dans une zone fermée à l’intérieur : impossible de les retirer après l’impression.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} ont besoin de supports dans une zone fermée à l’intérieur de {inside} : impossible de les retirer après l’impression.",
+ "Chiedi all’assistente come dividere il modello": "Demande à l’assistant comment diviser le modèle",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Environ {area} mm² de porte-à-faux. Mieux vaut diviser le modèle en pièces séparées à imprimer puis à assembler : chaque pièce s’imprime avec ses zones intérieures accessibles.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Environ {area} mm² de porte-à-faux. Mieux vaut imprimer les pièces séparément puis les assembler : chaque pièce s’imprime avec ses zones intérieures accessibles.",
+ "i perni diventano a scatto, da montare a mano": "les pions deviennent à clipser, à monter à la main",
+ "Sì, stampa le parti separate e montale": "Oui, imprime les pièces séparément et assemble-les"
 }

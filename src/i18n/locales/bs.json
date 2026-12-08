@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Na istoj ploči bilo bi boja: {k}. Printer podržava {max} istovremeno.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Na istoj ploči ima boja: {k}, ali {printer} printa najviše {max} istovremeno: smanji broj boja ili printaj dijelove odvojeno.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Na istoj ploči ima boja: {k}, ali {printer} printa samo jednu boju odjednom: koristi jednu boju, printaj dijelove odvojeno ili koristi ručnu promjenu boje na visini.",
- "Tutti i movimenti": "Svi pokreti"
+ "Tutti i movimenti": "Svi pokreti",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} treba potpore u zatvorenom području iznutra: nakon printanja ne mogu se ukloniti.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} treba potpore u zatvorenom području unutar {inside}: nakon printanja ne mogu se ukloniti.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} trebaju potpore u zatvorenom području iznutra: nakon printanja ne mogu se ukloniti.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} trebaju potpore u zatvorenom području unutar {inside}: nakon printanja ne mogu se ukloniti.",
+ "Chiedi all’assistente come dividere il modello": "Pitaj asistenta kako podijeliti model",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Oko {area} mm² prepusta. Bolje je podijeliti model na odvojene dijelove za printanje i sastavljanje: svaki dio se printa s dostupnim unutrašnjim područjima.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Oko {area} mm² prepusta. Bolje je printati dijelove odvojeno i sastaviti ih: svaki dio se printa s dostupnim unutrašnjim područjima.",
+ "i perni diventano a scatto, da montare a mano": "klinovi postaju na klik, sastavljaju se ručno",
+ "Sì, stampa le parti separate e montale": "Da, printaj dijelove odvojeno i sastavi ih"
 }

@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Në të njëjtën pllakë do të kishte {k} ngjyra: printeri mban {max} njëherësh.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Në të njëjtën pllakë ka {k} ngjyra, por {printer} printon së shumti {max} njëherësh: ul numrin e ngjyrave ose printo pjesët veç e veç.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Në të njëjtën pllakë ka {k} ngjyra, por {printer} printon vetëm një në një kohë: përdor një ngjyrë, printo pjesët veç e veç ose përdor ndërrimin manual të ngjyrës në lartësi.",
- "Tutti i movimenti": "Të gjitha lëvizjet"
+ "Tutti i movimenti": "Të gjitha lëvizjet",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} ka nevojë për suporte në një zonë të mbyllur në brendësi: pas printimit nuk hiqen dot.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} ka nevojë për suporte në një zonë të mbyllur brenda {inside}: pas printimit nuk hiqen dot.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} kanë nevojë për suporte në një zonë të mbyllur në brendësi: pas printimit nuk hiqen dot.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} kanë nevojë për suporte në një zonë të mbyllur brenda {inside}: pas printimit nuk hiqen dot.",
+ "Chiedi all’assistente come dividere il modello": "Pyet asistentin si ta ndash modelin",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Rreth {area} mm² zgjatime. Më mirë ta ndash modelin në pjesë të veçanta për t'u printuar dhe montuar: çdo pjesë printohet me zonat e brendshme të arritshme.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Rreth {area} mm² zgjatime. Më mirë t'i printosh pjesët veçmas dhe t'i montosh: çdo pjesë printohet me zonat e brendshme të arritshme.",
+ "i perni diventano a scatto, da montare a mano": "kunjat bëhen me klik dhe montohen me dorë",
+ "Sì, stampa le parti separate e montale": "Po, printo pjesët veçmas dhe montoji"
 }

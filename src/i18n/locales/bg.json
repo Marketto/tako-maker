@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "На една плоча ще има цветове: {k}. Принтерът поддържа {max} едновременно.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "На една плоча има цветове: {k}, но {printer} печата най-много {max} едновременно: намали цветовете или печатай частите поотделно.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "На една плоча има цветове: {k}, но {printer} печата само по един цвят: използвай един цвят, печатай частите поотделно или използвай ръчна смяна на цвета на височина.",
- "Tutti i movimenti": "Всички движения"
+ "Tutti i movimenti": "Всички движения",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} се нуждае от подпори в затворена зона вътре в себе си: след печата не могат да се махнат.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} се нуждае от подпори в затворена зона вътре в {inside}: след печата не могат да се махнат.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} се нуждаят от подпори в затворена зона вътре в себе си: след печата не могат да се махнат.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} се нуждаят от подпори в затворена зона вътре в {inside}: след печата не могат да се махнат.",
+ "Chiedi all’assistente come dividere il modello": "Попитай асистента как да разделиш модела",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Около {area} mm² надвеси. По-добре раздели модела на отделни части за печат и сглобяване: всяка част се печата с достъпни вътрешни зони.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Около {area} mm² надвеси. По-добре отпечатай частите отделно и ги сглоби: всяка част се печата с достъпни вътрешни зони.",
+ "i perni diventano a scatto, da montare a mano": "щифтовете стават с щракване и се сглобяват на ръка",
+ "Sì, stampa le parti separate e montale": "Да, отпечатай частите отделно и ги сглоби"
 }

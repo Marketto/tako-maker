@@ -4,6 +4,11 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
+- **Supporti in zone chiuse (08/12):**
+  - Sulla seppia a spinta devono comparire gli avvisi «zona chiusa» per il corpo, per le braccia e per le camme.
+  - Su un guscio con una ruota dentro deve comparire la proposta di stampare le parti separate.
+  - Una cavità aperta verso il piatto non deve dare avvisi.
+  - Il calcolo in più deve restare sotto il secondo anche sul telefono.
 - **Takotta e icone (08/12):** su un telefono vero controllare che Takotta segua il dito con lo sguardo, che trascinando sopra arrivino la carezza (occhi a cuore, bolle) e tenendo premuto l'abbraccio, senza far scorrere la pagina; che dopo 2 minuti fermi si addormenti e si svegli al tocco. Installare l'app e controllare la nuova icona su Android (anche rotonda) e iPhone, e la favicon nella scheda del browser.
 
 - **Movimenti, animazioni e colori (08/12):**

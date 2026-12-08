@@ -806,5 +806,14 @@
  "Sullo stesso piatto ci sarebbero {k} colori: la stampante ne gestisce {max} insieme.": "Toje pačioje plokštėje būtų spalvų: {k}. Spausdintuvas vienu metu tvarko {max}.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa al massimo {max} insieme: riduci i colori o stampa le parti separate.": "Toje pačioje plokštėje yra spalvų: {k}, bet {printer} vienu metu spausdina daugiausia {max}: sumažink spalvų skaičių arba spausdink dalis atskirai.",
  "Sullo stesso piatto ci sono {k} colori, ma la {printer} ne stampa uno alla volta: usa un colore solo, stampa le parti separate o il cambio colore a quota.": "Toje pačioje plokštėje yra spalvų: {k}, bet {printer} spausdina tik vieną spalvą vienu metu: naudok vieną spalvą, spausdink dalis atskirai arba naudok rankinį spalvos keitimą tam tikrame aukštyje.",
- "Tutti i movimenti": "Visi judesiai"
+ "Tutti i movimenti": "Visi judesiai",
+ "{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.": "{parts} reikalauja atramų uždaroje vidinėje zonoje: po spausdinimo jų nepavyks pašalinti.",
+ "{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} reikalauja atramų uždaroje zonoje {inside} viduje: po spausdinimo jų nepavyks pašalinti.",
+ "{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.": "{parts} reikalauja atramų uždaroje vidinėje zonoje: po spausdinimo jų nepavyks pašalinti.",
+ "{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.": "{parts} reikalauja atramų uždaroje zonoje {inside} viduje: po spausdinimo jų nepavyks pašalinti.",
+ "Chiedi all’assistente come dividere il modello": "Paklausk asistento, kaip padalyti modelį",
+ "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Apie {area} mm² iškyšų. Geriau padalyti modelį į atskiras dalis, kurias atspausdinsi atskirai ir surinksi: kiekviena dalis spausdinama su pasiekiamomis vidinėmis zonomis.",
+ "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Apie {area} mm² iškyšų. Geriau atspausdinti dalis atskirai ir jas surinkti: kiekviena dalis spausdinama su pasiekiamomis vidinėmis zonomis.",
+ "i perni diventano a scatto, da montare a mano": "kaiščiai tampa užsifiksuojantys, surenkami rankomis",
+ "Sì, stampa le parti separate e montale": "Taip, atspausdink dalis atskirai ir surink jas"
 }

@@ -239,3 +239,16 @@ Un urto è una compenetrazione oltre 0,5 mm³ (8 mm³ tra le due parti di un giu
 
 Con le parti separate o il cambio colore a quota ogni piatto ha un colore solo. Lo stesso avviso compare nella scelta del colore di una parte. Nella stessa scelta, una casella permette di ricolorare insieme tutte le parti dello stesso colore, saltando quelle a cui il nuovo materiale non si attaccherebbe.
 
+## Supporti intrappolati (`src/core/geometry/trapped.ts`)
+
+Il controllo lavora sul modello nella posizione di stampa scelta: tutto insieme, oppure ogni parte da sola se le parti si stampano separate.
+
+1. Si prendono le sporgenze oltre l'angolo del materiale, staccate dal piatto e con più di 2 mm di vuoto sotto. Sotto i 2 mm sono giochi di perni e snodi, dove non vanno supporti.
+2. Si scelgono fino a 600 punti, pesati per area, appena sotto le sporgenze.
+3. Da ogni punto partono raggi in 13 direzioni: 8 orizzontali, 4 in diagonale verso il basso e 1 verso il basso. Il calcolo usa una griglia di celle da 3 mm.
+4. Se nessun raggio esce dal modello, il supporto è intrappolato. Un raggio che arriva sotto il piatto conta come uscita: una cavità aperta verso il piatto si svuota a fine stampa.
+5. Oltre 15 mm² c'è un avviso con una domanda:
+   - se le parti sono già distinte e nessuna cerniera stampata già montata le unisce: «stampa le parti separate e montale» (perni a scatto, strategia separata, zero token);
+   - in ogni caso: «chiedi all'assistente come dividere il modello»;
+   - oppure: «lascia così».
+
