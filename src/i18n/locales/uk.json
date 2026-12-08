@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (не прилипає до сусідніх частин)",
  "Cambia il colore di {name}": "Змінити колір: {name}",
  "Colore di {name}": "Колір: {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Торкається {names} з {material}: {mine} і {material} не злипаються між собою."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Торкається {names} з {material}: {mine} і {material} не злипаються між собою.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Зробити «{name}» шарнірним, як іграшки flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Я розріжу його на {n} сегментів, зʼєднаних шарнірами, надрукованими у зборі, які гнуться вправо і вліво. Усе друкується разом, з одного матеріалу.",
+ "Sì, rendilo snodato": "Так, зроби шарнірним",
+ "No, lascialo intero": "Ні, залиш цілим"
 }

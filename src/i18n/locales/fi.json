@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (ei tartu viereisiin osiin)",
  "Cambia il colore di {name}": "Vaihda osan {name} väri",
  "Colore di {name}": "Osan {name} väri",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Koskettaa osaa {names}, materiaali {material}: {mine} ja {material} eivät tartu toisiinsa."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Koskettaa osaa {names}, materiaali {material}: {mine} ja {material} eivät tartu toisiinsa.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Teenkö osasta ”{name}” nivelletyn, kuten flexi-leluissa?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Jaan sen {n} segmenttiin, joita yhdistävät valmiiksi koottuina tulostetut nivelet, jotka taipuvat oikealle ja vasemmalle. Kaikki tulostetaan yhdessä, samasta materiaalista.",
+ "Sì, rendilo snodato": "Kyllä, tee siitä nivelletty",
+ "No, lascialo intero": "Ei, jätä se yhdeksi kappaleeksi"
 }

@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (hæfter ikke til de nærliggende dele)",
  "Cambia il colore di {name}": "Skift farve på {name}",
  "Colore di {name}": "Farve på {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Rører {names} i {material}: {mine} og {material} hæfter ikke til hinanden."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Rører {names} i {material}: {mine} og {material} hæfter ikke til hinanden.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Skal jeg gøre »{name}« leddelt, som flexi-legetøj?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Jeg deler den i {n} segmenter forbundet med print-in-place-led, der bøjer til højre og venstre. Det hele printes på én gang, i samme materiale.",
+ "Sì, rendilo snodato": "Ja, gør den leddelt",
+ "No, lascialo intero": "Nej, lad den være i ét stykke"
 }

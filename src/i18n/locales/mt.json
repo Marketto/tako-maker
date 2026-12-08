@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (ma jeħilx mal-partijiet ta' ħdejh)",
  "Cambia il colore di {name}": "Ibdel il-kulur ta' {name}",
  "Colore di {name}": "Kulur ta' {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Imiss ma' {names}, f'{material}: {mine} u {material} ma jeħlux ma' xulxin."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Imiss ma' {names}, f'{material}: {mine} u {material} ma jeħlux ma' xulxin.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Nagħmel “{name}” artikolat, bħall-ġugarelli flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Naqtgħu f’{n} segmenti magħquda b’ġogi stampati diġà mmuntati, li jitgħawġu lejn il-lemin u lejn ix-xellug. Jiġi stampat kollu flimkien, bl-istess materjal.",
+ "Sì, rendilo snodato": "Iva, agħmlu artikolat",
+ "No, lascialo intero": "Le, ħallih biċċa waħda"
 }

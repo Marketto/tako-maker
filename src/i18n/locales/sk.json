@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (neprilne k susedným dielom)",
  "Cambia il colore di {name}": "Zmeniť farbu: {name}",
  "Colore di {name}": "Farba: {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Dotýka sa {names} z {material}: {mine} a {material} k sebe neprilnú."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Dotýka sa {names} z {material}: {mine} a {material} k sebe neprilnú.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Mám „{name}“ urobiť kĺbové, ako hračky flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Rozdelím ho na {n} segmentov spojených kĺbmi tlačenými vcelku, ktoré sa ohýbajú doľava a doprava. Tlačí sa všetko naraz, z rovnakého materiálu.",
+ "Sì, rendilo snodato": "Áno, urob ho kĺbové",
+ "No, lascialo intero": "Nie, nechaj ho vcelku"
 }

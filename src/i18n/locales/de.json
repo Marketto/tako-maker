@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (haftet nicht an den benachbarten Teilen)",
  "Cambia il colore di {name}": "Farbe von {name} ändern",
  "Colore di {name}": "Farbe von {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Berührt {names} aus {material}: {mine} und {material} haften nicht aneinander."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Berührt {names} aus {material}: {mine} und {material} haften nicht aneinander.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Soll ich „{name}“ beweglich machen, wie Flexi-Spielzeug?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Ich teile es in {n} Segmente, verbunden durch Print-in-Place-Gelenke, die sich nach rechts und links biegen. Alles wird zusammen gedruckt, im selben Material.",
+ "Sì, rendilo snodato": "Ja, mach es beweglich",
+ "No, lascialo intero": "Nein, lass es in einem Stück"
 }

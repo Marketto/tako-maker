@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (не се лепи за соседните делови)",
  "Cambia il colore di {name}": "Промени ја бојата на {name}",
  "Colore di {name}": "Боја на {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Допира {names}, од {material}: {mine} и {material} не се лепат еден за друг."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Допира {names}, од {material}: {mine} и {material} не се лепат еден за друг.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Да го направам „{name}“ зглобен, како играчките flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Ќе го исечам на {n} сегменти споени со зглобови печатени во склопена состојба, што се виткаат лево и десно. Сè се печати заедно, од ист материјал.",
+ "Sì, rendilo snodato": "Да, направи го зглобен",
+ "No, lascialo intero": "Не, остави го цел"
 }

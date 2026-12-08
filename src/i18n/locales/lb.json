@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (hält net un de Nopeschdeeler)",
  "Cambia il colore di {name}": "Faarf vun {name} änneren",
  "Colore di {name}": "Faarf vun {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Beréiert {names} aus {material}: {mine} an {material} halen net openeen."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Beréiert {names} aus {material}: {mine} an {material} halen net openeen.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Soll ech „{name}“ beweeglech maachen, wéi Flexi-Spillsaachen?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Ech deelen et an {n} Segmenter, verbonne mat Print-in-Place-Gelenker, déi sech no riets an no lénks béien. Alles gëtt zesumme gedréckt, am selwechte Material.",
+ "Sì, rendilo snodato": "Jo, maach et beweeglech",
+ "No, lascialo intero": "Neen, looss et an engem Stéck"
 }

@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (ddim yn glynu wrth y rhannau cyfagos)",
  "Cambia il colore di {name}": "Newid lliw {name}",
  "Colore di {name}": "Lliw {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Yn cyffwrdd â {names}, mewn {material}: dydy {mine} a {material} ddim yn glynu wrth ei gilydd."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Yn cyffwrdd â {names}, mewn {material}: dydy {mine} a {material} ddim yn glynu wrth ei gilydd.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Ydw i am wneud “{name}” yn gymalog, fel teganau flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Bydda i’n ei dorri’n {n} segment wedi’u huno gan gymalau wedi’u hargraffu yn eu lle, sy’n plygu i’r dde ac i’r chwith. Caiff y cyfan ei argraffu gyda’i gilydd, yn yr un deunydd.",
+ "Sì, rendilo snodato": "Ie, gwna fe’n gymalog",
+ "No, lascialo intero": "Na, gad e’n un darn"
 }

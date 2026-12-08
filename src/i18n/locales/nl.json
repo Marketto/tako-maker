@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (hecht niet aan de aangrenzende onderdelen)",
  "Cambia il colore di {name}": "Kleur van {name} wijzigen",
  "Colore di {name}": "Kleur van {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Raakt {names} in {material}: {mine} en {material} hechten niet aan elkaar."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Raakt {names} in {material}: {mine} en {material} hechten niet aan elkaar.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Zal ik „{name}” beweegbaar maken, zoals flexi-speelgoed?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Ik verdeel het in {n} segmenten, verbonden met print-in-place-scharnieren die naar links en rechts buigen. Alles wordt in één keer geprint, in hetzelfde materiaal.",
+ "Sì, rendilo snodato": "Ja, maak het beweegbaar",
+ "No, lascialo intero": "Nee, laat het uit één stuk"
 }

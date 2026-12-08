@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (nuk ngjitet me pjesët fqinje)",
  "Cambia il colore di {name}": "Ndrysho ngjyrën e {name}",
  "Colore di {name}": "Ngjyra e {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Prek {names}, prej {material}: {mine} dhe {material} nuk ngjiten me njëri-tjetrin."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Prek {names}, prej {material}: {mine} dhe {material} nuk ngjiten me njëri-tjetrin.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Ta bëj „{name}“ me nyje, si lodrat flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Do ta ndaj në {n} segmente të bashkuara me nyje të printuara të montuara, që përkulen djathtas dhe majtas. Printohet i gjithi bashkë, me të njëjtin material.",
+ "Sì, rendilo snodato": "Po, bëje me nyje",
+ "No, lascialo intero": "Jo, lëre të plotë"
 }

@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (nem tapad a szomszédos részekhez)",
  "Cambia il colore di {name}": "{name} színének módosítása",
  "Colore di {name}": "{name} színe",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Érintkezik ezzel: {names} ({material}). A {mine} és a {material} nem tapad egymáshoz."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Érintkezik ezzel: {names} ({material}). A {mine} és a {material} nem tapad egymáshoz.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Csuklóssá tegyem a(z) „{name}” részt, mint a flexi játékokat?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "{n} szegmensre vágom, amelyeket összeszerelve nyomtatott csuklók kötnek össze, és jobbra-balra hajlanak. Minden együtt nyomtatódik, ugyanabból az anyagból.",
+ "Sì, rendilo snodato": "Igen, legyen csuklós",
+ "No, lascialo intero": "Nem, maradjon egy darabban"
 }

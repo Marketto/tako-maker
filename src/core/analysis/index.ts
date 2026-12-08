@@ -204,6 +204,27 @@ export function analyze(
     }
   }
 
+  /* ---- Corpo snodato proposto dall'assistente: solo giocattoli e modellini, solo con la conferma ---- */
+  if (design.intendedUse.toy || design.intendedUse.children) {
+    for (const f of design.flexiProposals ?? []) {
+      const part = design.parts.find((p) => p.id === f.id);
+      if (!part) continue;
+      const key = `flexi:${f.id}:${f.along}:${f.segments}`;
+      if (answered.has(key)) continue;
+      questions.push({
+        id: key,
+        key,
+        source: 'analysis',
+        text: t('Rendo snodato «{name}», come i giocattoli flexi?', { name: part.name }),
+        detail: t('Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.', { n: f.segments }),
+        options: [
+          { id: 'yes', label: t('Sì, rendilo snodato'), ops: [{ op: 'flexi', ...f }] },
+          { id: 'no', label: t('No, lascialo intero'), ops: [{ op: 'drop_flexi_suggestion', id: f.id }] },
+        ],
+      });
+    }
+  }
+
   /* ---- Collegamento tra parti separate ---- */
   if (design.printPlan.strategy === 'separate' && design.printPlan.connection === 'none') {
     // Le parti unite da un giunto hanno già il loro collegamento.

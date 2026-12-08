@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name} (nu se lipește de piesele vecine)",
  "Cambia il colore di {name}": "Schimbă culoarea pentru {name}",
  "Colore di {name}": "Culoare pentru {name}",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Atinge {names}, din {material}: {mine} și {material} nu se lipesc unul de altul."
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Atinge {names}, din {material}: {mine} și {material} nu se lipesc unul de altul.",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "Fac „{name}” articulat, ca jucăriile flexi?",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "Îl împart în {n} segmente unite prin articulații imprimate deja asamblate, care se îndoaie la dreapta și la stânga. Se imprimă totul împreună, din același material.",
+ "Sì, rendilo snodato": "Da, fă-l articulat",
+ "No, lascialo intero": "Nu, lasă-l întreg"
 }

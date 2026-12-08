@@ -774,5 +774,9 @@
  "{name} (non si attacca alle parti vicine)": "{name}（隣のパーツにくっつきません）",
  "Cambia il colore di {name}": "{name} の色を変更",
  "Colore di {name}": "{name} の色",
- "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{material} の {names} に接しています。{mine} と {material} は互いにくっつきません。"
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{material} の {names} に接しています。{mine} と {material} は互いにくっつきません。",
+ "Rendo snodato «{name}», come i giocattoli flexi?": "「{name}」をflexiのおもちゃのように関節つきにしますか？",
+ "Lo taglio in {n} segmenti uniti da snodi stampati già montati, che si piegano a destra e a sinistra. Si stampa tutto insieme, nello stesso materiale.": "{n}個のセグメントに切り分け、組み立て済みで印刷する関節でつなぎます。左右に曲がります。同じ素材で、まとめて一度に印刷します。",
+ "Sì, rendilo snodato": "はい、関節つきにする",
+ "No, lascialo intero": "いいえ、一体のままにする"
 }

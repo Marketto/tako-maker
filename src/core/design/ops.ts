@@ -1,4 +1,4 @@
-import type { ButtonSpec, Design, Hardware, Joint, Part, Sample, ShapeNode, Vec3, PrintStrategy, Connection, HandSize } from '../types';
+import type { FlexiProposal, ButtonSpec, Design, Hardware, Joint, Part, Sample, ShapeNode, Vec3, PrintStrategy, Connection, HandSize } from '../types';
 import { flexify, type FlexiOp } from './flexi';
 
 /* Operazioni di modifica del Design. L'agente invia una lista di queste
@@ -6,7 +6,7 @@ import { flexify, type FlexiOp } from './flexi';
    meno token in uscita e modifiche più facili da validare. */
 
 export type DesignOp =
-  | { op: 'set_meta'; name?: string; description?: string; children?: boolean; notes?: string; round?: boolean | null; smooth?: boolean | null; rests?: boolean | null; hand?: HandSize | null; fitsOnto?: string | null }
+  | { op: 'set_meta'; name?: string; description?: string; children?: boolean; toy?: boolean; notes?: string; round?: boolean | null; smooth?: boolean | null; rests?: boolean | null; hand?: HandSize | null; fitsOnto?: string | null }
   | { op: 'add_part'; part: Part }
   | { op: 'update_part'; id: string; name?: string; filamentId?: string; shape?: ShapeNode; button?: Partial<ButtonSpec> | null; grip?: { ergonomic?: boolean } | null }
   | { op: 'move_part'; id: string; at?: Vec3; rot?: Vec3 }
@@ -20,7 +20,10 @@ export type DesignOp =
   | { op: 'remove_hardware'; id: string }
   | { op: 'add_sample'; sample: Sample }
   | { op: 'remove_sample'; id: string }
-  | FlexiOp;
+  | FlexiOp
+  /** Proposta di corpo snodato: l'app la applica solo se l'utente conferma (solo giocattoli e modellini). */
+  | ({ op: 'suggest_flexi' } & FlexiProposal)
+  | { op: 'drop_flexi_suggestion'; id: string };
 
 export const LIMITS = {
   maxParts: 40,
@@ -175,6 +178,7 @@ export function applyOps(design: Design, ops: DesignOp[], filamentIds?: Set<stri
         if (o.name !== undefined) d.name = String(o.name).slice(0, 80);
         if (o.description !== undefined) d.description = String(o.description).slice(0, 500);
         if (o.children !== undefined) d.intendedUse.children = !!o.children;
+        if (o.toy !== undefined) d.intendedUse.toy = !!o.toy;
         if (o.notes !== undefined) d.intendedUse.notes = String(o.notes).slice(0, 300);
         if (o.rests !== undefined) {
           if (o.rests === null) delete d.intendedUse.rests;
@@ -220,6 +224,7 @@ export function applyOps(design: Design, ops: DesignOp[], filamentIds?: Set<stri
       case 'remove_part':
         d.parts.splice(findIndex(d.parts, o.id, 'Parte'), 1);
         d.joints = d.joints.filter((j) => j.partA !== o.id && j.partB !== o.id);
+        if (d.flexiProposals) d.flexiProposals = d.flexiProposals.filter((x) => x.id !== o.id);
         if (d.samples) d.samples = d.samples.filter((x) => x.regions.every((r) => r.part !== o.id));
         if (d.printPlan.orient) delete d.printPlan.orient[o.id];
         break;
@@ -274,7 +279,21 @@ export function applyOps(design: Design, ops: DesignOp[], filamentIds?: Set<stri
         break;
       }
       case 'flexi':
+        if (!d.intendedUse.toy && !d.intendedUse.children) throw new DesignError('Il corpo snodato è solo per giocattoli e modellini.');
         flexify(d, o);
+        if (d.flexiProposals) d.flexiProposals = d.flexiProposals.filter((x) => x.id !== o.id);
+        break;
+      case 'suggest_flexi': {
+        if (!d.intendedUse.toy && !d.intendedUse.children)
+          throw new DesignError('Il corpo snodato è solo per giocattoli e modellini: se lo è, imposta prima set_meta con "toy": true.');
+        findIndex(d.parts, o.id, 'Parte');
+        const { op: _op, ...prop } = o;
+        d.flexiProposals = [...(d.flexiProposals ?? []).filter((x) => x.id !== o.id), prop];
+        break;
+      }
+      case 'drop_flexi_suggestion':
+        if (d.flexiProposals) d.flexiProposals = d.flexiProposals.filter((x) => x.id !== o.id);
+        if (!d.flexiProposals?.length) delete d.flexiProposals;
         break;
       case 'remove_sample': {
         const list = d.samples ?? [];
