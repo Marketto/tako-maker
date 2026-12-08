@@ -206,6 +206,7 @@ export const CATALOG: CatalogEntry[] = [
     rules: [
       'Prima il gioco, poi la forma: decidi cosa fa il bambino (piega, scodinzola, annuisce, sbatte le ali, rotola, gira a scatti) e rendilo il centro del giocattolo. Il movimento deve vedersi e avere senso per il personaggio.',
       'Un giocattolo snodato ha almeno 2–3 parti mobili. Un solo pezzo che gira piatto sul tavolo è un soprammobile, non un gioco.',
+      'Corpo flessibile che ondeggia (pesci, serpenti, bruchi, seppie, draghi): disegna il corpo intero e poi usa l’operazione `flexi` (4–8 segmenti lungo il corpo). Non disegnare a mano segmenti e snodi.',
       'Movimenti che funzionano: catena di segmenti con giunti `rotary` in serie (asse x o y = si piega su e giù; asse z = serpeggia sul tavolo), testa su perno, ali o pinne su cerniera, ruote su asse, pancia che gira a scatti.',
       'Nascondi la meccanica: il perno sta dentro il corpo o nell’attaccatura (spalla, collo, base della coda) e il pezzo mobile esce dal corpo. Niente piastre, mozzi o perni a vista: è quello che fa sembrare il giocattolo un pezzo meccanico.',
       'Volumi pieni e tondi: sfere, ellissoidi (`sphere` con `scale`), `tube` rastremati per arti, tentacoli e code, `hull` tra sfere. Niente lastre estruse (cilindri bassi o box piatti) per arti, pinne o tentacoli: sezione tonda o a goccia, più sottile verso la punta.',

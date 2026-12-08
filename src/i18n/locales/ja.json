@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "ノズル {nozzle} °C、ベッド {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Printopus を気に入ってくれましたか？Ko-fi でプロジェクトを応援してください",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "これらのパーツは、キャリブレーションされたクリアランスなしで、手描きの結合部でつながっています：{pairs}。パーツを回転させたり、カチッと位置決めしたりする必要がある場合は、アシスタントにジョイント（スナップ式回転ピン、クリック位置）を頼んでください。クリアランスはアプリが計算します。その他の結合部は、全体をプリントする前にテストピースで確かめてください。",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "見た目チェック：変更のたびにアシスタントがモデルを見て、うまくできていなければ直します（画像1枚につき約 800 トークン追加）"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "見た目チェック：変更のたびにアシスタントがモデルを見て、うまくできていなければ直します（画像1枚につき約 800 トークン追加）",
+ "{name} (non si attacca alle parti vicine)": "{name}（隣のパーツにくっつきません）",
+ "Cambia il colore di {name}": "{name} の色を変更",
+ "Colore di {name}": "{name} の色",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "{material} の {names} に接しています。{mine} と {material} は互いにくっつきません。"
 }

@@ -77,6 +77,8 @@ export interface EvalResult {
   jointModes: JointModes;
   /** Scatti generati sui perni: `weak` se le lamelle sono troppo corte per tenere bene. */
   detents: DetentReport[];
+  /** Coppie di parti che si toccano (compenetrate o a contatto), escluse quelle unite da giunti. */
+  touching: [string, string][];
 }
 
 export interface DetentReport {
@@ -479,6 +481,47 @@ export function hingeGeometry(ctx: Ctx, j: Joint, tol: Tolerances = TOL): JointG
   );
   out.addB.push(placeOnAxis(ctx, kB, j));
   return out;
+}
+
+/** Pelle sopra e sotto le nocche di una cerniera adattata allo spessore (mm). */
+export const HINGE_FIT_SKIN = 1.0;
+
+/** Cerniera `fit`: lunghezza e quota lungo l'asse presi dal tratto comune alle due parti attorno all'asse,
+    meno una pelle sopra e sotto, così le nocche restano dentro il corpo. */
+function fitHinge(ctx: Ctx, j: Joint, A: Manifold, B: Manifold, tol: Tolerances): { joint: Joint; capsA: Manifold[]; clearB: Manifold[] } {
+  const R = j.radius ?? 4;
+  const k = AXIS_INDEX[j.axis];
+  const [u, v] = [0, 1, 2].filter((x) => x !== k);
+  const U = ctx.keep(ctx.w.Manifold.union([A, B]));
+  // Sonde sottili sull'asse e attorno, sul bordo delle nocche (non nel taglio tra le parti):
+  // le nocche devono stare sotto la superficie più bassa e sopra quella più alta.
+  let lo = -Infinity;
+  let hi = Infinity;
+  for (const deg of [null, 45, 135, 225, 315]) {
+    const o = [...j.origin] as Vec3;
+    if (deg !== null) {
+      o[u] += (R + 0.4) * Math.cos((deg * Math.PI) / 180);
+      o[v] += (R + 0.4) * Math.sin((deg * Math.PI) / 180);
+    }
+    const span = spanOnAxis(ctx, U, { ...j, origin: o }, 0.3);
+    if (!span) throw new Error('lo snodo è più largo della parte in quel punto: usa meno segmenti o una parte più larga');
+    lo = Math.max(lo, span[0]);
+    hi = Math.min(hi, span[1]);
+  }
+  lo += HINGE_FIT_SKIN;
+  hi -= HINGE_FIT_SKIN;
+  if (hi - lo < 6) throw new Error(`lo snodo è troppo basso (${(hi - lo).toFixed(1)} mm, servono almeno 6): parte troppo sottile in quel punto`);
+  const origin = [...j.origin] as Vec3;
+  origin[k] = (lo + hi) / 2;
+  const joint: Joint = { ...j, origin, length: hi - lo };
+  // Sopra e sotto le nocche: la colonna attorno all'asse è tutta di A (la superficie resta continua),
+  // e B ne resta lontano del gioco. Senza, la pelle di B toccherebbe le nocche di A e si salderebbe.
+  const half = (hi - lo) / 2;
+  const col = (r: number, z0: number, z1: number) => placeOnAxis(ctx, ctx.keep(ctx.keep(ctx.w.Manifold.cylinder(z1 - z0, r, r, SEG)).translate([0, 0, z0])), joint);
+  const g = tol.hingeGap;
+  const capsA = [ctx.keep(U.intersect(col(R, -2000, -half))), ctx.keep(U.intersect(col(R, half, 2000)))].filter((m) => !m.isEmpty());
+  const clearB = [col(R + g, -2000, -half + 0.01), col(R + g, half - 0.01, 2000)];
+  return { joint, capsA, clearB };
 }
 
 /** Tratto della parte lungo l'asse del giunto, entro `r` dall'asse (coordinate del mondo); null se l'asse non la attraversa. */
@@ -998,13 +1041,18 @@ export function evaluateDesign(
     if (!base.has(j.partA) || !base.has(j.partB)) continue;
     try {
       const t = mergeTol(tolByPart[j.partA], tolByPart[j.partB]);
+      const fitted = j.type === 'hinge' && j.fit ? fitHinge(ctx, j, base.get(j.partA)!, base.get(j.partB)!, t) : null;
       const g =
         j.type === 'hinge'
-          ? hingeGeometry(ctx, j, t)
+          ? hingeGeometry(ctx, fitted?.joint ?? j, t)
           : j.type === 'rotary'
             ? rotaryGeometry(ctx, j, base.get(j.partA)!, base.get(j.partB)!, jointPrint(design, j, jointModes), t)
             : null;
       if (!g) continue;
+      if (fitted) {
+        g.addA.push(...fitted.capsA);
+        g.subB.push(...fitted.clearB);
+      }
       push(add, j.partA, g.addA);
       push(sub, j.partA, g.subA);
       push(add, j.partB, g.addB);
@@ -1108,6 +1156,19 @@ export function evaluateDesign(
   }
   const comps: { partIds: string[]; mesh: RawMesh }[] = [];
   let allMesh: RawMesh | null = null;
+  // Parti a contatto (anche incassate, come gli occhi nel corpo), escluse quelle unite da un giunto:
+  // servono a non mettere a contatto materiali che non si attaccano tra loro.
+  const touching: [string, string][] = [];
+  const fids = [...finals.keys()];
+  for (let i = 0; i < fids.length; i++)
+    for (let k = i + 1; k < fids.length; k++) {
+      if (jointed.has(pairKey(fids[i], fids[k]))) continue;
+      const A = finals.get(fids[i])!, B = finals.get(fids[k])!;
+      const a = A.boundingBox() as Box, b = B.boundingBox() as Box;
+      if ([0, 1, 2].some((d) => Math.min(a.max[d], b.max[d]) - Math.max(a.min[d], b.min[d]) < -0.1)) continue;
+      if (A.minGap(B, 0.1) <= 0.05) touching.push([fids[i], fids[k]]);
+    }
+
   try {
     const list = [...finals.entries()];
     if (list.length) {
@@ -1154,7 +1215,7 @@ export function evaluateDesign(
     }
   }
   ctx.dispose();
-  return { parts, errors, connectors, overlaps, buttons, printStats, jointModes, detents };
+  return { parts, errors, connectors, overlaps, buttons, printStats, jointModes, detents, touching };
 }
 
 /**

@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "الفوهة {nozzle} °م، السرير {bed} °م",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "هل أعجبك Printopus؟ ادعم المشروع على Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "تتصل هذه القطع بوصلات مرسومة، من دون خلوصات معايرة: {pairs}. إذا كان على قطعة أن تدور أو تثبت بنقرة في موضعها، فاطلب من المساعد مفصلًا (محور دوّار بقفل نقري، مواضع تثبيت): الخلوص يحسبه التطبيق. واختبر الوصلات الأخرى بعينات الاختبار قبل طباعة كل شيء.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "فحص بصري: بعد كل تعديل ينظر المساعد إلى النموذج ويصلحه إن خرج بشكل سيئ (حوالي 800 رمز إضافي لكل صورة)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "فحص بصري: بعد كل تعديل ينظر المساعد إلى النموذج ويصلحه إن خرج بشكل سيئ (حوالي 800 رمز إضافي لكل صورة)",
+ "{name} (non si attacca alle parti vicine)": "{name} (لا يلتصق بالأجزاء المجاورة)",
+ "Cambia il colore di {name}": "تغيير لون {name}",
+ "Colore di {name}": "لون {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "يلامس {names}، من {material}: ‏{mine} و{material} لا يلتصقان ببعضهما."
 }

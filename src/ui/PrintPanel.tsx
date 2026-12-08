@@ -1,4 +1,5 @@
 import type { ProjectSession, Snapshot } from '../app/session';
+import { filamentChoices } from '../core/analysis/filamentChoice';
 import { printerOf, useStore } from '../app/store';
 import { fmtTime, STRATEGY_LABEL } from '../core/analysis/estimate';
 import type { Connection, PrintStrategy } from '../core/types';
@@ -126,8 +127,10 @@ export function PrintPanel({ session, snap }: { session: ProjectSession; snap: S
           <li key={p.id}>
             <span>{p.name}</span>
             <select value={p.filamentId ?? ''} onChange={(e) => session.applyLocal([{ op: 'update_part', id: p.id, filamentId: e.target.value }])} aria-label={t('Filamento per {name}', { name: p.name })}>
-              {setup!.filaments.map((f) => (
-                <option key={f.id} value={f.id}>{f.material} {t(f.colorName)}</option>
+              {filamentChoices(d, snap.touching, setup!.filaments, p.id).map(({ filament: f, ok }) => (
+                <option key={f.id} value={f.id} disabled={!ok && f.id !== p.filamentId}>
+                  {ok ? `${f.material} ${t(f.colorName)}` : t('{name} (non si attacca alle parti vicine)', { name: `${f.material} ${t(f.colorName)}` })}
+                </option>
               ))}
             </select>
           </li>

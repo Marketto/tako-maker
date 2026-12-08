@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "suutin {nozzle} °C, alusta {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Pidätkö Printopusista? Tue projektia Ko-fissa",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Nämä osat liittyvät toisiinsa piirretyillä liitoksilla ilman kalibroituja välyksiä: {pairs}. Jos osan pitää kääntyä tai napsahtaa paikalleen, pyydä avustajalta nivel (napsautettava kääntötappi, lukitusasennot): välyksen laskee sovellus. Kokeile muita liitoksia koekappaleilla ennen kuin tulostat kaiken.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuaalinen tarkistus: jokaisen muutoksen jälkeen avustaja katsoo mallia ja korjaa sen, jos se onnistui huonosti (noin 800 tokenia lisää kuvaa kohden)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuaalinen tarkistus: jokaisen muutoksen jälkeen avustaja katsoo mallia ja korjaa sen, jos se onnistui huonosti (noin 800 tokenia lisää kuvaa kohden)",
+ "{name} (non si attacca alle parti vicine)": "{name} (ei tartu viereisiin osiin)",
+ "Cambia il colore di {name}": "Vaihda osan {name} väri",
+ "Colore di {name}": "Osan {name} väri",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Koskettaa osaa {names}, materiaali {material}: {mine} ja {material} eivät tartu toisiinsa."
 }

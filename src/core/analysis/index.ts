@@ -67,7 +67,7 @@ export function analyze(
   setup: UserSetup,
   printer: PrinterSpec,
   answered: Set<string>,
-  extras: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[] } = {},
+  extras: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][] } = {},
 ): AnalysisReport {
   const questions: Question[] = [];
   const warnings: string[] = [];
@@ -692,7 +692,8 @@ export function analyze(
 
   // Materiali che non aderiscono tra loro, stampati a contatto
   if (design.printPlan.strategy !== 'separate') {
-    const contacts = findContacts(parts.map((p) => ({ id: p.id, box: p.contactBox ?? p.bbox })));
+    // Contatti veri dalla geometria (anche gli intarsi); senza, quelli tra facce affiancate.
+    const contacts = extras.touching ? extras.touching.map(([a, b]) => ({ a, b })) : findContacts(parts.map((p) => ({ id: p.id, box: p.contactBox ?? p.bbox })));
     const bad = new Set<string>();
     for (const c of contacts) {
       const a = partMat(c.a), b = partMat(c.b);

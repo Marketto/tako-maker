@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "сопло {nozzle} °C, стол {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Нравится Printopus? Поддержи проект на Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Эти детали соединяются нарисованными креплениями, без откалиброванных зазоров: {pairs}. Если деталь должна вращаться или защёлкиваться в положении, попроси ассистента сделать шарнир (поворотный штифт с защёлкой, фиксаторы): зазор рассчитает приложение. Остальные крепления проверь на пробных образцах, прежде чем печатать всё.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Визуальная проверка: после каждого изменения ассистент смотрит на модель и исправляет её, если она получилась плохо (около 800 токенов дополнительно на изображение)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Визуальная проверка: после каждого изменения ассистент смотрит на модель и исправляет её, если она получилась плохо (около 800 токенов дополнительно на изображение)",
+ "{name} (non si attacca alle parti vicine)": "{name} (не прилипает к соседним частям)",
+ "Cambia il colore di {name}": "Изменить цвет: {name}",
+ "Colore di {name}": "Цвет: {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Касается {names} из {material}: {mine} и {material} не слипаются друг с другом."
 }

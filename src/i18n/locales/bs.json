@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "mlaznica {nozzle} °C, podloga {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Sviđa ti se Printopus? Podrži projekat na Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Ovi se dijelovi spajaju nacrtanim spojevima, bez kalibriranih zazora: {pairs}. Ako se dio mora okretati ili škljocnuti u položaj, zatraži od asistenta zglob (okretni klin na škljocaj, položaje na škljocaj): zazor izračunava aplikacija. Ostale spojeve isprobaj na probnim uzorcima prije nego što printaš sve.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Vizuelna provjera: nakon svake izmjene asistent pogleda model i popravi ga ako nije ispao dobro (oko 800 tokena više po slici)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Vizuelna provjera: nakon svake izmjene asistent pogleda model i popravi ga ako nije ispao dobro (oko 800 tokena više po slici)",
+ "{name} (non si attacca alle parti vicine)": "{name} (ne lijepi se za susjedne dijelove)",
+ "Cambia il colore di {name}": "Promijeni boju za {name}",
+ "Colore di {name}": "Boja: {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Dodiruje {names}, od {material}: {mine} i {material} se ne lijepe jedan za drugi."
 }

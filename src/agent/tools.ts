@@ -28,10 +28,10 @@ export interface ToolEnv {
   setup: UserSetup;
   printer: PrinterSpec;
   /** Calcola la geometria (Web Worker) e restituisce statistiche per parte. */
-  evaluate(d: Design): Promise<{ parts: PartStat[]; errors: string[]; connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[] }>;
+  evaluate(d: Design): Promise<{ parts: PartStat[]; errors: string[]; connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][] }>;
   /** Istantanea del modello (PNG base64) per il controllo visivo dell'AI; assente se disattivato. */
   snapshot?(parts: PartStat[]): string | null;
-  analyze(d: Design, parts: PartStat[], extras?: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[] }): AnalysisReport;
+  analyze(d: Design, parts: PartStat[], extras?: { connectors?: ConnectorReport[]; overlaps?: OverlapReport[]; buttons?: ButtonReport[]; printStats?: PrintStats; jointModes?: JointModes; detents?: DetentReport[]; touching?: [string, string][] }): AnalysisReport;
 }
 
 export const TOOL_DEFS: Record<string, ToolDef | ServerTool> = {

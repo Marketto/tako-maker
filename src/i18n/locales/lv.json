@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "sprausla {nozzle} °C, galds {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Patīk Printopus? Atbalsti projektu Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Šīs detaļas savienotas ar zīmētiem stiprinājumiem bez kalibrētām atstarpēm: {pairs}. Ja detaļai jāgriežas vai jānofiksējas pozīcijā, palūdz asistentam šarnīru (fiksējamu grozāmo tapu, fiksatorus): atstarpi aprēķina lietotne. Pārbaudi citus stiprinājumus ar testa paraugiem, pirms drukā visu.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Vizuāla pārbaude: pēc katras izmaiņas asistents apskata modeli un izlabo to, ja tas nav izdevies (apmēram 800 tokeni papildus par katru attēlu)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Vizuāla pārbaude: pēc katras izmaiņas asistents apskata modeli un izlabo to, ja tas nav izdevies (apmēram 800 tokeni papildus par katru attēlu)",
+ "{name} (non si attacca alle parti vicine)": "{name} (nelīp pie blakus esošajām daļām)",
+ "Cambia il colore di {name}": "Mainīt {name} krāsu",
+ "Colore di {name}": "{name} krāsa",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Pieskaras {names} no {material}: {mine} un {material} nelīp viens pie otra."
 }

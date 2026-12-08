@@ -190,7 +190,18 @@ code { background: var(--surface-2); padding: 0 4px; border-radius: 4px; }
 .viewer canvas { display: block; width: 100%; height: 100%; }
 .viewer-hint { position: absolute; inset: 0.8rem 0.8rem auto; text-align: center; color: var(--muted); pointer-events: none; } /* in alto: al centro c'è il piatto, in basso Takotta */
 .viewer-legend { position: absolute; left: 0.6rem; bottom: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.3rem; max-width: calc(100% - 1.2rem); pointer-events: none; }
-.viewer-legend span { display: inline-flex; align-items: center; gap: 0.3rem; background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: 999px; padding: 0.15rem 0.55rem; font-size: 0.78rem; }
+.viewer-legend > span, .viewer-legend > button { display: inline-flex; align-items: center; gap: 0.3rem; background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: 999px; padding: 0.15rem 0.55rem; font-size: 0.78rem; }
+.viewer-legend button { pointer-events: auto; border: 1.5px solid transparent; color: inherit; font: inherit; font-size: 0.78rem; min-height: 40px; cursor: pointer; }
+.viewer-legend button.on { border-color: var(--accent); }
+.part-colors { position: absolute; inset-inline: 0.6rem; bottom: 3.6rem; max-width: 360px; max-height: 70%; overflow: auto; z-index: 5; background: var(--surface); color: var(--ink); border-radius: 16px; padding: 0.6rem; box-shadow: 0 8px 28px rgb(0 0 0 / 0.35); }
+.part-colors-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.3rem; }
+.part-colors .icon-close { min-width: 40px; min-height: 40px; border: 0; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; }
+.part-colors ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.part-colors li button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 0.6rem; text-align: start; border: 1.5px solid var(--line); background: none; color: inherit; border-radius: 12px; padding: 0.35rem 0.6rem; cursor: pointer; font: inherit; }
+.part-colors li button.on { border-color: var(--accent); font-weight: 700; }
+.part-colors li button:disabled { opacity: 0.55; cursor: not-allowed; }
+.part-colors li small { display: block; font-size: 0.75rem; opacity: 0.85; font-weight: 400; }
+.part-colors .dot { flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.2); }
 .ws-panel { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-inline-start: 1px solid var(--line); }
 .tabs { display: flex; border-bottom: 1px solid var(--line); }
 .tabs button { flex: 1; border: 0; background: none; padding: 0.75rem 0.4rem; cursor: pointer; font-weight: 600; color: var(--muted); border-bottom: 2.5px solid transparent; }
@@ -653,7 +664,9 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .sea .topbar .title { color: var(--sea-ink); }
 .sea .topbar .row.gap { gap: 0.15rem; }
 .sea .ws-viewer { background: radial-gradient(ellipse at 50% 40%, rgb(127 240 242 / 0.08), transparent 70%); }
-.sea .viewer-legend span { background: rgb(10 20 48 / 0.75); color: var(--sea-ink); }
+.sea .viewer-legend > span, .sea .viewer-legend > button { background: rgb(10 20 48 / 0.75); color: var(--sea-ink); }
+.sea .part-colors { background: rgb(14 24 56 / 0.97); color: var(--sea-ink); box-shadow: 0 8px 28px rgb(0 0 0 / 0.6), 0 0 0 1.5px #3a4a7e; }
+.sea .part-colors li button { border-color: #3a4a7e; }
 .sea .ws-panel { background: rgb(14 24 56 / 0.92); box-shadow: -2px 0 0 #22305e; }
 .sea .tabs { background: rgb(242 215 154 / 0.08); gap: 0.4rem; padding: 0.45rem 0.5rem 0.35rem; }
 .sea .tabs::after { display: none; }
@@ -875,7 +888,8 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
     mask-image: linear-gradient(to right, transparent, #000 0.6rem, #000 calc(100% - 1.4rem), transparent);
   }
   .viewer-legend::-webkit-scrollbar { display: none; }
-  .viewer-legend > span { flex: none; white-space: nowrap; font-size: 0.72rem; padding: 0.1rem 0.5rem; }
+  .viewer-legend > span, .viewer-legend > button { flex: none; white-space: nowrap; font-size: 0.72rem; padding: 0.1rem 0.5rem; }
+  .part-colors { top: 3.2rem; bottom: auto; max-height: calc(100% - 3.8rem); max-width: none; z-index: 6; }
   /* Titolo su due righe invece di troncarlo dopo poche lettere. */
   .topbar .title {
     white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;

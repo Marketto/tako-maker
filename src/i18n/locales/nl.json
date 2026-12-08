@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "nozzle {nozzle} °C, bed {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Vind je Printopus leuk? Steun het project op Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Deze onderdelen zijn verbonden met getekende koppelingen, zonder gekalibreerde speling: {pairs}. Moet een onderdeel draaien of in positie klikken, vraag de assistent dan om een scharnierpunt (klikbare draaipen, klikstanden): de app berekent de speling. Test de andere koppelingen met de testsamples voordat je alles print.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuele controle: na elke wijziging bekijkt de assistent het model en verbetert het als het slecht is uitgevallen (ongeveer 800 tokens extra per afbeelding)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuele controle: na elke wijziging bekijkt de assistent het model en verbetert het als het slecht is uitgevallen (ongeveer 800 tokens extra per afbeelding)",
+ "{name} (non si attacca alle parti vicine)": "{name} (hecht niet aan de aangrenzende onderdelen)",
+ "Cambia il colore di {name}": "Kleur van {name} wijzigen",
+ "Colore di {name}": "Kleur van {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Raakt {names} in {material}: {mine} en {material} hechten niet aan elkaar."
 }

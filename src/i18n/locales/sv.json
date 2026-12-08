@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "munstycke {nozzle} °C, bädd {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Gillar du Printopus? Stöd projektet på Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "De här delarna sitter ihop med ritade kopplingar, utan kalibrerat glapp: {pairs}. Om en del ska vrida sig eller klicka fast i ett läge, be assistenten om en led (snäpptapp, snäpplägen): appen räknar ut glappet. Testa de andra kopplingarna med testproven innan du skriver ut allt.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuell kontroll: efter varje ändring tittar assistenten på modellen och rättar den om den blev dålig (ungefär 800 tokens extra per bild)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuell kontroll: efter varje ändring tittar assistenten på modellen och rättar den om den blev dålig (ungefär 800 tokens extra per bild)",
+ "{name} (non si attacca alle parti vicine)": "{name} (fäster inte vid delarna intill)",
+ "Cambia il colore di {name}": "Ändra färg på {name}",
+ "Colore di {name}": "Färg på {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Rör {names} i {material}: {mine} och {material} fäster inte vid varandra."
 }

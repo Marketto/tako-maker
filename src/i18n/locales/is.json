@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "spíss {nozzle} °C, plata {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Líkar þér Printopus? Styddu verkefnið á Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Þessir hlutar eru tengdir með teiknuðum tengingum, án kvarðaðs bils: {pairs}. Ef hluti á að snúast eða smella í stöðu, biddu aðstoðarmanninn um lið (smellupinna, smellistöður): forritið reiknar bilið. Prófaðu hinar tengingarnar með prufustykkjunum áður en þú prentar allt.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Sjónræn athugun: eftir hverja breytingu skoðar aðstoðarmaðurinn líkanið og lagar það ef það kom illa út (um 800 tókar aukalega á hverja mynd)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Sjónræn athugun: eftir hverja breytingu skoðar aðstoðarmaðurinn líkanið og lagar það ef það kom illa út (um 800 tókar aukalega á hverja mynd)",
+ "{name} (non si attacca alle parti vicine)": "{name} (festist ekki við nærliggjandi hluta)",
+ "Cambia il colore di {name}": "Breyta lit á {name}",
+ "Colore di {name}": "Litur á {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Snertir {names} úr {material}: {mine} og {material} festast ekki hvort við annað."
 }

@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "soic {nozzle} °C, leaba {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "An maith leat Printopus? Tacaigh leis an tionscadal ar Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Ceanglaítear na páirteanna seo le ceangail tarraingthe, gan na bearnaí calabraithe: {pairs}. Má chaithfidh páirt casadh nó cliceáil isteach i suíomh, iarr alt ar an gcúntóir (biorán rothlach a chliceálann, suíomhanna cliceála): ríomhann an aip an bhearna. Tástáil na ceangail eile leis na samplaí tástála sula bpriontálann tú gach rud.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Seiceáil amhairc: tar éis gach athraithe féachann an cúntóir ar an múnla agus ceartaíonn sé é mura bhfuil sé go maith (thart ar 800 comhartha breise in aghaidh an íomhá)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Seiceáil amhairc: tar éis gach athraithe féachann an cúntóir ar an múnla agus ceartaíonn sé é mura bhfuil sé go maith (thart ar 800 comhartha breise in aghaidh an íomhá)",
+ "{name} (non si attacca alle parti vicine)": "{name} (ní ghreamaíonn de na páirteanna in aice láimhe)",
+ "Cambia il colore di {name}": "Athraigh dath {name}",
+ "Colore di {name}": "Dath {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Tadhlaíonn sé {names}, in {material}: ní ghreamaíonn {mine} agus {material} dá chéile."
 }

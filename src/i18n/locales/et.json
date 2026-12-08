@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "otsik {nozzle} °C, alus {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Meeldib Printopus? Toeta projekti Ko-fis",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Need osad on ühendatud joonistatud kinnitustega, ilma kalibreeritud lõtkudeta: {pairs}. Kui osa peab pöörlema või asendisse klõpsatama, palu assistendilt liigendit (klõpsuga pöördtihvt, fikseeritud asendid): lõtku arvutab rakendus. Proovi teisi kinnitusi proovitükkidega enne kõige printimist.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuaalne kontroll: pärast iga muudatust vaatab assistent mudelit ja parandab selle, kui see tuli halvasti välja (umbes 800 tokenit pildi kohta lisaks)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Visuaalne kontroll: pärast iga muudatust vaatab assistent mudelit ja parandab selle, kui see tuli halvasti välja (umbes 800 tokenit pildi kohta lisaks)",
+ "{name} (non si attacca alle parti vicine)": "{name} (ei kleepu naaberosade külge)",
+ "Cambia il colore di {name}": "Muuda osa {name} värvi",
+ "Colore di {name}": "Osa {name} värv",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Puudutab osa {names} materjalist {material}: {mine} ja {material} ei kleepu üksteise külge."
 }

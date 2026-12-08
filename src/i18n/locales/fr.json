@@ -770,5 +770,9 @@
  "ugello {nozzle} °C, piatto {bed} °C": "buse {nozzle} °C, plateau {bed} °C",
  "Ti piace Printopus? Sostieni il progetto su Ko-fi": "Tu aimes Printopus ? Soutiens le projet sur Ko-fi",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "Ces pièces sont assemblées par des attaches dessinées, sans les jeux calibrés : {pairs}. Si une pièce doit tourner ou s’enclencher en position, demande à l’assistant une articulation (pivot à clipser, crans) : l’appli calcule le jeu. Teste les autres attaches avec les échantillons de test avant de tout imprimer.",
- "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Contrôle visuel : après chaque modification, l’assistant regarde le modèle et le corrige s’il est mal réussi (environ 800 tokens de plus par image)"
+ "Controllo visivo: dopo ogni modifica l’assistente guarda il modello e lo corregge se è venuto male (circa 800 token in più per immagine)": "Contrôle visuel : après chaque modification, l’assistant regarde le modèle et le corrige s’il est mal réussi (environ 800 tokens de plus par image)",
+ "{name} (non si attacca alle parti vicine)": "{name} (n'adhère pas aux pièces voisines)",
+ "Cambia il colore di {name}": "Changer la couleur de {name}",
+ "Colore di {name}": "Couleur de {name}",
+ "Tocca {names}, in {material}: {mine} e {material} non si attaccano tra loro.": "Touche {names}, en {material} : {mine} et {material} n'adhèrent pas l'un à l'autre."
 }

@@ -1,4 +1,5 @@
 import type { ButtonSpec, Design, Hardware, Joint, Part, Sample, ShapeNode, Vec3, PrintStrategy, Connection, HandSize } from '../types';
+import { flexify, type FlexiOp } from './flexi';
 
 /* Operazioni di modifica del Design. L'agente invia una lista di queste
    operazioni (tool "edit_design") invece di riscrivere tutto il documento:
@@ -18,7 +19,8 @@ export type DesignOp =
   | { op: 'update_hardware'; id: string; patch: Partial<Omit<Hardware, 'id'>> }
   | { op: 'remove_hardware'; id: string }
   | { op: 'add_sample'; sample: Sample }
-  | { op: 'remove_sample'; id: string };
+  | { op: 'remove_sample'; id: string }
+  | FlexiOp;
 
 export const LIMITS = {
   maxParts: 40,
@@ -111,6 +113,7 @@ export function validateDesign(d: Design, filamentIds?: Set<string>): void {
     if (!ids.has(j.partA) || !ids.has(j.partB)) throw new DesignError(`Il giunto "${j.id}" collega parti inesistenti`);
     if (!isVec3(j.origin)) throw new DesignError(`Il giunto "${j.id}" ha un'origine non valida`);
     if (!['x', 'y', 'z'].includes(j.axis)) throw new DesignError(`Il giunto "${j.id}" ha un asse non valido`);
+    if (j.fit !== undefined && (j.type !== 'hinge' || typeof j.fit !== 'boolean')) throw new DesignError(`Il giunto "${j.id}": "fit" vale solo per le cerniere (hinge)`);
     if (j.print !== undefined && (j.type !== 'rotary' || !['in-place', 'snap'].includes(j.print))) throw new DesignError(`Il giunto "${j.id}": "print" vale solo per i giunti rotary ("in-place" o "snap")`);
   }
   if (d.intendedUse.hand !== undefined && !HANDS.includes(d.intendedUse.hand)) throw new DesignError(`"hand" non valido: usa ${HANDS.join(', ')}`);
@@ -270,6 +273,9 @@ export function applyOps(design: Design, ops: DesignOp[], filamentIds?: Set<stri
         list.push({ ...o.sample, name: String(o.sample?.name ?? '').slice(0, 60), check: o.sample?.check?.slice(0, 160) });
         break;
       }
+      case 'flexi':
+        flexify(d, o);
+        break;
       case 'remove_sample': {
         const list = d.samples ?? [];
         list.splice(findIndex(list, o.id, 'Prova'), 1);

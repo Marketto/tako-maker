@@ -54,6 +54,8 @@ export interface Snapshot {
   orient: OrientGroup[];
   /** Perni rotanti: già montati o in due pezzi a scatto (scelta dell'app, vedi core/design/links.ts). */
   jointModes: JointModes;
+  /** Parti che si toccano (escluse quelle unite da giunti): per la scelta dei colori. */
+  touching: [string, string][];
   /** Il calcolo della geometria non è partito: si propone di ricaricare la pagina. */
   geometryStalled: boolean;
   /** Modalità copia e incolla: richiesta pronta da copiare nella chat. */
@@ -94,7 +96,7 @@ export class ProjectSession {
   private unsubStore: (() => void) | null = null;
 
   private constructor(project: Project) {
-    this.snap = { project, parts: [], geometryErrors: [], report: null, assembly: null, questions: [], busy: null, error: null, meshInfo: [], manual: null, orient: [], jointModes: {}, geometryStalled: false };
+    this.snap = { project, parts: [], geometryErrors: [], report: null, assembly: null, questions: [], busy: null, error: null, meshInfo: [], manual: null, orient: [], jointModes: {}, touching: [], geometryStalled: false };
   }
 
   /** Se l'utente toglie un filamento usato, i pezzi passano a uno rimasto (stesso materiale se c'è). */
@@ -163,14 +165,14 @@ export class ProjectSession {
     const d = this.snap.project.design;
     const answered = this.snap.project.answered;
     if (!d.parts.length) {
-      this.set({ parts: [], report: null, assembly: null, questions: this.pendingQuestions(), geometryErrors: [], orient: [], jointModes: {} });
+      this.set({ parts: [], report: null, assembly: null, questions: this.pendingQuestions(), geometryErrors: [], orient: [], jointModes: {}, touching: [] });
       this.setConnectorReport({ key: designKey({ design: d, answered }), text: 'Il modello è vuoto.', questions: [], errors: [] });
       return;
     }
     try {
       const r = await this.evaluate(d);
       if (seq !== this.evalSeq) return; // nel frattempo è arrivata una modifica più recente
-      const report = analyze(d, r.parts, this.setup, this.printer, new Set(answered), { connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents });
+      const report = analyze(d, r.parts, this.setup, this.printer, new Set(answered), { connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents, touching: r.touching });
       const assembly = d.printPlan.strategy === 'separate' ? planAssembly(d, r.parts.map((p) => ({ id: p.id, box: p.contactBox })), d.printPlan.connection, r.connectors, r.jointModes) : null;
       const meshInfo = this.snap.project.meshIds.map((id) => {
         const part = r.parts.find((p) => d.parts.find((x) => x.id === p.id)?.shape.op === 'mesh' && (d.parts.find((x) => x.id === p.id)!.shape as { ref: string }).ref === id);
@@ -185,6 +187,7 @@ export class ProjectSession {
         meshInfo,
         orient: r.printStats.orient ?? [],
         jointModes: r.jointModes,
+        touching: r.touching ?? [],
         geometryStalled: false,
         questions: [...this.pendingQuestions(), ...report.questions],
       });
@@ -428,7 +431,7 @@ export class ProjectSession {
       printer: this.printer,
       evaluate: async (d) => {
         const r = await this.evaluate(d);
-        return { parts: r.parts, errors: r.errors, connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents };
+        return { parts: r.parts, errors: r.errors, connectors: r.connectors, overlaps: r.overlaps, buttons: r.buttons, printStats: r.printStats, jointModes: r.jointModes, detents: r.detents, touching: r.touching };
       },
       analyze: (d, parts, extras) => analyze(d, parts, this.setup, this.printer, new Set(this.snap.project.answered), extras),
       snapshot: store.get().settings.visualCheck ? (parts) => designSnapshot(parts, this.setup.filaments) : undefined,
