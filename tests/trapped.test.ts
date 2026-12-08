@@ -35,6 +35,10 @@ describe('supporti intrappolati', () => {
     const tr = r.printStats.trapped ?? [];
     const wheel = tr.find((x) => x.partIds.includes('ruota'));
     expect(wheel?.enclosedBy).toContain('guscio');
+    // Il rilevatore a raggi è preliminare: non deve dichiarare che una pinza possa raggiungere o rimuovere il supporto.
+    expect(a.warnings.join(' ')).toContain('non simula');
+    expect(a.warnings.join(' ')).toContain('pinza a becco');
+    expect(a.warnings.join(' ')).not.toContain('non si possono togliere');
     const q = a.questions.find((x) => x.key.startsWith('trapped:') && x.key.includes('ruota'))!;
     expect(q.text).toContain('«Ruota»');
     expect(q.text).toContain('«Guscio»');
