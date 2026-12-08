@@ -19,10 +19,10 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
   - Il controllo deve restare sotto i 2,5 s.
   - Nella scelta del colore: la casella «Cambia anche le altre parti in…» e l'avviso quando il piatto supera i colori della stampante, per esempio una A1 senza AMS con 2 colori.
 - **Corpo flessibile e colori delle parti (08/12):**
-  - Chiedere una seppia o un pesce «flexi». L'assistente deve impostare `toy` e proporre `suggest_flexi`; l'app deve chiedere conferma prima di snodare il corpo (mai su oggetti che non sono giocattoli o modellini).
+  - Chiedere un animale o un giocattolo «flexi». L'assistente deve impostare `toy` e proporre `suggest_flexi`; l'app deve chiedere conferma prima di snodare il corpo (mai su oggetti che non sono giocattoli o modellini).
   - Stampare un corpo da 4 segmenti in PLA: gli snodi devono staccarsi con una piccola torsione e piegarsi di circa ±15° senza saldarsi. Se si saldano, aumentare `FLEXI.gap` o il gioco delle cerniere.
   - Toccando il nome di una parte in basso sul modello (in alto sul telefono) si apre la scelta del colore. Controllare che i materiali incompatibili (es. PETG su occhi incassati in un corpo PLA) siano spenti e che il motivo sia leggibile a 390 px.
-- **Giocattoli con parti mobili (07/12):** rifare la seppia kawaii e un altro giocattolo snodato. Controllare che:
+- **Giocattoli con parti mobili (07/12):** provare un giocattolo snodato e un secondo modello con cinematica diversa. Controllare che:
   - l'assistente legga la voce `giocattoli` e parta dal gioco (2–3 parti che si muovono in modo sensato, giunti nascosti nel corpo);
   - le forme siano volumi tondi (ellissoidi con `scale`, `tube` per arti e tentacoli) e non lastre estruse;
   - gli occhi siano scuri con riflesso;
