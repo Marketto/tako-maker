@@ -13,7 +13,7 @@ const run = async (d: Design) => {
   return { r, a: analyze(d, r.parts, setup, printer('bambu-a1'), new Set(), { printStats: r.printStats }) };
 };
 
-/** Guscio chiuso con dentro una ruota su perno (come una seppia a spinta con la ruota nascosta). */
+/** Guscio chiuso con dentro una ruota su perno: caso generale di meccanismo racchiuso. */
 const housing = (open: boolean): Design => ({
   ...emptyDesign('Guscio'),
   parts: [

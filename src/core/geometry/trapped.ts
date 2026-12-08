@@ -1,7 +1,8 @@
 /* Supporti intrappolati: sporgenze che hanno bisogno di supporti in una zona chiusa del modello
-   (dentro un corpo, sotto un meccanismo), da cui a fine stampa non si possono togliere.
-   Da punti appena sotto ogni sporgenza si lanciano raggi in 13 direzioni (non verso l'alto):
-   se nessuno esce dal modello, quel supporto è intrappolato. Puro, su mesh di triangoli. */
+   (dentro un corpo o sotto un meccanismo), da cui a fine stampa non si possono togliere.
+   Da punti appena sotto ogni sporgenza si lanciano raggi in 17 direzioni distribuite sull'emisfero
+   inferiore e sul piano: se nessuno esce dal modello, quel supporto è intrappolato.
+   Puro, su mesh di triangoli. */
 import type { RawMesh } from './evaluate';
 
 export interface TrappedSupport {
@@ -26,16 +27,19 @@ export const TRAPPED = {
   cell: 3,
 };
 
-// 13 direzioni: le 8 orizzontali, le 4 diagonali verso il basso e il basso (verso l'alto c'è la sporgenza stessa).
+// 17 direzioni: 8 orizzontali, 8 inclinate verso il basso (cardinali e diagonali) e il basso.
+// Le direzioni verso l'alto non si usano: intercetterebbero la stessa sporgenza da cui parte il raggio.
 const DIRS: [number, number, number][] = (() => {
   const out: [number, number, number][] = [];
   for (let k = 0; k < 8; k++) {
     const a = (k * Math.PI) / 4;
     out.push([Math.cos(a), Math.sin(a), 0]);
   }
-  for (let k = 0; k < 4; k++) {
-    const a = (k * Math.PI) / 2 + Math.PI / 4;
-    out.push([Math.cos(a) * Math.SQRT1_2, Math.sin(a) * Math.SQRT1_2, -Math.SQRT1_2]);
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4;
+    const x = Math.cos(a), y = Math.sin(a);
+    const len = Math.hypot(x, y, 1);
+    out.push([x / len, y / len, -1 / len]);
   }
   out.push([0, 0, -1]);
   return out;

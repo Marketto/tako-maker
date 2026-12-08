@@ -82,9 +82,17 @@ Le istruzioni del server e la descrizione del campo `codice` dicono di usare sol
 conversazione. Ogni risposta che salva qualcosa inizia con «Progetto «nome» (codice …)», così in chat si vede
 subito su quale progetto si è scritto.
 
-Il server MCP è standard: funziona anche con altri client MCP. ChatGPT accetta connettori personalizzati con
-scrittura solo nei piani Business, Enterprise ed Edu (in developer mode). Sui piani Plus e Pro, se il modo
-sviluppatore è disponibile, solo in lettura.
+Il server MCP usa un protocollo standard e può essere riutilizzato da altri client compatibili. Per ChatGPT,
+la configurazione dei server MCP personalizzati si effettua dal web in modalità sviluppatore: le azioni di
+scrittura sono disponibili per Business, Enterprise ed Edu; Pro consente soltanto lettura/ricerca. Il piano
+Free non abilita il collegamento a server MCP personalizzati e l'app mobile non consente di configurarlo.
+La disponibilità va verificata sul piano effettivamente usato prima di proporre il collegamento.
+
+L'adattatore GPT già presente nell'app usa la Responses API e le funzioni interne di Printopus, ma non inoltra
+ancora server MCP remoti. Questa integrazione è distinta dal connettore MCP pubblico: per usare un server MCP
+remoto tramite API occorre aggiungere il relativo tipo di strumento `mcp` alla richiesta Responses e gestire
+le eventuali approvazioni. L'uso dell'API OpenAI è fatturato separatamente dall'abbonamento ChatGPT e non è
+una modalità gratuita implicita.
 
 ### Pubblicazione
 
