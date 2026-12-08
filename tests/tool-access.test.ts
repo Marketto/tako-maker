@@ -32,12 +32,26 @@ describe('accesso pinza a becco (pre-screening AABB)', () => {
     }
   });
 
+  it('considera l’ingombro laterale dei becchi aperti in un passaggio stretto', () => {
+    const r = checkNeedleNoseAccess({
+      target: [0,0,0], approach: [0,0,1], tool,
+      obstacles: [
+        { min: [-8,-3,-16], max: [-6,3,-12] },
+        { min: [6,-3,-16], max: [8,3,-12] },
+      ],
+    });
+    expect(r.status).toBe('blocked');
+  });
+
   it('rifiuta una direzione non unitaria e dimensioni non valide', () => {
     expect(checkNeedleNoseAccess({
       target: [0,0,0], approach: [0,0,2], tool, obstacles: [],
     }).status).toBe('invalid');
     expect(checkNeedleNoseAccess({
       target: [0,0,0], approach: [0,0,1], tool: {...tool, jawWidthMm: 0}, obstacles: [],
+    }).status).toBe('invalid');
+    expect(checkNeedleNoseAccess({
+      target: [0,0,0], approach: [0,0,1], tool: {...tool, neckLengthMm: 0}, obstacles: [],
     }).status).toBe('invalid');
   });
 
