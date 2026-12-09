@@ -151,3 +151,12 @@ Questo è il confine dati per i futuri adapter, non un parser 3MF/G-code e non p
 - Il vecchio `importModelFile()` resta invariato per la visualizzazione/import generica che richiede una mesh unica normalizzata; il nuovo percorso è separato per non rompere i flussi esistenti.
 - Aggiunti test per mesh separate, coordinate locali, trasformazioni mondo annidate, nomi duplicati e classificazione conservativa. Questo non è ancora un parser semantico dei metadati supporto specifici Bambu/Orca/Anycubic né dimostra che un file esportato da ciascuno slicer contenga i supporti.
 - CI sul nuovo HEAD da verificare.
+
+
+### Controllo esplicito delle unità nei pacchetti 3MF (09/12)
+
+- Verificato il comportamento di `ThreeMFLoader` della versione `three@0.180`: il loader legge l'attributo `unit` ma non converte le coordinate in millimetri. Dichiarare sempre `units: 'mm'` senza controllare il file poteva quindi produrre artefatti con scala errata quando il pacchetto usava pollici, centimetri o metri.
+- Aggiunta `validate3mfMillimeterUnits()` prima del parsing: controlla il documento radice e tutti i documenti modello annidati nell'archivio. Accetta `millimeter` e l'unità omessa (default 3MF = millimetri); rifiuta in modo esplicito le altre unità anziché applicare una scala indovinata.
+- Aggiunti test per unità mm, unità omessa, pollici/centimetri e unità non-mm in un componente esterno. Il vecchio import generico `importModelFile()` non cambia.
+- Limite ancora aperto: il loader standard non conserva i metadati specifici degli slicer (`model_settings.config`, relazioni/istanze e ruoli supporto). Il prossimo passo deve leggere il pacchetto ZIP/XML in modo mirato e validare i riferimenti tra oggetti, senza dedurre il ruolo dalle sole mesh.
+- La CI va verificata sul nuovo HEAD prima di considerare conclusa questa sottofase.
