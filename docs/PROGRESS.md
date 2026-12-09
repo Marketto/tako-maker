@@ -35,13 +35,13 @@ La PR è aperta, draft, base `main`. Head iniziale delle correzioni: `246ca4699a
 - `19b24a4`: rimozione della chiave i18n obsoleta;
 - `6ce8139`: aggiunto anello di raggi a 15° sotto l'orizzontale.
 
-Head verificato dopo l'ultimo intervento: `6ce81397569294ed4721b5a12afe43225a47a50a`. La CI del commit `3266b79` ha eseguito 341 test: 339 passati e 2 falliti (catalogo con una chiave obsoleta e apertura sullo spigolo). La chiave obsoleta è stata rimossa nel commit `19b24a4`; l'apertura sullo spigolo è affrontata nel commit `6ce8139`, ancora da verificare. Non dichiarare verdi i test prima del workflow sul nuovo head.
+Head verificato dopo la correzione: `08d5c13814d1bffe86ec5ad097589514e17b5a1c`. Workflow #48267281879: **341/341 test superati**, build del connettore MCP superata e build principale superata. La PR è ancora draft e non è stata unita.
 
 ### Diagnosi dei workflow recenti
 
 1. `tests/i18n.test.ts`: il workflow #48266519953 ha mostrato una sola chiave obsoleta: `Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.`. Rimossa in `19b24a4`. Lo script di estrazione ora segnala separatamente chiavi mancanti e obsolete.
 2. `tests/trapped.test.ts`: con `below=1.5` il caso `housing('side')` passa; prima falliva perché l'origine del raggio era troppo vicina alla superficie triangolata.
-3. `tests/trapped.test.ts`: `housing('corner')` resta fallito con `below=1.5`; il risultato segnalava entrambi i blocchi `guscio` e `ruota`. Il commit `6ce8139` aggiunge direzioni a 15° sotto l'orizzontale, perché l'anello a 35,3° poteva raggiungere il piatto prima di uscire dall'apertura sullo spigolo.
+3. `tests/trapped.test.ts`: la diagnostica temporanea del workflow #48266960212 ha mostrato 82 campioni nel caso angolare: 81 avevano almeno una via rettilinea libera, uno (circa `[21, 28.36, 21.5]`) era ostruito dal componente che contiene guscio e ruota in tutte le 49 direzioni. Quindi l'aspettativa originaria `housing('corner') => []` era troppo forte: un'apertura sullo spigolo non garantisce che un meccanismo interno non blocchi la linea di accesso. I test ora separano cavità angolare libera senza ruota (nessun supporto intrappolato) e cavità con meccanismo (può restare una zona occlusa). La diagnostica è stata rimossa nel commit `08d5c13`.
 
 ### Correzione DDA appena committata — da verificare
 
@@ -56,7 +56,7 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 ## Architettura e limiti attuali
 
 - `src/core/geometry/trapped.ts`: costruisce una griglia spaziale di triangoli e lancia raggi da punti sotto le sporgenze. `TRAPPED` definisce `minArea=15`, `maxSamples=600`, `below=0.6`, `minGap=2`, `cell=3`.
-- Le direzioni correnti sono 49 (16 orizzontali, 16 a 35,3°, 16 a 15° e una verso il basso). Non sono una prova fisica di estrazione.
+- Le direzioni correnti sono 49 (16 orizzontali, 16 a 35,3°, 16 a 15° e una verso il basso). L'origine dei raggi è a 1,5 mm sotto la sporgenza; il varco verticale minimo viene comunque verificato prima con `minGap=2 mm`. Non sono una prova fisica di estrazione.
 - `trappedSupports()` usa mesh triangolari e identifica aree potenzialmente chiuse; la funzione non simula pinze, presa o traiettoria.
 - `src/core/kinematics/tool-access.ts`: contiene `checkNeedleNoseAccess` con modello geometrico semplificato di due becchi, collo, apertura, orientamento, collisione AABB/SAT e campionamento; esiti non verificati quando il budget è insufficiente.
 - Nello stesso modulo `checkSupportExtraction` esegue un pre-screening della traiettoria traslazionale AABB. `path-clear` significa soltanto percorso AABB libero, non collisione mesh, presa effettiva o estrazione fisica.
@@ -66,13 +66,13 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 
 ## Cosa fare subito nella prossima sessione
 
-1. Recuperare PR #76, head SHA attuale e ultimo workflow `pull_request`; leggere job e log completi. Il run #48263669725 è precedente ai commit DDA/i18n e non è prova dello stato attuale.
-2. Se CI verde, esaminare build e typecheck e poi integrare i controlli pinza nel flusso di analisi in modo conservativo.
-3. Verificare il workflow sul nuovo head `6ce8139`. Se resta rosso:
+1. Recuperare PR #76, head SHA attuale e ultimo workflow `pull_request`; verificare che CI resti verde dopo ogni commit.
+2. La base attuale ha test, build connettore e build principale verdi.
+3. Integrare i controlli pinza nel flusso di analisi: non basta il rilevatore a raggi, perché verifica soltanto linee di vista e non il volume reale dell'utensile.
    - per i18n, usare il nuovo output diagnostico di `tools/i18n/extract.mjs` e allineare il catalogo esattamente;
    - per `housing('corner')`, verificare se l'anello a 15° trova una via d'uscita. Se fallisce ancora, aggiungere diagnostica per direzione/triangolo colpito e analizzare la geometria booleana, senza allargare tolleranze alla cieca.
-4. Passare dal pre-screening AABB a collisioni su mesh reali: recuperare mesh, trasformazioni e librerie già presenti nel progetto; non inventare API Manifold. Mantenere stati distinti `clear`, `blocked`, `not-verified`.
-5. Verificare inserimento e orientamento dell'utensile, apertura/chiusura, possibilità di circondare il collo del supporto, presa e trazione lungo tutta la traiettoria. La pinza deve avere profilo configurabile e dimensioni prudenti.
+4. Passare dal pre-screening AABB a collisioni su mesh reali: riutilizzare le mesh/trasformazioni effettive e verificare la collisione del volume dei due becchi e del collo lungo tutto l'inserimento. Se si usa Manifold, verificare l'API già presente nel progetto prima di introdurre nuove dipendenze. Mantenere stati distinti `clear`, `blocked`, `not-verified`.
+5. Verificare inserimento e orientamento dell'utensile, apertura/chiusura, possibilità di circondare il collo del supporto, presa e trazione lungo tutta la traiettoria. La pinza deve avere profilo configurabile e dimensioni prudenti. Il profilo AABB attuale è soltanto un pre-screening, non una certificazione.
 6. Integrare warning UI e regressioni sui modelli statici e su più meccanismi generici.
 7. Documentare ogni diagnosi, decisione, commit, test e gap qui e aggiornare `docs/TODO.md`. Non dichiarare concluso ciò che non è stato verificato fisicamente.
 
