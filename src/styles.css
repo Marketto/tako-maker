@@ -399,6 +399,10 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .material-note { background: var(--surface-2); border-radius: 14px; padding: 0.5rem 0.8rem; margin: 0.4rem 0; }
 .material-note summary { cursor: pointer; margin: 0; color: var(--ink); }
 .material-note ul { margin: 0.4rem 0 0.2rem; padding-inline-start: 1.1rem; font-size: 0.9rem; }
+.support-import label { display: grid; gap: 0.35rem; margin: 0.6rem 0; }
+.support-import input[type='file'] { max-width: 100%; min-width: 0; font-size: 0.85rem; }
+.support-import-result { margin-top: 0.6rem; }
+.support-import-result ul { margin: 0.3rem 0; padding-inline-start: 1.1rem; overflow-wrap: anywhere; }
 .calib { border: 2px solid var(--line); border-radius: 16px; padding: 0.7rem 0.8rem; margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .calib-head { display: flex; align-items: center; gap: 0.4rem; }
 .calib-head .badge { margin: 0; }
