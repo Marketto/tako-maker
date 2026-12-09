@@ -255,17 +255,17 @@ function meshTriangles(meshes: TriangleMesh[]): Triangle[] | null {
 
 function buildBvh(triangles: Triangle[]): BvhNode | null {
   if(!triangles.length) return null;
-  const min:Vec3=[Infinity,Infinity,Infinity],max:Vec3=[-Infinity,-Infinity,-Infinity];
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   for(const t of triangles) for(let k=0;k<3;k++) {
     min[k]=Math.min(min[k],t.min[k]);
     max[k]=Math.max(max[k],t.max[k]);
   }
-  if(triangles.length<=8) return {min,max,triangles};
+  if(triangles.length<=8) return {min:min as unknown as Vec3,max:max as unknown as Vec3,triangles};
   const ranges=[0,1,2].map(k=>Math.max(...triangles.map(t=>t.center[k]))-Math.min(...triangles.map(t=>t.center[k])));
   const axis=ranges.indexOf(Math.max(...ranges));
   triangles.sort((a,b)=>a.center[axis]-b.center[axis]);
   const mid=Math.floor(triangles.length/2);
-  return {min,max,left:buildBvh(triangles.slice(0,mid))!,right:buildBvh(triangles.slice(mid))!};
+  return {min:min as unknown as Vec3,max:max as unknown as Vec3,left:buildBvh(triangles.slice(0,mid))!,right:buildBvh(triangles.slice(mid))!};
 }
 
 function boundsOverlap(aMin:Vec3,aMax:Vec3,bMin:Vec3,bMax:Vec3):boolean {
