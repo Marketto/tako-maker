@@ -812,5 +812,19 @@
  "Volume di stampa (mm)": "Volume di stampa (mm)",
  "Vuoi anche armonizzare le forme?": "Vuoi anche armonizzare le forme?",
  "Wow, sei proprio un maker!": "Wow, sei proprio un maker!",
- "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… faccio un pisolino, svegliami quando vuoi"
+ "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… faccio un pisolino, svegliami quando vuoi",
+  "Analisi post-slicing": "Analisi post-slicing",
+  "Importa il 3MF o il G-code esportato dallo slicer per verificare quali dati sui supporti sono disponibili.": "Importa il 3MF o il G-code esportato dallo slicer per verificare quali dati sui supporti sono disponibili.",
+  "File 3MF o G-code": "File 3MF o G-code",
+  "Analisi del file in corso…": "Analisi del file in corso…",
+  "Formato non supportato: scegli un file 3MF o G-code.": "Formato non supportato: scegli un file 3MF o G-code.",
+  "Impossibile leggere il file.": "Impossibile leggere il file.",
+  "3MF: {file}": "3MF: {file}",
+  "{total} mesh · {supports} supporti identificati · {interfaces} interfacce · {unknown} sconosciuti": "{total} mesh · {supports} supporti identificati · {interfaces} interfacce · {unknown} sconosciuti",
+  "Nessun supporto identificato: senza metadati espliciti gli oggetti restano sconosciuti.": "Nessun supporto identificato: senza metadati espliciti gli oggetti restano sconosciuti.",
+  "G-code: {file}": "G-code: {file}",
+  "{supports} percorsi supporto · {interfaces} percorsi interfaccia": "{supports} percorsi supporto · {interfaces} percorsi interfaccia",
+  "Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.": "Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.",
+  "Analisi parziale: alcuni dati o comandi non sono supportati.": "Analisi parziale: alcuni dati o comandi non sono supportati.",
+  "Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.": "Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti."
 }
