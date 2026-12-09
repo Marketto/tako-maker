@@ -822,5 +822,19 @@
  "Vuoi anche armonizzare le forme?": "Do you also want to smooth out the shapes?",
  "Wow, sei proprio un maker!": "Wow, you're a real maker!",
  "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… taking a little nap, wake me up whenever you like",
- "Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore": "The 3MF file uses units other than millimeters, which this importer does not support"
+ "Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore": "The 3MF file uses units other than millimeters, which this importer does not support",
+ "Analisi post-slicing": "Post-slicing analysis",
+ "Importa il 3MF o il G-code esportato dallo slicer per verificare quali dati sui supporti sono disponibili.": "Import the 3MF or G-code exported by the slicer to inspect which support data is available.",
+ "File 3MF o G-code": "3MF or G-code file",
+ "Analisi del file in corso…": "Analyzing file…",
+ "Formato non supportato: scegli un file 3MF o G-code.": "Unsupported format: choose a 3MF or G-code file.",
+ "Impossibile leggere il file.": "Unable to read the file.",
+ "3MF: {file}": "3MF: {file}",
+ "{total} mesh · {supports} supporti identificati · {interfaces} interfacce · {unknown} sconosciuti": "{total} meshes · {supports} identified supports · {interfaces} interfaces · {unknown} unknown",
+ "Nessun supporto identificato: senza metadati espliciti gli oggetti restano sconosciuti.": "No supports identified: without explicit metadata, objects remain unknown.",
+ "G-code: {file}": "G-code: {file}",
+ "{supports} percorsi supporto · {interfaces} percorsi interfaccia": "{supports} support paths · {interfaces} interface paths",
+ "Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.": "Coordinates are in the machine frame, not yet transformed into the model frame; paths are not meshes.",
+ "Analisi parziale: alcuni dati o comandi non sono supportati.": "Partial analysis: some data or commands are unsupported.",
+ "Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.": "This diagnostic does not yet verify grip, force, or support removability."
  }
