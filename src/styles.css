@@ -403,6 +403,10 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .support-import input[type='file'] { max-width: 100%; min-width: 0; font-size: 0.85rem; }
 .support-import-result { margin-top: 0.6rem; }
 .support-import-result ul { margin: 0.3rem 0; padding-inline-start: 1.1rem; overflow-wrap: anywhere; }
+.needle-nose-settings { display: grid; gap: 0.55rem; }
+.needle-nose-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.55rem; margin: 0.25rem 0; }
+.needle-nose-fields label { display: grid; gap: 0.25rem; min-width: 0; }
+.needle-nose-fields input { box-sizing: border-box; width: 100%; min-width: 0; }
 .calib { border: 2px solid var(--line); border-radius: 16px; padding: 0.7rem 0.8rem; margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .calib-head { display: flex; align-items: center; gap: 0.4rem; }
 .calib-head .badge { margin: 0; }
