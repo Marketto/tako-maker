@@ -97,7 +97,7 @@ export function validate3mfMillimeterUnits(data: ArrayBuffer): void {
   const models = Object.entries(files).filter(([path]) =>
     /^3D\/(?:[^/]+\.model|.+\/.+\.model)$/i.test(path),
   );
-  for (const [path, bytes] of models) {
+  for (const bytes of models.map(([, bytes]) => bytes)) {
     const xml = strFromU8(bytes);
     const root = xml.match(/<model\b([^>]*)>/i);
     if (!root) continue;
