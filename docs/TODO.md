@@ -74,7 +74,8 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 - [ ] Non riutilizzare `importModelFile()` come import diretto dei supporti: oggi unisce le mesh STL/3MF e le normalizza all'origine, perdendo identità e coordinate assolute necessarie alla collisione. Creare un percorso dedicato solo dopo aver verificato il formato sorgente scelto.
 - [ ] Collegare l'artefatto post-slicing alla simulazione di apertura/chiusura dei becchi e alla traiettoria mesh di estrazione. Se manca geometria identificabile o il budget è insufficiente, restituire `not-verified`; non dedurre che il supporto sia estraibile.
 - [x] Aggiunto pre-screen `checkMeshSupportExtraction` e bridge `checkSupportArtifactExtraction`: applica la trasformazione dell'artefatto nel frame modello e controlla la sola traslazione rigida di una mesh già staccata contro le mesh ostacolo, con budget e margine conservativo. `path-clear` non equivale a rimovibilità.
-- [ ] Integrare questo pre-screen con accesso pinza, apertura/chiusura e presa; modellare distacco iniziale, rotazione/manovra e collegarlo a `trappedSupports`/UI. Non dichiarare "estraibile" finché tutti i passaggi non sono verificati.
+- [x] Aggiunto `checkSupportArtifactRemovalCandidate`: combina accesso pinza (con roll 0°/90°), punto di presa verificato sulla mesh, fit dimensionale basato su diametro locale misurato e pre-screen di traslazione dopo distacco.
+- [ ] Integrare il candidato in `trappedSupports`/UI e modellare contatto/chiusura reale dei becchi, forza/attrito, rottura iniziale, rotazione/manovra del supporto. `candidate` non equivale a supporto estraibile.
 - [ ] Prima di aggiungere parser o dipendenze, documentare i campioni reali, i limiti di versione e i test fixture. Evitare di legarsi a un solo slicer o a un formato non stabile.
 
 
