@@ -456,6 +456,7 @@
  "Lascia così": "Leave it",
  "Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.": "Coordinates are in the machine frame, not yet transformed into the model frame; paths are not meshes.",
  "le facce di contatto non combaciano": "the contact faces don't match",
+ "Le misure devono essere positive e la profondità non può superare la lunghezza totale di ganasce e collo.": "Measurements must be positive, and insertion depth cannot exceed the combined jaw and neck length.",
  "Le modifiche compaiono qui da sole, con le domande dell’app: puoi rispondere qui o in chat.": "Changes show up here by themselves, along with the app’s questions: you can answer here or in the chat.",
  "Le parti si montano dopo la stampa.": "The parts are assembled after printing.",
  "Leggermente più ruvido: le parti mobili possono richiedere un po’ di gioco in più.": "Slightly rougher: moving parts may need a bit more clearance.",
