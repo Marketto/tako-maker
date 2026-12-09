@@ -303,3 +303,10 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Il parser applica i comandi `M221 S...` al calcolo di `filamentExtrusionMm`, mantenendo il fattore per utensile (`M221 Tn S...`). La coordinata E cumulativa resta quella comandata dal firmware; il fattore modifica soltanto la quantità effettiva riportata.
 - Fattori fuori dall'intervallo prudenziale 0–1000 vengono ignorati e generano `flow-rate-not-tracked`, così il risultato resta incompleto invece di riportare una misura falsa.
 - Test aggiunti per override 50% e 150% su estrusori diversi e per valori non validi. CI workflow `48355220972` sul commit `df419a6` **verde**: 397/397 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Diagnostica G-code localizzata (09/12)
+
+- Il pannello post-slicing traduce ora i codici di warning del parser in messaggi leggibili: marcatori assenti, estrusione volumetrica, firmware retract, frame macchina/offset non supportati, archi/spline non ricostruiti e fattore M221 non valido.
+- Le stringhe sono registrate tramite chiamate `t()` statiche, incluse nel catalogo sorgente e nel fallback inglese; le altre lingue usano il fallback senza mostrare codici tecnici grezzi.
+- CI workflow `48356023004` sul commit `07ca8f5` **verde**: 397/397 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
