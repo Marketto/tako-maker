@@ -196,3 +196,6 @@ Il workflow `48303829116` sul commit `7dde1f40a3588d0b387b7ce4626a503a70b5ef7f` 
 
 
 Il risultato G-code espone ora esplicitamente `coordinateFrame: 'machine'`: le coordinate sono nel sistema macchina/bed del G-code, non nel sistema locale del modello. Senza metadati affidabili di piazzamento, origine e trasformazione della piastra, non vengono trasformate né confrontate con le mesh del modello. Aggiunto un test per impedire che il frame venga perso nei consumer futuri.
+
+
+Verifica successiva dopo l'esplicitazione del frame macchina: workflow `48304150898` sul commit `25b6cbcba4ad5e2e68a77bd35f40527e584ef21a` **verde**, 370/370 test in 43 file; build connettore, build principale e fallback 404 superati. Il deploy resta saltato per PR draft.
