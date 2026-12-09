@@ -90,6 +90,18 @@ describe('candidato di rimozione con pinza', () => {
     }
   });
 
+  it('trasforma nel frame modello anche il punto di presa locale misurato', () => {
+    const support = artifact('support', [
+      1, 0, 0, 0,
+      0, 1, 0, 0,
+      0, 0, 1, 0,
+      5, 0, 0, 1,
+    ]);
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    const result = checkSupportArtifactRemovalCandidate(baseInput(support));
+    expect(result.status).toBe('candidate');
+  });
+
   it('separa la direzione di inserimento pinza dalla direzione di estrazione', () => {
     const support = artifact();
     support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
