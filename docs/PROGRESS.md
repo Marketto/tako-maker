@@ -296,3 +296,10 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - `isIdentifiedSupport()` ora invoca prima `validateSupportArtifact()` e legge il ruolo soltanto dopo una validazione positiva: input `null`, oggetti incompleti o mesh malformate non causano eccezioni.
 - Aggiunti test runtime per `null`, oggetto vuoto e artefatto incompleto.
 - CI workflow `48354510372` sul commit `06ad362369e479ba9fec6043943b04f8289c01c2` **verde**: 395/395 test in 44 file; build connettore MCP, build principale e fallback 404 superati. Il deploy resta saltato perché la PR è draft.
+
+
+### G-code: fattore di flusso per estrusore (09/12)
+
+- Il parser applica i comandi `M221 S...` al calcolo di `filamentExtrusionMm`, mantenendo il fattore per utensile (`M221 Tn S...`). La coordinata E cumulativa resta quella comandata dal firmware; il fattore modifica soltanto la quantità effettiva riportata.
+- Fattori fuori dall'intervallo prudenziale 0–1000 vengono ignorati e generano `flow-rate-not-tracked`, così il risultato resta incompleto invece di riportare una misura falsa.
+- Test aggiunti per override 50% e 150% su estrusori diversi e per valori non validi. CI workflow `48355220972` sul commit `df419a6` **verde**: 397/397 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
