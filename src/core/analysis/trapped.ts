@@ -12,16 +12,13 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
   for (const tr of trapped ?? []) {
     const self = tr.enclosedBy.every((id) => tr.partIds.includes(id));
     const area = fmtNum(tr.area, 0);
-    const one = tr.partIds.length === 1;
     const parts = name(tr.partIds);
-    const inside = name(tr.enclosedBy);
-    const text = self
-      ? one
-        ? t('{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.', { parts })
-        : t('{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.', { parts })
-      : one
-        ? t('{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.', { parts, inside })
-        : t('{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.', { parts, inside });
+    // Un esito blocked riguarda solo il profilo e le traiettorie rettilinee provate:
+    // non dimostra l'impossibilità assoluta di rimuovere il supporto.
+    const blocked = tr.toolAccess.status === 'blocked';
+    const text = t(blocked
+      ? '{parts}: l’analisi ha rilevato circa {area} mm² di supporti per cui il profilo di pinza provato incontra ostacoli lungo le traiettorie rettilinee campionate. Questo non dimostra che siano impossibili da rimuovere.'
+      : '{parts}: l’accesso a circa {area} mm² di supporti non è stato verificato completamente con il profilo di pinza provato. Non è possibile concludere se siano rimovibili.', { parts, area });
     warnings.push(text);
     const key = `trapped:${d.printPlan.strategy}:${[...tr.partIds].sort().join(',')}`;
     if (answered.has(key)) continue;
@@ -38,9 +35,9 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
       options.push({ id: 'separate', label: t('Sì, stampa le parti separate e montale'), hint: t('i perni diventano a scatto, da montare a mano'), ops });
     }
     const pairs = [...new Set(links.map((j) => pairKey(j.partA, j.partB)))].length;
-    const accessNote = tr.toolAccess.status === 'blocked'
-      ? ' Il controllo del volume dei becchi e del collo contro le mesh ha rilevato collisioni o assenza di una traiettoria rettilinea.'
-      : ' Il controllo mesh della pinza non ha verificato tutti i campioni: non considerare l’accesso libero.';
+    const accessNote = blocked
+      ? ' Il profilo di pinza e le traiettorie rettilinee campionate incontrano ostacoli; questo non esclude manovre alternative o un utensile diverso.'
+      : ' L’accesso non è stato verificato completamente: non considerarlo libero né impossibile.';
     options.push({
       id: 'split',
       label: t('Chiedi all’assistente come dividere il modello'),
@@ -55,9 +52,9 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
       key,
       source: 'analysis',
       text,
-      detail: self
-        ? t('Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.', { area })
-        : t('Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.', { area }),
+      detail: t(blocked
+        ? 'L’analisi ha rilevato circa {area} mm² di supporti con accesso ostacolato per il profilo di pinza e le traiettorie rettilinee campionate. Prima di dividere il modello, verifica una manovra alternativa o una pinza diversa.'
+        : 'Circa {area} mm² di supporti non hanno una verifica completa dell’accesso della pinza. Prima di dividere il modello, verifica una manovra alternativa o una pinza diversa.', { area }),
       options,
     });
   }
