@@ -53,7 +53,7 @@ describe('G-code support path adapter', () => {
       '; FEATURE: Outer wall',
       'G1 X20 Y30',
       'G1 X30 Y30 E0.8',
-    ].join('\\n');
+    ].join('\n');
 
     const result = parseGcodeSupportPaths(gcode);
     expect(result.paths).toHaveLength(1);
