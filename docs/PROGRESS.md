@@ -35,7 +35,7 @@ La PR è aperta, draft, base `main`. Head iniziale delle correzioni: `246ca4699a
 - `19b24a4`: rimozione della chiave i18n obsoleta;
 - `6ce8139`: aggiunto anello di raggi a 15° sotto l'orizzontale.
 
-Head verificato dopo l'integrazione mesh: `97bff76a2658483d0c262d6784040bbf6ce0749d`. Workflow #48268265524: **345/345 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita.
+Head verificato dopo il test positivo del corridoio: `04852a84528c3fdc0d4c245c8262741e82729406`. Workflow #48271180492: **346/346 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita.
 
 ### Diagnosi dei workflow recenti
 
@@ -60,7 +60,7 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 - `trappedSupports()` integra ora il volume rigido della pinza contro le mesh triangolari reali: costruisce un BVH una volta e lo riutilizza per campioni/direzioni. Il controllo include i due becchi separati e il collo lungo un inserimento rettilineo; `blocked` e `not-verified` restano distinti. Il profilo standard (3 mm becchi, apertura 8 mm, collo 5×3 mm, lunghezza becchi 18 mm, collo 20 mm, inserimento 24 mm) è soltanto indicativo e va calibrato sulla pinza reale.
 - `src/core/kinematics/tool-access.ts`: contiene `checkNeedleNoseAccess` (pre-screening AABB), `checkNeedleNoseMeshAccess` e `createMeshCollisionScene` (BVH + SAT OBB/triangolo). Il controllo mesh verifica solo l'accesso rettilineo del volume rigido; non verifica la chiusura dei becchi attorno al supporto, la presa, la rotazione o la traiettoria mesh di estrazione.
 - Nello stesso modulo `checkSupportExtraction` esegue un pre-screening della traiettoria traslazionale AABB. `path-clear` significa soltanto percorso AABB libero, non collisione mesh, presa effettiva o estrazione fisica.
-- `tests/tool-access.test.ts`: copre pinze, collisioni, corridoi stretti, input e budget; mantenere e ampliare.
+- `tests/tool-access.test.ts`: copre pinze, collisioni, corridoi stretti, un corridoio ampio delimitato da pareti mesh reali (esito `reach-clear`), input e budget. Il test positivo riduce il rischio che il controllo classifichi ogni ambiente come bloccato.
 - `src/core/analysis/trapped.ts`: mostra avvisi che dichiarano esplicitamente che l'analisi dei raggi non simula ingresso e manovra della pinza; offre separazione parti o richiesta all'assistente.
 - `tests/trapped.test.ts`: test guscio chiuso, apertura inferiore, laterale, angolo e parte cava chiusa. Non cambiare aspettative per far passare il CI senza una motivazione geometrica.
 
