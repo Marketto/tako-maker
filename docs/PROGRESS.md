@@ -170,3 +170,6 @@ Il primo workflow dopo l'aggiunta del controllo unità ha correttamente segnalat
 ### Verifica CI del controllo unità 3MF (09/12)
 
 Il workflow GitHub Actions `48302596692` sul commit `1389bb45dd6ee721427446cd0570c3b481174083` è **verde**: 363/363 test in 42 file; build connettore MCP, typecheck/build principale e fallback 404 superati. Il workflow precedente `48302172982` aveva fallito esclusivamente perché il nuovo messaggio non era ammesso nella lista esplicita di fallback inglese e perché il catalogo sorgente non era ancora stato rigenerato in ordine; entrambi i problemi sono stati corretti e il controllo non è stato disattivato. La PR resta draft e non è stata unita.
+
+
+Verifica successiva dopo l'aggiornamento della descrizione PR e della documentazione: workflow `48302891110` sul HEAD `5589ad17f711c7ac59d942d905e1bd1ce8cefc3a` nuovamente **verde**. Test, build connettore, typecheck/build principale e fallback 404 completati; deploy saltato per PR draft.
