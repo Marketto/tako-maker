@@ -41,6 +41,28 @@ describe('G-code support path adapter', () => {
     expect(result.source).toEqual({ format: 'gcode', slicer: 'fixture', version: '1' });
   });
 
+  it('accepts the Bambu-compatible FEATURE: Support marker exercised by OrcaSlicer', () => {
+    const gcode = [
+      'G21',
+      'G90',
+      'M83',
+      'G28',
+      '; FEATURE: Support',
+      'G1 X10 Y20 Z0.2',
+      'G1 X10 Y30 E0.8',
+      '; FEATURE: Outer wall',
+      'G1 X20 Y30',
+      'G1 X30 Y30 E0.8',
+    ].join('\\n');
+
+    const result = parseGcodeSupportPaths(gcode);
+    expect(result.paths).toHaveLength(1);
+    expect(result.paths[0].role).toBe('support');
+    expect(result.paths[0].points).toEqual([[10, 20, 0.2], [10, 30, 0.2]]);
+    expect(result.paths[0].filamentExtrusionMm).toBeCloseTo(0.8);
+    expect(result.complete).toBe(true);
+  });
+
   it('supports relative XYZ and relative extrusion without joining across mode changes', () => {
     const gcode = [
       'G21',
