@@ -87,19 +87,25 @@ export function collect3mfArtifacts(
   return artifacts;
 }
 
-/**
- * Reads explicit 3MF Core support object declarations.
- *
- * Only named objects with a direct mesh and type="support" or
- * type="solidsupport" are eligible. Names must resolve unambiguously across
- * every model part in the archive; composites, unnamed objects and conflicts
- * stay unknown. This avoids guessing roles from vendor names or mesh shape.
- */
-export function collect3mfSupportObjectNames(data: ArrayBuffer): Set<string> {
+function get3mfModelXmls(data: ArrayBuffer): string[] {
   const files = unzipSync(new Uint8Array(data));
-  const models = Object.entries(files).filter(([path]) =>
-    /^3D\/(?:[^/]+\.model|.+\/.+\.model)$/i.test(path),
-  );
+  return Object.entries(files)
+    .filter(([path]) => /^3D\/(?:[^/]+\.model|.+\/.+\.model)$/i.test(path))
+    .map(([, bytes]) => strFromU8(bytes));
+}
+
+function validate3mfModelXmls(models: readonly string[]): void {
+  for (const xml of models) {
+    const root = xml.match(/<model\b([^>]*)>/i);
+    if (!root) continue;
+    const unit = root[1].match(/\bunit\s*=\s*["']([^"']+)["']/i)?.[1] ?? 'millimeter';
+    if (unit.toLowerCase() !== 'millimeter') {
+      throw new Error(t('Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore'));
+    }
+  }
+}
+
+function collect3mfSupportNamesFromXml(models: readonly string[]): Set<string> {
   const candidates = new Map<string, SupportArtifactRole | null>();
 
   const decodeAttribute = (value: string): string => value.replace(
@@ -120,8 +126,7 @@ export function collect3mfSupportObjectNames(data: ArrayBuffer): Set<string> {
     },
   );
 
-  for (const [, bytes] of models) {
-    const xml = strFromU8(bytes);
+  for (const xml of models) {
     for (const match of xml.matchAll(/<object\b([^>]*)>([\s\S]*?)<\/object>/gi)) {
       const attributes = match[1];
       const body = match[2];
@@ -154,25 +159,25 @@ export function collect3mfSupportObjectNames(data: ArrayBuffer): Set<string> {
 }
 
 /**
+ * Reads explicit 3MF Core support object declarations.
+ *
+ * Only named objects with a direct mesh and type="support" or
+ * type="solidsupport" are eligible. Names must resolve unambiguously across
+ * every model part in the archive; composites, unnamed objects and conflicts
+ * stay unknown. This avoids guessing roles from vendor names or mesh shape.
+ */
+export function collect3mfSupportObjectNames(data: ArrayBuffer): Set<string> {
+  return collect3mfSupportNamesFromXml(get3mfModelXmls(data));
+}
+
+/**
  * ThreeMFLoader r180 conserva le trasformazioni ma non converte le unità dichiarate
  * nei singoli documenti .model. Accettiamo quindi solo millimetri (o unità omessa,
  * che la specifica 3MF definisce come millimetri), evitando di etichettare come mm
  * coordinate che in realtà sono pollici, centimetri o metri.
  */
 export function validate3mfMillimeterUnits(data: ArrayBuffer): void {
-  const files = unzipSync(new Uint8Array(data));
-  const models = Object.entries(files).filter(([path]) =>
-    /^3D\/(?:[^/]+\.model|.+\/.+\.model)$/i.test(path),
-  );
-  for (const bytes of models.map(([, bytes]) => bytes)) {
-    const xml = strFromU8(bytes);
-    const root = xml.match(/<model\b([^>]*)>/i);
-    if (!root) continue;
-    const unit = root[1].match(/\bunit\s*=\s*["']([^"']+)["']/i)?.[1] ?? 'millimeter';
-    if (unit.toLowerCase() !== 'millimeter') {
-      throw new Error(t('Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore'));
-    }
-  }
+  validate3mfModelXmls(get3mfModelXmls(data));
 }
 
 /** Importa un 3MF conservando mesh separate, ruoli prudenti e trasformazioni. */
@@ -181,9 +186,10 @@ export async function import3mfArtifacts(
   source: { slicer?: string; version?: string } = {},
 ): Promise<SupportArtifact[]> {
   const buffer = await file.arrayBuffer();
-  validate3mfMillimeterUnits(buffer);
+  const modelXmls = get3mfModelXmls(buffer);
+  validate3mfModelXmls(modelXmls);
+  const supportObjectNames = collect3mfSupportNamesFromXml(modelXmls);
   const scene = new ThreeMFLoader().parse(buffer) as Object3D;
-  const supportObjectNames = collect3mfSupportObjectNames(buffer);
   const artifacts = collect3mfArtifacts(scene, source, supportObjectNames);
   if (!artifacts.length) throw new Error(t('Il file 3MF non contiene mesh'));
   return artifacts;
