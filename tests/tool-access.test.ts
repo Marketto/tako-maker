@@ -123,6 +123,25 @@ describe('accesso pinza a becco su mesh triangolari', () => {
     if(r.status==='reach-clear') expect(r.note).toContain('triangoli mesh');
   });
 
+  it('consente di ruotare la pinza attorno all’asse di inserimento per sfruttare un corridoio orientato', () => {
+    const walls = [
+      boxMesh([-6,-30,-30],[-5,30,0]),
+      boxMesh([5,-30,-30],[6,30,0]),
+    ];
+    expect(checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,obstacles:walls,
+    }).status).toBe('blocked');
+    expect(checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,obstacles:walls,rollRadians:Math.PI/2,
+    }).status).toBe('reach-clear');
+  });
+
+  it('rifiuta una rotazione della pinza non finita', () => {
+    expect(checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,obstacles:[],rollRadians:NaN,
+    }).status).toBe('invalid');
+  });
+
   it('non promuove mesh malformate o budget insufficiente a esito libero', () => {
     expect(checkNeedleNoseMeshAccess({
       target:[0,0,0],approach:[0,0,1],tool,
