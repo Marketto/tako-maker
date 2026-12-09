@@ -173,3 +173,14 @@ Il workflow GitHub Actions `48302596692` sul commit `1389bb45dd6ee721427446cd057
 
 
 Verifica successiva dopo l'aggiornamento della descrizione PR e della documentazione: workflow `48302891110` sul HEAD `5589ad17f711c7ac59d942d905e1bd1ce8cefc3a` nuovamente **verde**. Test, build connettore, typecheck/build principale e fallback 404 completati; deploy saltato per PR draft.
+
+
+### Primo adapter G-code neutrale: percorsi supporto esplicitamente marcati (09/12)
+
+- Aggiunto `src/core/geometry/gcode.ts` con `parseGcodeSupportPaths()`: legge solo estrusioni accompagnate da marcatori espliciti, distinguendo supporto e interfaccia. Riconosce il formato `;TYPE:` (usato da PrusaSlicer/Slic3r) e `;FEATURE:` (famiglia Orca/Bambu), con varianti comuni di etichetta.
+- Il parser gestisce G20/G21, G90/G91, M82/M83, G92, G28, cambio utensile, retrazioni e reset E. Le unità coordinate/filamento vengono riportate a mm.
+- Il risultato è volutamente una polilinea di centrolinea con lunghezza di filamento estruso e riferimenti alle righe sorgenti; **non è una mesh**, non contiene larghezza/altezza del cordone e non permette ancora di calcolare diametro o presa. Le mosse ad arco G2/G3 sono segnalate come incomplete, non approssimate in segmenti rettilinei.
+- Se mancano marcatori di feature espliciti, il parser non classifica estrusioni come supporto e restituisce `complete: false`. Aggiunti test sintetici per marcatori Prusa/Orca, coordinate assolute/relative, unità in pollici, reset/retrazioni, cambio utensile e archi.
+- Riferimenti di formato: [Prusa G-code Viewer](https://help.prusa3d.com/article/prusaslicer-g-code-viewer_193152) documenta i commenti `;TYPE:` e le informazioni aggiunte da PrusaSlicer 2.3+; [OrcaSlicer McpTools.hpp](https://github.com/OrcaSlicer/OrcaSlicer/blob/0299b5c2d78bd87094430245e85ab8293f7b77a1/src/slic3r/GUI/Mcp/McpTools.hpp) fa riferimento ai nomi inglesi dei tag `;FEATURE:`.
+- Questi sono adapter iniziali basati sui commenti, non certificazione di compatibilità con ogni versione/slicer. Restano fixture G-code reali, validazione delle varianti effettive Anycubic/Bambu/Orca/Prusa/Cura e ricostruzione volumetrica (se fattibile) prima di usare i percorsi per la verifica di presa.
+- CI sul nuovo HEAD da verificare.
