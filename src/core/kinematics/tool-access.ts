@@ -130,7 +130,7 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
         return {status:'blocked',atMm:depth,obstacleIndex:j};
     }
   }
-  return {status:'reach-clear',samples:samples+1,note:'È stato verificato soltanto il corridoio d’inserimento approssimato con AABB; apertura, presa e traiettoria di estrazione non sono certificate.'};
+  return {status:'reach-clear',samples,note:'È stato verificato soltanto il corridoio d’inserimento approssimato con AABB; apertura, presa e traiettoria di estrazione non sono certificate.'};
 }
 
 
