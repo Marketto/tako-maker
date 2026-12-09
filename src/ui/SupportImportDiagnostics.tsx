@@ -22,6 +22,8 @@ type DiagnosticsResult =
       fileName: string;
       total: number;
       supports: string[];
+      supportsWithGrip: number;
+      supportsWithoutGrip: number;
       interfaces: number;
       unknown: number;
     }
@@ -52,6 +54,8 @@ export function SupportImportDiagnostics() {
           fileName: file.name,
           total: artifacts.length,
           supports: artifacts.filter((artifact) => artifact.role === 'support').map((artifact) => artifact.id),
+          supportsWithGrip: artifacts.filter((artifact) => artifact.role === 'support' && !!artifact.grip?.diameterMm && !!artifact.grip.position).length,
+          supportsWithoutGrip: artifacts.filter((artifact) => artifact.role === 'support' && !(artifact.grip?.diameterMm && artifact.grip.position)).length,
           interfaces: artifacts.filter((artifact) => artifact.role === 'interface').length,
           unknown: artifacts.filter((artifact) => artifact.role === 'unknown').length,
         });
@@ -108,6 +112,14 @@ export function SupportImportDiagnostics() {
             })}
           </p>
           {result.supports.length > 0 && (
+            <p className="small muted">
+              {t('{withGrip} supporti con punto e diametro di presa misurati · {withoutGrip} senza misure di presa', {
+                withGrip: result.supportsWithGrip,
+                withoutGrip: result.supportsWithoutGrip,
+              })}
+            </p>
+          )}
+          {result.supports.length > 0 && (
             <ul className="small">
               {result.supports.slice(0, 8).map((id) => <li key={id}>{id}</li>)}
             </ul>
@@ -141,7 +153,7 @@ export function SupportImportDiagnostics() {
       )}
       {result && (
         <p className="small muted">
-          {t('Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.')}
+          {t('Questa diagnostica non esegue ancora il test di accesso e rimozione: servono geometria ostacolo e dati di presa attendibili.')}
         </p>
       )}
     </details>
