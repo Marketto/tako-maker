@@ -62,6 +62,17 @@ describe('statistiche supporti post-slicing', () => {
     expect(result.warnings).toContain('support-statistics-incomplete');
   });
 
+  it('non restituisce somme infinite e segnala righe oggetto malformate', () => {
+    const overflow = parseSlicerStatistics({
+      ...sample,
+      summary: { filaments: [{ support: { volume: 1e308, weight: 1 } }, { support: { volume: 1e308, weight: 1 } }] },
+      objects: [{ name: 'Housing', instance: 0, support_volume: 1, support_weight: 1 }, null],
+    });
+    expect(overflow.status).toBe('partial');
+    expect(overflow.totalSupportVolumeMm3).toBeNull();
+    expect(overflow.warnings).toContain('support-statistics-incomplete');
+  });
+
   it('estrae i rapporti statistics.json incorporati nei 3MF sliced', () => {
     const archive = zipSync({
       'Metadata/plate_1.statistics.json': strToU8(JSON.stringify(sample)),
