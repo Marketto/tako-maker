@@ -63,9 +63,9 @@ export function transformSupportArtifactToModel(
   };
 }
 
+/** Ostacoli nel frame modello; escludere la mesh del supporto analizzato. */
 export interface SupportArtifactExtractionInput extends Omit<MeshSupportExtractionInput, 'support'> {
   support: SupportArtifact;
-  /** Ostacoli nel frame modello; escludere la mesh del supporto analizzato. */
 }
 
 /**
