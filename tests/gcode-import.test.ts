@@ -138,6 +138,50 @@ describe('G-code support path adapter', () => {
     expect(result.paths.map((path) => path.filamentExtrusionMm)).toEqual([1, 1, 2]);
   });
 
+  it('keeps volumetric extrusion paths but does not misreport their E values as filament millimeters', () => {
+    const result = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G28',
+      'M200 D1.75',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z0',
+      'G1 X10 E1',
+      'M200 D0',
+      ';TYPE:Support material',
+      'G1 X20',
+      'G1 X30 E2',
+    ].join('\\n'));
+
+    expect(result.paths).toHaveLength(2);
+    expect(result.paths[0].filamentExtrusionMm).toBeNull();
+    expect(result.paths[1].filamentExtrusionMm).toBeCloseTo(2);
+    expect(result.complete).toBe(false);
+    expect(result.warnings).toContain('volumetric-extrusion-not-converted');
+  });
+
+  it('breaks support paths and marks firmware retract commands as untracked', () => {
+    const result = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G28',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z0',
+      'G1 X10 E1',
+      'G10',
+      'G11',
+      'G1 X20 E1',
+    ].join('\\n'));
+
+    expect(result.paths).toHaveLength(2);
+    expect(result.paths[0].points).toEqual([[0, 0, 0], [10, 0, 0]]);
+    expect(result.paths[1].points).toEqual([[10, 0, 0], [20, 0, 0]]);
+    expect(result.complete).toBe(false);
+    expect(result.warnings).toContain('firmware-retract-not-tracked');
+  });
+
   it('does not classify untagged or unrelated extrusion as support', () => {
     const result = parseGcodeSupportPaths([
       'G21',
