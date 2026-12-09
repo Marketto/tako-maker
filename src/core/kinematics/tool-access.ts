@@ -268,13 +268,13 @@ export interface MeshSupportExtractionInput {
   clearanceMm?: number;
   sampleStepMm?: number;
   maxSamples?: number;
-  /** Budget delle query OBB-triangolo del supporto contro il BVH ostacoli. */
-  maxObbQueries?: number;
+  /** Budget delle query AABB-triangolo del supporto contro il BVH ostacoli. */
+  maxTriangleQueries?: number;
 }
 
 export type MeshSupportExtractionResult =
   | { status: 'invalid'; reason: string }
-  | { status: 'blocked'; atMm: number; obstacleIndex: number; supportTriangleIndex: number; testedObbQueries: number }
+  | { status: 'blocked'; atMm: number; obstacleIndex: number; supportTriangleIndex: number; testedTriangleQueries: number }
   | { status: 'not-verified'; reason: string; testedObbQueries: number }
   | { status: 'path-clear'; samples: number; testedObbQueries: number; note: string };
 
@@ -392,52 +392,38 @@ function bvhCollision(node:BvhNode|null,center:Vec3,axes:[Vec3,Vec3,Vec3],half:V
   return left>=0 ? left : bvhCollision(node.right??null,center,axes,half,pad);
 }
 
-function supportTriangleObb(
+function supportTriangleAabb(
   triangle: Triangle,
   shift: Vec3,
-): { center: Vec3; axes: [Vec3, Vec3, Vec3]; half: Vec3 } | null {
-  const translate = (p: Vec3): Vec3 => [p[0] + shift[0], p[1] + shift[1], p[2] + shift[2]];
-  const points = [translate(triangle.a), translate(triangle.b), translate(triangle.c)];
-  const edge = sub(points[1], points[0]);
-  const edgeLength = norm(edge);
-  const normalRaw = cross3(edge, sub(points[2], points[0]));
-  const normalLength = norm(normalRaw);
-  if (edgeLength < 1e-10 || normalLength < 1e-10) return null;
-  const x: Vec3 = [edge[0] / edgeLength, edge[1] / edgeLength, edge[2] / edgeLength];
-  const z: Vec3 = [normalRaw[0] / normalLength, normalRaw[1] / normalLength, normalRaw[2] / normalLength];
-  const yRaw = cross3(z, x);
-  const yLength = norm(yRaw);
-  if (yLength < 1e-10) return null;
-  const y: Vec3 = [yRaw[0] / yLength, yRaw[1] / yLength, yRaw[2] / yLength];
-  const axes: [Vec3, Vec3, Vec3] = [x, y, z];
-  const origin: Vec3 = [
-    (points[0][0] + points[1][0] + points[2][0]) / 3,
-    (points[0][1] + points[1][1] + points[2][1]) / 3,
-    (points[0][2] + points[1][2] + points[2][2]) / 3,
+): { center: Vec3; axes: [Vec3, Vec3, Vec3]; half: Vec3 } {
+  const min: Vec3 = [
+    triangle.min[0] + shift[0],
+    triangle.min[1] + shift[1],
+    triangle.min[2] + shift[2],
   ];
-  const projections = points.map((point) => {
-    const delta = sub(point, origin);
-    return axes.map((axis) => dot(delta, axis));
-  });
-  const min = [0, 1, 2].map((axis) => Math.min(...projections.map((p) => p[axis])));
-  const max = [0, 1, 2].map((axis) => Math.max(...projections.map((p) => p[axis])));
-  const middle = min.map((value, axis) => (value + max[axis]) / 2);
-  const center: Vec3 = [
-    origin[0] + x[0] * middle[0] + y[0] * middle[1] + z[0] * middle[2],
-    origin[1] + x[1] * middle[0] + y[1] * middle[1] + z[1] * middle[2],
-    origin[2] + x[2] * middle[0] + y[2] * middle[1] + z[2] * middle[2],
+  const max: Vec3 = [
+    triangle.max[0] + shift[0],
+    triangle.max[1] + shift[1],
+    triangle.max[2] + shift[2],
   ];
-  const half: Vec3 = [
-    (max[0] - min[0]) / 2,
-    (max[1] - min[1]) / 2,
-    (max[2] - min[2]) / 2,
-  ];
-  return { center, axes, half };
+  return {
+    center: [
+      (min[0] + max[0]) / 2,
+      (min[1] + max[1]) / 2,
+      (min[2] + max[2]) / 2,
+    ],
+    axes: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+    half: [
+      (max[0] - min[0]) / 2,
+      (max[1] - min[1]) / 2,
+      (max[2] - min[2]) / 2,
+    ],
+  };
 }
 
 /**
  * Controlla la sola traslazione rigida di un supporto mesh già staccato.
- * Ogni triangolo del supporto è racchiuso in un OBB e confrontato con il BVH
+ * Ogni triangolo del supporto è racchiuso nel proprio AABB e confrontato con il BVH
  * delle mesh ostacolo: è conservativo (può segnalare falsi blocchi), non può
  * certificare presa, rotazione, flessione o distacco dell'interfaccia.
  */
@@ -493,14 +479,8 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
           testedObbQueries: testedObbQueries - 1,
         };
       }
-      const obb = supportTriangleObb(supportTriangles[supportIndex], shift);
-      if (!obb) {
-        return {
-          status: 'invalid',
-          reason: 'Il supporto contiene triangoli degeneri non verificabili',
-        };
-      }
-      const obstacleIndex = bvhCollision(bvh, obb.center, obb.axes, obb.half, sweptClearance);
+      const aabb = supportTriangleAabb(supportTriangles[supportIndex], shift);
+      const obstacleIndex = bvhCollision(bvh, aabb.center, aabb.axes, aabb.half, sweptClearance);
       if (obstacleIndex >= 0) {
         return {
           status: 'blocked',
