@@ -209,3 +209,9 @@ Verifica successiva dopo l'esplicitazione del frame macchina: workflow `48304150
 - Riferimento: [3MF Core Specification v1.3.0, Object Resources](https://github.com/3MFConsortium/spec_core/blob/master/3MF%20Core%20Specification.md) definisce i valori validi del tipo oggetto e il comportamento dei supporti.
 - Il workflow `48304592246` sul commit `b10e526c79d658d77ce3f61eda0a2becd3f63c04` è **verde**: 373/373 test in 43 file; build connettore, build principale e fallback 404 superati. Il deploy è saltato per PR draft.
 - Limite: molti slicer possono non usare i tipi standard per i supporti post-slicing o possono salvare i supporti nel G-code/estensioni proprietarie. Il fallback resta `unknown` finché non abbiamo fixture reali che dimostrino una classificazione ulteriore.
+
+
+### Ottimizzazione lettura metadati 3MF e CI (09/12)
+
+- Consolidata la lettura del pacchetto in un solo passaggio ZIP per l'importatore dedicato: unità e ruoli espliciti vengono analizzati dagli stessi XML già estratti. Le stringhe XML vengono rilasciate prima del parsing della scena Three.js; il loader esegue poi il proprio parsing del 3MF. Evitata la precedente doppia decompressione aggiuntiva del pacchetto da parte dei due controlli indipendenti.
+- Il workflow `48305083483` sul commit `d8fe7c6a7385dbcb0e3b5d61ff0e1a399a2eddc1` è **verde**: 373/373 test in 43 file; build connettore MCP, typecheck/build principale e fallback 404 superati. Deploy saltato per PR draft.
