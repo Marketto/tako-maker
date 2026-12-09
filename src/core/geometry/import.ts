@@ -95,13 +95,13 @@ export function collect3mfArtifacts(
 export function validate3mfMillimeterUnits(data: ArrayBuffer): void {
   const files = unzipSync(new Uint8Array(data));
   const models = Object.entries(files).filter(([path]) =>
-    /^3D\\/(?:[^/]+\\.model|.+\\/.+\\.model)$/i.test(path),
+    /^3D\/(?:[^/]+\.model|.+\/.+\.model)$/i.test(path),
   );
   for (const [path, bytes] of models) {
     const xml = strFromU8(bytes);
-    const root = xml.match(/<model\\b([^>]*)>/i);
+    const root = xml.match(/<model\b([^>]*)>/i);
     if (!root) continue;
-    const unit = root[1].match(/\\bunit\\s*=\\s*["']([^"']+)["']/i)?.[1] ?? 'millimeter';
+    const unit = root[1].match(/\bunit\s*=\s*["']([^"']+)["']/i)?.[1] ?? 'millimeter';
     if (unit.toLowerCase() !== 'millimeter') {
       throw new Error(t('Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore'));
     }
