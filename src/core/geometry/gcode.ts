@@ -42,7 +42,7 @@ function samePoint(a: Vec3, b: Vec3): boolean {
 
 function positionCopy(position: Position): Vec3 | null {
   if (position.some((value) => value === null)) return null;
-  return position as Vec3;
+  return [position[0]!, position[1]!, position[2]!];
 }
 
 /**
@@ -194,9 +194,11 @@ export function parseGcodeSupportPaths(
       }
       case 'G28': {
         const axes = ['X', 'Y', 'Z'] as const;
-        const requested = axes.filter((axis) => words[axis] !== undefined);
+        const requested = axes.filter((axis) =>
+          words[axis] !== undefined || new RegExp('(?:^|\\\\s)' + axis + '(?=\\\\s|[-+\\\\d.]|$)', 'i').test(code),
+        );
         for (let axis = 0; axis < 3; axis++) {
-          if (!requested.length || words[axes[axis]] !== undefined) position[axis] = 0;
+          if (!requested.length || requested.includes(axes[axis])) position[axis] = 0;
         }
         breakPath();
         continue;
