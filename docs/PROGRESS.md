@@ -222,3 +222,12 @@ Verifica successiva dopo l'esplicitazione del frame macchina: workflow `48304150
 Il parser è stato verificato anche con una fixture che riproduce il marcatore `; FEATURE: Support` usato nei test upstream di OrcaSlicer (il test distingue i tag `FEATURE:` per firmware Bambu-compatibile dai tag `TYPE:` Slic3r-compatible). Il test verifica che l'estrusione sotto il marcatore supporto venga raccolta e che `Outer wall` successivo non venga classificato come supporto. Resta una fixture di test, non un file G-code reale completo esportato da uno slicer.
 
 Il workflow `48305500502` sul commit `075ed17a7a33feb2a930cd7e7e2a1657fdd6ae97` è **verde**: 374/374 test in 43 file; build connettore MCP, typecheck/build principale e fallback 404 superati. Deploy saltato per PR draft.
+
+
+### Pre-screen mesh della traiettoria di estrazione e collegamento SupportArtifact (09/12)
+
+- Aggiunta `checkMeshSupportExtraction()` in `tool-access.ts`: campiona la traslazione rigida di una mesh di supporto già staccata contro un BVH di mesh ostacolo nello stesso frame. Ogni triangolo del supporto è racchiuso nel proprio AABB; il margine di collisione include `clearance + sampleStep/2` per non lasciare intervalli non verificati tra campioni. È conservativo e può segnalare falsi blocchi.
+- Budget espliciti per campioni e query AABB; superare il budget restituisce `not-verified`, mai `path-clear`. Risultati `blocked` riportano distanza, mesh ostacolo e triangolo supporto.
+- Aggiunto `support-removal.ts`: applica la matrice 4x4 col-major di `SupportArtifact` nel frame del modello, rifiuta trasformazioni non affini/singolari e collega solo artefatti con ruolo esplicito `support` a `checkMeshSupportExtraction()`. Gli ostacoli devono essere già nello stesso frame.
+- Test su collisione, percorso libero, budget, input malformati, trasformazione e ruolo unknown. La CI `48307355241` sul commit `e54d16b89ec9d7270a047d82a57f0ea2cd01e2f4` è **verde**: 382/382 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+- **Limite fondamentale:** `path-clear` certifica solo la traslazione della mesh già distaccata. Non verifica inserimento pinza, contatto/presa, forza, rotazione, flessione o rottura iniziale delle interfacce. La funzione non è ancora collegata a `trappedSupports` né a un flusso UI; non mostrare questo risultato come "supporto rimovibile".
