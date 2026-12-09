@@ -505,3 +505,87 @@ export function checkSupportArtifactRemovalCandidate(
     note: 'Pre-screen geometrici superati soltanto: non sono verificate chiusura/contatto dei becchi, forza, attrito, distacco iniziale o rotazione durante l’estrazione.',
   };
 }
+
+
+/**
+ * Runs the removal pre-screen directly on manually classified 3MF artifacts.
+ * Only artifacts explicitly classified as obstacles enter the collision scene;
+ * interfaces and unknown meshes are never silently treated as obstacles.
+ * Every mesh is transformed into the shared model frame before testing.
+ */
+export interface ImportedSupportRemovalCandidateInput
+  extends Omit<SupportArtifactRemovalCandidateInput, 'support' | 'obstacles'> {
+  artifacts: readonly SupportArtifact[];
+  supportId: string;
+}
+
+export function checkImportedSupportArtifactRemovalCandidate(
+  input: ImportedSupportRemovalCandidateInput,
+): SupportArtifactRemovalCandidateResult {
+  if (!input || !Array.isArray(input.artifacts) || !input.supportId) {
+    return { status: 'not-verified', stage: 'artifact', reason: 'Elenco artefatti o identificativo supporto mancanti' };
+  }
+
+  const matching = input.artifacts.filter((artifact) => artifact?.id === input.supportId);
+  if (matching.length !== 1) {
+    return {
+      status: 'not-verified',
+      stage: 'artifact',
+      reason: matching.length === 0
+        ? 'Il supporto selezionato non è presente negli artefatti importati'
+        : 'Identificativo supporto duplicato: selezione ambigua',
+    };
+  }
+  const support = matching[0];
+  const validation = validateSupportArtifact(support);
+  if (!validation.ok || support.role !== 'support') {
+    return {
+      status: 'not-verified',
+      stage: 'artifact',
+      reason: !validation.ok
+        ? 'Support artifact non valido: ' + validation.reason
+        : 'L’artefatto selezionato non è classificato esplicitamente come supporto',
+    };
+  }
+
+  const obstacles: TriangleMesh[] = [];
+  for (const artifact of input.artifacts) {
+    if (!artifact || artifact.id === support.id || artifact.role !== 'obstacle') continue;
+    const obstacleValidation = validateSupportArtifact(artifact);
+    if (!obstacleValidation.ok) {
+      return {
+        status: 'not-verified',
+        stage: 'artifact',
+        reason: 'Mesh ostacolo non valida (' + artifact.id + '): ' + obstacleValidation.reason,
+      };
+    }
+    const transformedObstacle = transformSupportArtifactToModel(artifact);
+    if (!transformedObstacle.ok) {
+      return {
+        status: 'not-verified',
+        stage: 'artifact',
+        reason: 'Trasformazione ostacolo non verificabile (' + artifact.id + '): ' + transformedObstacle.reason,
+      };
+    }
+    obstacles.push(transformedObstacle.mesh);
+  }
+
+  if (obstacles.length === 0) {
+    return {
+      status: 'not-verified',
+      stage: 'access',
+      reason: 'Nessuna mesh classificata esplicitamente come modello/ostacolo: analisi non verificabile',
+    };
+  }
+
+  const {
+    artifacts: _artifacts,
+    supportId: _supportId,
+    ...candidateOptions
+  } = input;
+  return checkSupportArtifactRemovalCandidate({
+    ...candidateOptions,
+    support,
+    obstacles,
+  });
+}
