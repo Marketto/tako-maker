@@ -348,3 +348,12 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Il pannello post-slicing elenca le mesh separate del 3MF e permette di assegnare esplicitamente il ruolo `support`, `interface`, `obstacle` o `unknown`. È un intervento manuale e locale alla diagnostica corrente: non modifica il file e non applica euristiche ai nomi.
 - Il riepilogo aggiorna conteggi e disponibilità di punto/diametro grip mentre si classificano gli oggetti. La classificazione non avvia ancora la simulazione di rimovibilità: restano necessari geometria ostacolo correttamente associata e misure di presa attendibili.
 - CI workflow `48361642169` sul commit `f90a18d` **verde**: 401/401 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Statistiche supporti OrcaSlicer-compatible (09/12)
+
+- Aggiunto `parseSlicerStatistics()` per il formato versionato `statistics.json` v1: verifica unità esplicite mm/mm3/g, legge volume e peso supporti per filamento e per oggetto, rifiuta versioni/unità sconosciute e mantiene `null` quando una quantità manca o non è finita.
+- Aggiunto `parseEmbeddedSlicerStatistics()` per i file `Metadata/plate_N.statistics.json` incorporati nei 3MF sliced. Il pannello legge sia il JSON esportato separatamente sia i rapporti incorporati nel 3MF, mostrando totale e dettaglio per oggetto.
+- La documentazione OrcaSlicer indica che `Gcode.3MF` include G-code e informazioni printer/material/process; le statistiche sono opzionali (attivazione `Export statistics with G-code`) e possono includere support volume/weight per filamento e oggetto. `Toolpaths as OBJ` esporta invece il preview 3D dei percorsi. Questi dati non costituiscono una mesh di supporto né indicano posizione o traiettoria di estrazione: restano diagnostica quantitativa. Riferimento: [OrcaSlicer – Import and Export](https://github.com/OrcaSlicer/OrcaSlicer/wiki/import_export), sezioni Export Sliced / Export Statistics.
+- Non è ancora dimostrato che ogni versione di Anycubic Slicer Next esporti lo stesso schema; servono fixture reali prima di dichiarare compatibilità.
+- CI workflow `48362922302` sul commit `b0c3d5f` **verde**: 410/410 test in 45 file; build connettore MCP, build principale e fallback 404 superati.
