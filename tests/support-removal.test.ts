@@ -60,7 +60,7 @@ describe('candidato di rimozione con pinza', () => {
     support,
     targetToleranceMm: 0.01,
     tool: needleNose,
-    obstacles: [],
+    obstacles: [boxMesh([100, 100, 100], [101, 101, 101])],
     approach: [1, 0, 0] as [number, number, number],
     extractionDistanceMm: 1,
     sampleStepMm: 1,
@@ -197,6 +197,22 @@ describe('support artifact to mesh extraction', () => {
     });
     expect(result.status).toBe('blocked');
     if (result.status === 'blocked') expect(result.atMm).toBe(1);
+  });
+
+  it('does not claim a clear path when model obstacle geometry is missing', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    expect(checkSupportArtifactRemovalCandidate({
+      ...baseInput(support),
+      obstacles: [],
+    })).toMatchObject({ status: 'not-verified', stage: 'access' });
+
+    expect(checkSupportArtifactExtraction({
+      support,
+      obstacles: [],
+      approach: [1, 0, 0],
+      extractionDistanceMm: 2,
+    })).toMatchObject({ status: 'not-verified' });
   });
 
   it('does not analyze unknown or non-support artifacts as removable supports', () => {
