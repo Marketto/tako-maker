@@ -197,3 +197,157 @@ export function checkSupportExtraction(input: SupportExtractionInput): SupportEx
     note:'Solo la traiettoria traslazionale AABB del supporto è libera. Presa, rotazione, mesh reali e comportamento della pinza non sono verificati.',
   };
 }
+
+
+/** Mesh triangolare usata per il controllo preciso degli ingombri della pinza. */
+export interface TriangleMesh {
+  positions: ArrayLike<number>;
+  indices: ArrayLike<number>;
+}
+
+export interface MeshToolAccessInput extends Omit<ToolAccessInput, 'obstacles'> {
+  /** Mesh reali delle parti che possono ostacolare l'utensile. */
+  obstacles: TriangleMesh[];
+}
+
+interface Triangle {
+  a: Vec3;
+  b: Vec3;
+  c: Vec3;
+  min: Vec3;
+  max: Vec3;
+  center: Vec3;
+  owner: number;
+}
+interface BvhNode {
+  min: Vec3;
+  max: Vec3;
+  left?: BvhNode;
+  right?: BvhNode;
+  triangles?: Triangle[];
+}
+
+const cross3 = (a: Vec3, b: Vec3): Vec3 => [
+  a[1]*b[2]-a[2]*b[1],
+  a[2]*b[0]-a[0]*b[2],
+  a[0]*b[1]-a[1]*b[0],
+];
+
+function meshTriangles(meshes: TriangleMesh[]): Triangle[] | null {
+  const out: Triangle[] = [];
+  for (let owner=0; owner<meshes.length; owner++) {
+    const mesh=meshes[owner];
+    if (!mesh || !mesh.positions || !mesh.indices || mesh.positions.length%3!==0 || mesh.indices.length%3!==0)
+      return null;
+    for(let i=0;i<mesh.indices.length;i+=3) {
+      const ids=[mesh.indices[i],mesh.indices[i+1],mesh.indices[i+2]];
+      if(ids.some(id=>!Number.isInteger(id)||id<0||id*3+2>=mesh.positions.length)) return null;
+      const points=ids.map(id=>[mesh.positions[id*3],mesh.positions[id*3+1],mesh.positions[id*3+2]] as Vec3);
+      if(points.some(p=>!validVec3(p))) return null;
+      const [a,b,c]=points;
+      const min:Vec3=[0,1,2].map(k=>Math.min(a[k],b[k],c[k])) as unknown as Vec3;
+      const max:Vec3=[0,1,2].map(k=>Math.max(a[k],b[k],c[k])) as unknown as Vec3;
+      out.push({a,b,c,min,max,center:[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3],owner});
+    }
+  }
+  return out;
+}
+
+function buildBvh(triangles: Triangle[]): BvhNode | null {
+  if(!triangles.length) return null;
+  const min:Vec3=[0,1,2].map(k=>Math.min(...triangles.map(t=>t.min[k]))) as unknown as Vec3;
+  const max:Vec3=[0,1,2].map(k=>Math.max(...triangles.map(t=>t.max[k]))) as unknown as Vec3;
+  if(triangles.length<=8) return {min,max,triangles};
+  const ranges=[0,1,2].map(k=>Math.max(...triangles.map(t=>t.center[k]))-Math.min(...triangles.map(t=>t.center[k])));
+  const axis=ranges.indexOf(Math.max(...ranges));
+  triangles.sort((a,b)=>a.center[axis]-b.center[axis]);
+  const mid=Math.floor(triangles.length/2);
+  return {min,max,left:buildBvh(triangles.slice(0,mid))!,right:buildBvh(triangles.slice(mid))!};
+}
+
+function boundsOverlap(aMin:Vec3,aMax:Vec3,bMin:Vec3,bMax:Vec3):boolean {
+  return [0,1,2].every(k=>aMin[k]<=bMax[k] && bMin[k]<=aMax[k]);
+}
+
+function obbBounds(center:Vec3,axes:[Vec3,Vec3,Vec3],half:Vec3):{min:Vec3;max:Vec3} {
+  const extent:Vec3=[0,1,2].map(k=>half[0]*Math.abs(axes[0][k])+half[1]*Math.abs(axes[1][k])+half[2]*Math.abs(axes[2][k])) as unknown as Vec3;
+  return {min:[center[0]-extent[0],center[1]-extent[1],center[2]-extent[2]],max:[center[0]+extent[0],center[1]+extent[1],center[2]+extent[2]]};
+}
+
+/** SAT esatto tra un OBB e un triangolo: assi OBB, normale triangolo e 9 prodotti vettoriali. */
+function obbIntersectsTriangle(center:Vec3,axes:[Vec3,Vec3,Vec3],half:Vec3,t:Triangle):boolean {
+  const edges:[Vec3,Vec3,Vec3]=[sub(t.b,t.a),sub(t.c,t.b),sub(t.a,t.c)];
+  const candidates:Vec3[]=[...axes,cross3(edges[0],edges[1])];
+  for(const axis of axes) for(const edge of edges) candidates.push(cross3(axis,edge));
+  for(const axis of candidates) {
+    const n=norm(axis);
+    if(n<1e-10) continue;
+    const u:Vec3=[axis[0]/n,axis[1]/n,axis[2]/n];
+    const c=dot(center,u);
+    const radius=half[0]*Math.abs(dot(axes[0],u))+half[1]*Math.abs(dot(axes[1],u))+half[2]*Math.abs(dot(axes[2],u));
+    const pa=dot(t.a,u),pb=dot(t.b,u),pc=dot(t.c,u);
+    const lo=Math.min(pa,pb,pc),hi=Math.max(pa,pb,pc);
+    if(hi<c-radius || lo>c+radius) return false;
+  }
+  return true;
+}
+
+function bvhCollision(node:BvhNode|null,center:Vec3,axes:[Vec3,Vec3,Vec3],half:Vec3,pad:number):number {
+  if(!node) return -1;
+  const padded:Vec3=[half[0]+pad,half[1]+pad,half[2]+pad];
+  const box=obbBounds(center,axes,padded);
+  if(!boundsOverlap(box.min,box.max,node.min,node.max)) return -1;
+  if(node.triangles) {
+    for(const t of node.triangles) {
+      if(!boundsOverlap(box.min,box.max,t.min,t.max)) continue;
+      if(obbIntersectsTriangle(center,axes,padded,t)) return t.owner;
+    }
+    return -1;
+  }
+  return bvhCollision(node.left??null,center,axes,half,pad) >= 0
+    ? bvhCollision(node.left??null,center,axes,half,pad)
+    : bvhCollision(node.right??null,center,axes,half,pad);
+}
+
+/**
+ * Verifica l'inserimento dei due becchi separati e del collo contro triangoli mesh reali.
+ * È un controllo di collisione del volume rigido lungo il corridoio: non certifica ancora
+ * la presa del supporto, la deformazione o la traiettoria con rotazione durante l'estrazione.
+ */
+export function checkNeedleNoseMeshAccess(input: MeshToolAccessInput): ToolAccessResult {
+  const {tool}=input;
+  const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.neckLengthMm,tool.insertionLengthMm];
+  if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0)
+    return {status:'invalid',reason:'Dimensioni utensile non valide'};
+  if(!validVec3(input.target)) return {status:'invalid',reason:'Punto bersaglio non valido'};
+  if(!Array.isArray(input.obstacles)) return {status:'invalid',reason:'Mesh ostacoli non valide'};
+  if(!validVec3(input.approach)) return {status:'invalid',reason:'Direzione di avvicinamento non valida'};
+  const length=norm(input.approach);
+  if(!Number.isFinite(length)||Math.abs(length-1)>1e-3) return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
+  const step=input.sampleStepMm??1,pad=input.clearanceMm??0.3,maxSamples=input.maxSamples??256;
+  if(!finitePositive(step)||!Number.isFinite(pad)||pad<0||!Number.isInteger(maxSamples)||maxSamples<2)
+    return {status:'invalid',reason:'Passo, gioco o budget non validi'};
+  const samples=Math.ceil(tool.insertionLengthMm/step)+1;
+  if(!Number.isFinite(samples)||samples>maxSamples) return {status:'not-verified',reason:'Budget di campionamento insufficiente: accesso non verificato'};
+  const triangles=meshTriangles(input.obstacles);
+  if(!triangles) return {status:'invalid',reason:'Mesh ostacoli malformata'};
+  const bvh=buildBvh(triangles);
+  const z=input.approach;
+  const seed:Vec3=Math.abs(z[2])<0.9?[0,0,1]:[0,1,0];
+  const x:Vec3=(()=>{const v=cross3(seed,z),n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];})();
+  const y:Vec3=(()=>{const v=cross3(z,x),n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];})();
+  const axes:[Vec3,Vec3,Vec3]=[x,y,z];
+  const halfJaw:Vec3=[tool.jawThicknessMm/2,tool.jawWidthMm/2,tool.jawLengthMm/2+step/2];
+  const halfNeck:Vec3=[tool.neckThicknessMm/2,tool.neckWidthMm/2,tool.neckLengthMm/2+step/2];
+  for(let i=0;i<samples;i++) {
+    const depth=Math.min(i*step,tool.insertionLengthMm),retreat=tool.insertionLengthMm-depth;
+    const jawBase=addScaled(input.target,z,-retreat-tool.jawLengthMm/2);
+    const neckCenter=addScaled(input.target,z,-retreat-tool.jawLengthMm-tool.neckLengthMm/2);
+    const offset=tool.jawOpeningMm/2+tool.jawThicknessMm/2;
+    const left=addScaled(jawBase,x,-offset),right=addScaled(jawBase,x,offset);
+    const hits=[left,right,neckCenter].map((center,j)=>bvhCollision(bvh,center,axes,j===2?halfNeck:halfJaw,pad));
+    const obstacleIndex=hits.findIndex(h=>h>=0);
+    if(obstacleIndex>=0) return {status:'blocked',atMm:depth,obstacleIndex:hits[obstacleIndex]};
+  }
+  return {status:'reach-clear',samples,note:'Collisioni verificate sui triangoli mesh per i due becchi e il collo durante l’inserimento. Presa, rotazione e traiettoria di estrazione restano da verificare.'};
+}
