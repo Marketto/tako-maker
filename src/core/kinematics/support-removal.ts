@@ -204,6 +204,24 @@ function targetTouchesSupportMesh(
   return false;
 }
 
+function uniformTransformScale(matrix: readonly number[]): number | null {
+  const columns: [Vec3, Vec3, Vec3] = [
+    [matrix[0], matrix[1], matrix[2]],
+    [matrix[4], matrix[5], matrix[6]],
+    [matrix[8], matrix[9], matrix[10]],
+  ];
+  const lengths = columns.map((column) => Math.hypot(...column));
+  const scale = (lengths[0] + lengths[1] + lengths[2]) / 3;
+  if (!Number.isFinite(scale) || scale < 1e-9) return null;
+  const tolerance = scale * 1e-4;
+  if (lengths.some((length) => Math.abs(length - scale) > tolerance)) return null;
+  const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  if (Math.abs(dot(columns[0], columns[1])) > tolerance * scale ||
+      Math.abs(dot(columns[0], columns[2])) > tolerance * scale ||
+      Math.abs(dot(columns[1], columns[2])) > tolerance * scale) return null;
+  return scale;
+}
+
 function transformGripPointToModel(artifact: SupportArtifact): Vec3 | null {
   const local = artifact.grip?.position;
   if (!local) return null;
@@ -283,6 +301,10 @@ export function checkSupportArtifactRemovalCandidate(
   if (!transformed.ok) {
     return { status: 'not-verified', stage: 'artifact', reason: 'Trasformazione non verificabile: ' + transformed.reason };
   }
+  const gripScale = uniformTransformScale(support.transformToModel);
+  if (gripScale === null) {
+    return { status: 'not-verified', stage: 'grip', reason: 'La scala non uniforme o la deformazione della mesh impedisce di trasformare il diametro grip in modo affidabile' };
+  }
 
   if (!support.grip?.position) {
     return { status: 'not-verified', stage: 'grip', reason: 'Posizione locale del punto di presa non disponibile' };
@@ -356,7 +378,7 @@ export function checkSupportArtifactRemovalCandidate(
   }
   const grip = checkNeedleNoseGripFit({
     tool,
-    supportDiameterMm: support.grip.diameterMm,
+    supportDiameterMm: support.grip.diameterMm * gripScale,
     clearanceMm: input.clearanceMm,
     minJawOpeningMm,
   });
