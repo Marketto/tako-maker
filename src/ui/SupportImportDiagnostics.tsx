@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { import3mfArtifacts } from '../core/geometry/import';
 import { parseGcodeSupportPaths } from '../core/geometry/gcode';
-import { parseSlicerStatistics, type SlicerStatisticsResult } from '../core/geometry/slicer-statistics';
+import { parseEmbeddedSlicerStatistics, parseSlicerStatistics, type EmbeddedSlicerStatistics, type SlicerStatisticsResult } from '../core/geometry/slicer-statistics';
 import type { SupportArtifact } from '../core/geometry/support-artifact';
 import { t } from '../i18n';
 
@@ -30,6 +30,7 @@ type DiagnosticsResult =
       kind: '3mf';
       fileName: string;
       artifacts: SupportArtifact[];
+      statistics: EmbeddedSlicerStatistics[];
     }
   | {
       kind: 'statistics';
@@ -63,11 +64,15 @@ export function SupportImportDiagnostics() {
     try {
       const name = file.name.toLowerCase();
       if (name.endsWith('.3mf')) {
-        const artifacts = await import3mfArtifacts(file);
+        const [artifacts, statistics] = await Promise.all([
+          import3mfArtifacts(file),
+          file.arrayBuffer().then((buffer) => parseEmbeddedSlicerStatistics(new Uint8Array(buffer))),
+        ]);
         setResult({
           kind: '3mf',
           fileName: file.name,
           artifacts,
+          statistics,
         });
       } else if (name.endsWith('.json')) {
         const statistics = parseSlicerStatistics(await file.text());
@@ -155,6 +160,28 @@ export function SupportImportDiagnostics() {
           {!result.artifacts.some((artifact) => artifact.role === 'support') && (
             <p className="small muted">{t('Nessun supporto identificato: assegna manualmente il ruolo solo agli oggetti che sai essere supporti.')}</p>
           )}
+          <div className="support-import-statistics">
+            <strong className="small">{t('Statistiche incorporate nel 3MF')}</strong>
+            {result.statistics.length === 0 && (
+              <p className="small muted">{t('Questo 3MF non contiene rapporti statistiche riconosciuti. Puoi esportare anche il file statistics.json dallo slicer.')}</p>
+            )}
+            {result.statistics.map(({ path, statistics }) => (
+              <div key={path}>
+                <p className="small muted">{path}{statistics.generator ? ' · ' + statistics.generator : ''}</p>
+                <p className="small">
+                  {t('Volume supporti: {volume} mm³ · peso: {weight} g', {
+                    volume: statistics.totalSupportVolumeMm3 === null ? '—' : statistics.totalSupportVolumeMm3.toFixed(3),
+                    weight: statistics.totalSupportWeightG === null ? '—' : statistics.totalSupportWeightG.toFixed(4),
+                  })}
+                </p>
+                {statistics.warnings.length > 0 && (
+                  <ul className="small warn">
+                    {statistics.warnings.map((warning) => <li key={warning}>{STATISTICS_WARNING_LABELS[warning]?.() ?? warning}</li>)}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       )}
       {result?.kind === 'statistics' && (
