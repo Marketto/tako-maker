@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { SupportArtifact } from '../src/core/geometry/support-artifact';
 import {
   checkSupportArtifactExtraction,
+  checkSupportArtifactRemovalCandidate,
   transformSupportArtifactToModel,
 } from '../src/core/kinematics/support-removal';
-import type { TriangleMesh } from '../src/core/kinematics/tool-access';
+import type { NeedleNoseTool, TriangleMesh } from '../src/core/kinematics/tool-access';
 
 function boxMesh(min: [number, number, number], max: [number, number, number]): TriangleMesh {
   const [x0, y0, z0] = min;
@@ -41,6 +42,66 @@ function artifact(
     source: { format: '3mf', slicer: 'fixture' },
   };
 }
+
+const needleNose: NeedleNoseTool = {
+  jawWidthMm: 3,
+  jawThicknessMm: 1.5,
+  jawOpeningMm: 8,
+  neckWidthMm: 5,
+  neckThicknessMm: 3,
+  jawLengthMm: 18,
+  neckLengthMm: 20,
+  insertionLengthMm: 20,
+};
+
+describe('candidato di rimozione con pinza', () => {
+  const baseInput = (support: SupportArtifact) => ({
+    support,
+    target: [0, 0.5, 0.5] as [number, number, number],
+    targetToleranceMm: 0.01,
+    tool: needleNose,
+    obstacles: [],
+    approach: [1, 0, 0] as [number, number, number],
+    extractionDistanceMm: 1,
+    sampleStepMm: 1,
+    clearanceMm: 0.1,
+  });
+
+  it('richiede un diametro locale misurato e un punto di presa sulla mesh', () => {
+    const support = artifact();
+    const missingDiameter = checkSupportArtifactRemovalCandidate(baseInput(support));
+    expect(missingDiameter).toMatchObject({ status: 'not-verified', stage: 'grip' });
+
+    support.grip = { diameterMm: 2 };
+    const farTarget = checkSupportArtifactRemovalCandidate({
+      ...baseInput(support),
+      target: [4, 4, 4],
+    });
+    expect(farTarget).toMatchObject({ status: 'not-verified', stage: 'grip' });
+  });
+
+  it('restituisce candidate soltanto dopo accesso, fit dimensionale e pre-screen di estrazione', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2 };
+    const result = checkSupportArtifactRemovalCandidate(baseInput(support));
+    expect(result.status).toBe('candidate');
+    if (result.status === 'candidate') {
+      expect(result.rollRadians).toBe(0);
+      expect(result.accessSamples).toBeGreaterThan(1);
+      expect(result.extractionSamples).toBe(2);
+      expect(result.note).toContain('non sono verificate');
+    }
+  });
+
+  it('rifiuta una presa dimensionalmente incompatibile senza chiamarla rimovibile', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 9 };
+    expect(checkSupportArtifactRemovalCandidate(baseInput(support))).toMatchObject({
+      status: 'blocked',
+      stage: 'grip',
+    });
+  });
+});
 
 describe('support artifact to mesh extraction', () => {
   it('applies the column-major transform into model coordinates without mutating source', () => {
