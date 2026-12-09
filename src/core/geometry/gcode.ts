@@ -16,6 +16,8 @@ export interface GcodeSupportPath {
 export interface GcodeSupportPathResult {
   paths: GcodeSupportPath[];
   units: 'mm';
+  /** Coordinates are in the printer/G-code frame, not the model frame. */
+  coordinateFrame: 'machine';
   source: { format: 'gcode'; slicer?: string; version?: string };
   /** False when comments or motion commands do not provide enough information. */
   complete: boolean;
@@ -226,6 +228,7 @@ export function parseGcodeSupportPaths(
   return {
     paths,
     units: 'mm',
+    coordinateFrame: 'machine',
     source: { format: 'gcode', ...source },
     complete: warnings.size === 0,
     warnings: [...warnings],
