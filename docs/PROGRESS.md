@@ -317,3 +317,11 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - `checkSupportArtifactExtraction()` e `checkSupportArtifactRemovalCandidate()` ora restituiscono `not-verified` se la geometria degli ostacoli/modello manca o è una lista vuota. Non viene più possibile ottenere un esito `path-clear`/`candidate` soltanto perché non è stata fornita alcuna mesh ambiente.
 - Gli input runtime con lista ostacoli mancante vengono gestiti senza eccezioni. I test usano un ostacolo di fixture lontano per rappresentare un ambiente noto ma libero.
 - CI workflow `48356677518` sul commit `7a47717` **verde**: 398/398 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Presa: orientamento della pinza rispetto all'asse del supporto (09/12)
+
+- Il campo opzionale `grip.axis` di `SupportArtifact` è ora definito come asse longitudinale locale del supporto al punto di presa.
+- Se l'asse è disponibile e non parallelo alla direzione di avvicinamento, `checkSupportArtifactRemovalCandidate()` trasforma l'asse nel frame modello e calcola il roll della pinza per allineare la larghezza delle ganasce all'asse del supporto, mantenendo l'apertura trasversale. Se l'asse è parallelo all'avvicinamento o non trasformabile, l'esito è `not-verified` anziché scegliere un orientamento arbitrario.
+- Se l'asse non è fornito, resta il fallback dei roll 0°/90°; se il chiamante fornisce esplicitamente `rollRadians`, prevale la configurazione esplicita. Questo migliora l'orientamento geometrico, ma non simula ancora contatto/forza/attrito o distacco.
+- CI workflow `48357462271` sul commit `da150eb` **verde**: 399/399 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
