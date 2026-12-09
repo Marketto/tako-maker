@@ -112,6 +112,11 @@ function NeedleNoseSettings() {
         <p className="small muted">
           {t('Il controllo verifica gli ingombri geometrici, non la forza di serraggio, l’attrito o la tenuta della presa.')}
         </p>
+        {!valid && (
+          <p className="small warn">
+            {t('Le misure devono essere positive e la profondità non può superare la lunghezza totale di ganasce e collo.')}
+          </p>
+        )}
         <div className="needle-nose-fields">
           {fields.map(({ key, label }) => (
             <label key={key} className="small">
