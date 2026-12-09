@@ -31,6 +31,8 @@ export const TRAPPED = {
   toolSamples: 120,
   /** Direzioni di accesso rettilineo da provare con la pinza per ogni campione. */
   toolDirections: 4,
+  /** Due orientamenti distinti per la simmetria della pinza: 0° e 90°. */
+  toolRollRadians: [0, Math.PI / 2],
   toolSampleStep: 2,
   /** Profilo indicativo di pinza a becco: modificabile in base all'utensile reale. */
   needleNose: {
@@ -254,21 +256,25 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
       let unknown = false;
       rec.tested++;
       for (const d of exits) {
-        const result = meshScene.checkNeedleNoseAccess({
-          target: start,
-          approach: [-d[0], -d[1], -d[2]] as [number, number, number],
-          tool: TRAPPED.needleNose,
-          clearanceMm: 0.3,
-          sampleStepMm: TRAPPED.toolSampleStep,
-          maxSamples: 128,
-        });
-        if (result.status === 'reach-clear') {
-          status = 'clear';
-          rec.clear++;
-          break;
+        for (const rollRadians of TRAPPED.toolRollRadians) {
+          const result = meshScene.checkNeedleNoseAccess({
+            target: start,
+            approach: [-d[0], -d[1], -d[2]] as [number, number, number],
+            rollRadians,
+            tool: TRAPPED.needleNose,
+            clearanceMm: 0.3,
+            sampleStepMm: TRAPPED.toolSampleStep,
+            maxSamples: 128,
+          });
+          if (result.status === 'reach-clear') {
+            status = 'clear';
+            rec.clear++;
+            break;
+          }
+          if (result.status === 'not-verified' || result.status === 'invalid') unknown = true;
+          if (result.status === 'blocked') hits.set(result.obstacleIndex, (hits.get(result.obstacleIndex) ?? 0) + 1);
         }
-        if (result.status === 'not-verified' || result.status === 'invalid') unknown = true;
-        if (result.status === 'blocked') hits.set(result.obstacleIndex, (hits.get(result.obstacleIndex) ?? 0) + 1);
+        if (status === 'clear') break;
       }
       if (status !== 'clear' && unknown) status = 'not-verified';
     }
