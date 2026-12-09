@@ -62,13 +62,19 @@ export function collect3mfArtifacts(
   root.updateMatrixWorld(true);
   const artifacts: SupportArtifact[] = [];
   let meshIndex = 0;
+  const usedIds = new Set<string>();
   root.traverse((object) => {
     const mesh = object as Mesh;
     if (!mesh.isMesh || !mesh.geometry?.getAttribute('position')) return;
     meshIndex += 1;
+    const baseId = object.name?.trim() || '3mf-mesh';
+    let id = baseId;
+    let suffix = 2;
+    while (usedIds.has(id)) id = `${baseId}#${suffix++}`;
+    usedIds.add(id);
     const transform = [...mesh.matrixWorld.elements];
     artifacts.push({
-      id: object.name?.trim() || `3mf-mesh-${meshIndex}`,
+      id,
       role: 'unknown',
       mesh: fromLocalGeometry(mesh.geometry),
       units: 'mm',
