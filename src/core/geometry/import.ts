@@ -2,9 +2,10 @@ import { BufferGeometry, Mesh, Matrix4, type Object3D } from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
 import type { RawMesh } from './evaluate';
+import type { SupportArtifact } from './support-artifact';
 import { t } from '../../i18n';
 
-/* Importa STL o 3MF scaricati dall'utente (es. da Printables) come RawMesh. */
+/* Importa STL o 3MF scaricati dall'utente come RawMesh per la visualizzazione. */
 
 function fromGeometry(g: BufferGeometry, m?: Matrix4): RawMesh {
   const geo = m ? g.clone().applyMatrix4(m) : g;
@@ -18,6 +19,11 @@ function fromGeometry(g: BufferGeometry, m?: Matrix4): RawMesh {
   const index = geo.getIndex();
   const indices = index ? new Uint32Array(index.array) : Uint32Array.from({ length: pos.count }, (_, i) => i);
   return { positions, indices };
+}
+
+/** Estrae una mesh locale senza applicare o perdere la trasformazione della scena. */
+function fromLocalGeometry(g: BufferGeometry): RawMesh {
+  return fromGeometry(g);
 }
 
 function merge(list: RawMesh[]): RawMesh {
@@ -39,6 +45,50 @@ function normalize(m: RawMesh): RawMesh {
   for (let i = 0; i < m.positions.length; i++) min[i % 3] = Math.min(min[i % 3], m.positions[i]);
   for (let i = 0; i < m.positions.length; i++) m.positions[i] -= min[i % 3];
   return m;
+}
+
+/**
+ * Converte una scena 3MF in mesh indipendenti.
+ *
+ * ThreeMFLoader risolve componenti e trasformazioni del pacchetto. Le mesh
+ * restano nel proprio spazio locale e la matrice mondo viene conservata a
+ * parte. Il ruolo resta intenzionalmente "unknown": il 3MF generico non
+ * garantisce che una mesh sia un supporto generato dallo slicer.
+ */
+export function collect3mfArtifacts(
+  root: Object3D,
+  source: { slicer?: string; version?: string } = {},
+): SupportArtifact[] {
+  root.updateMatrixWorld(true);
+  const artifacts: SupportArtifact[] = [];
+  let meshIndex = 0;
+  root.traverse((object) => {
+    const mesh = object as Mesh;
+    if (!mesh.isMesh || !mesh.geometry?.getAttribute('position')) return;
+    meshIndex += 1;
+    const transform = [...mesh.matrixWorld.elements];
+    artifacts.push({
+      id: object.name?.trim() || `3mf-mesh-${meshIndex}`,
+      role: 'unknown',
+      mesh: fromLocalGeometry(mesh.geometry),
+      units: 'mm',
+      transformToModel: transform,
+      source: { format: '3mf', ...source },
+    });
+  });
+  return artifacts;
+}
+
+/** Importa un 3MF conservando mesh separate, ruoli prudenti e trasformazioni. */
+export async function import3mfArtifacts(
+  file: File,
+  source: { slicer?: string; version?: string } = {},
+): Promise<SupportArtifact[]> {
+  const buffer = await file.arrayBuffer();
+  const scene = new ThreeMFLoader().parse(buffer) as Object3D;
+  const artifacts = collect3mfArtifacts(scene, source);
+  if (!artifacts.length) throw new Error(t('Il file 3MF non contiene mesh'));
+  return artifacts;
 }
 
 export async function importModelFile(file: File): Promise<RawMesh> {
