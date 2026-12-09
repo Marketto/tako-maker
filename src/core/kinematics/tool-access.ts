@@ -506,7 +506,7 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
 function checkNeedleNoseMeshAccessWithBvh(input: Omit<MeshToolAccessInput, 'obstacles'>, bvh: BvhNode | null): ToolAccessResult {
   const {tool}=input;
   const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.neckLengthMm,tool.insertionLengthMm];
-  if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0)
+  if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0 || tool.insertionLengthMm > tool.jawLengthMm + tool.neckLengthMm)
     return {status:'invalid',reason:'Dimensioni utensile non valide'};
   if(!validVec3(input.target)) return {status:'invalid',reason:'Punto bersaglio non valido'};
   if(!validVec3(input.approach)) return {status:'invalid',reason:'Direzione di avvicinamento non valida'};
