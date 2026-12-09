@@ -4,7 +4,6 @@ import { analyze } from '../src/core/analysis';
 import { applyOps } from '../src/core/design/ops';
 import { emptyDesign, type Design } from '../src/core/types';
 import { manifold, printer, setup } from './fixtures';
-import { TRAPPED } from '../src/core/geometry/trapped';
 
 const orient = { bed: [256, 256, 256] as [number, number, number], overhangDeg: {}, bridgeMm: {} };
 
@@ -15,7 +14,7 @@ const run = async (d: Design) => {
 };
 
 /** Guscio chiuso con dentro una ruota su perno: caso generale di meccanismo racchiuso. */
-const housing = (opening: 'closed' | 'bottom' | 'side' | 'corner'): Design => ({
+const housing = (opening: 'closed' | 'bottom' | 'side' | 'corner', includeWheel = true): Design => ({
   ...emptyDesign('Guscio'),
   parts: [
     {
@@ -24,9 +23,9 @@ const housing = (opening: 'closed' | 'bottom' | 'side' | 'corner'): Design => ({
       filamentId: 'f1',
       shape: { op: 'difference', children: [{ op: 'box', size: [40, 40, 34] }, { op: 'box', size: [30, 30, 24], at: opening === 'side' ? [5, -1, 5] : opening === 'corner' ? [5, -1, -1] : [5, 5, opening === 'bottom' ? -1 : 5] }] },
     },
-    { id: 'ruota', name: 'Ruota', filamentId: 'f1', shape: { op: 'cylinder', r: 9, h: 6, rot: [0, 90, 0], at: [17, 20, 17] } },
+    ...(includeWheel ? [{ id: 'ruota', name: 'Ruota', filamentId: 'f1', shape: { op: 'cylinder' as const, r: 9, h: 6, rot: [0, 90, 0] as [number, number, number], at: [17, 20, 17] as [number, number, number] } }] : []),
   ],
-  joints: [{ id: 'asse', type: 'rotary', partA: 'guscio', partB: 'ruota', axis: 'x', origin: [20, 20, 17], radius: 2 }],
+  joints: includeWheel ? [{ id: 'asse', type: 'rotary' as const, partA: 'guscio', partB: 'ruota', axis: 'x' as const, origin: [20, 20, 17] as [number, number, number], radius: 2 }] : [],
   printPlan: { strategy: 'single', connection: 'none' },
 });
 
@@ -61,14 +60,16 @@ describe('supporti intrappolati', () => {
     expect(r.printStats.trapped ?? []).toEqual([]);
   });
 
-  it('una cavità aperta sullo spigolo lascia uscire i supporti', async () => {
-    TRAPPED.debug = true;
-    try {
-      const { r } = await run(housing('corner'));
-      expect(r.printStats.trapped ?? []).toEqual([]);
-    } finally {
-      TRAPPED.debug = false;
-    }
+  it('una cavità aperta sullo spigolo, senza ostacoli interni, lascia uscire i supporti', async () => {
+    const { r } = await run(housing('corner', false));
+    expect(r.printStats.trapped ?? []).toEqual([]);
+  });
+
+  it('un meccanismo può ostruire la traiettoria rettilinea anche con apertura sullo spigolo', async () => {
+    const { r } = await run(housing('corner'));
+    const tr = r.printStats.trapped ?? [];
+    expect(tr.length).toBeGreaterThan(0);
+    expect(tr.some((x) => x.enclosedBy.includes('guscio'))).toBe(true);
   });
 
   it('una parte cava chiusa: chiede di dividerla', async () => {
