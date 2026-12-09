@@ -54,7 +54,7 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
       text,
       detail: self
         ? t('Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.', { area })
-        : t('Circa {area} mm² di sporgenze interessate. È un controllo geometrico preliminare: non considera le dimensioni delle pinze, l’apertura dei becchi o lo spazio per manovrarle. Verifica manualmente l’accesso prima di scegliere come stampare.', { area }),
+        : t('Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.', { area }),
       options,
     });
   }
