@@ -65,6 +65,7 @@ export function Wizard({ initial, onDone }: { initial?: UserSetup | null; onDone
       filaments,
       customBed: isCustom ? customBed : undefined,
       custom: isCustom ? custom : undefined,
+      needleNoseTool: initial?.needleNoseTool,
     };
     void saveSetup(setup);
     onDone?.();
