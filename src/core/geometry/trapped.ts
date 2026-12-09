@@ -25,8 +25,6 @@ export const TRAPPED = {
   minGap: 2,
   /** Lato delle celle della griglia di accelerazione (mm). */
   cell: 3,
-  /** Diagnostica temporanea dei raggi, attivata soltanto dai test. */
-  debug: false,
 };
 
 // 49 direzioni: 16 orizzontali, 16 a 35,3°, 16 a 15° e il basso.
@@ -215,9 +213,7 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
     const hits = new Map<number, number>();
     let escaped = false;
     for (const d of DIRS) {
-      const ray = { t: Infinity };
-      const who = cast(soup, start, d, bedZ, ray);
-      if (TRAPPED.debug) console.log('[trapped-ray]', JSON.stringify({ start, direction: d, hit: who < 0 ? 'exit' : blocks[who]?.partIds ?? who, distance: Number.isFinite(ray.t) ? Number(ray.t.toFixed(3)) : null }));
+      const who = cast(soup, start, d, bedZ);
       if (who < 0) {
         escaped = true;
         break;
