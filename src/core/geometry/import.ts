@@ -53,8 +53,9 @@ function normalize(m: RawMesh): RawMesh {
  *
  * ThreeMFLoader risolve componenti e trasformazioni del pacchetto. Le mesh
  * restano nel proprio spazio locale e la matrice mondo viene conservata a
- * parte. Il ruolo resta intenzionalmente "unknown": il 3MF generico non
- * garantisce che una mesh sia un supporto generato dallo slicer.
+ * parte. Il ruolo è "support" solo per oggetti mesh nominati e dichiarati
+ * esplicitamente come support/solidsupport nella specifica 3MF; negli altri
+ * casi resta "unknown".
  */
 export function collect3mfArtifacts(
   root: Object3D,
@@ -63,7 +64,6 @@ export function collect3mfArtifacts(
 ): SupportArtifact[] {
   root.updateMatrixWorld(true);
   const artifacts: SupportArtifact[] = [];
-  let meshIndex = 0;
   const usedIds = new Set<string>();
   root.traverse((object) => {
     const mesh = object as Mesh;
