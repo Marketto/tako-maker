@@ -75,5 +75,6 @@ export function validateSupportArtifact(value: SupportArtifact): SupportArtifact
 
 /** Only explicitly classified supports are candidates for grip/extraction analysis. */
 export function isIdentifiedSupport(value: SupportArtifact): boolean {
-  return value.role === 'support' && validateSupportArtifact(value).ok;
+  const validation = validateSupportArtifact(value);
+  return validation.ok && validation.artifact.role === 'support';
 }
