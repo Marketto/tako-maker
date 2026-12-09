@@ -35,7 +35,7 @@ La PR è aperta, draft, base `main`. Head iniziale delle correzioni: `246ca4699a
 - `19b24a4`: rimozione della chiave i18n obsoleta;
 - `6ce8139`: aggiunto anello di raggi a 15° sotto l'orizzontale.
 
-Head verificato dopo il test positivo del corridoio: `04852a84528c3fdc0d4c245c8262741e82729406`. Workflow #48271180492: **346/346 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita.
+Head verificato dopo il test positivo del corridoio: `04852a84528c3fdc0d4c245c8262741e82729406`. Workflow #48271180492: **346/346 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita. Le modifiche successive al controllo dimensionale della presa sono in attesa di CI.
 
 ### Diagnosi dei workflow recenti
 
@@ -58,7 +58,7 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 - `src/core/geometry/trapped.ts`: costruisce una griglia spaziale di triangoli e lancia raggi da punti sotto le sporgenze. `TRAPPED` definisce `minArea=15`, `maxSamples=600`, `below=1.5`, `minGap=2`, `cell=3`, più un budget separato per i campioni pinza.
 - Le direzioni correnti sono 49 (16 orizzontali, 16 a 35,3°, 16 a 15° e una verso il basso). L'origine dei raggi è a 1,5 mm sotto la sporgenza; il varco verticale minimo viene comunque verificato prima con `minGap=2 mm`. Non sono una prova fisica di estrazione.
 - `trappedSupports()` integra ora il volume rigido della pinza contro le mesh triangolari reali: costruisce un BVH una volta e lo riutilizza per campioni/direzioni. Il controllo include i due becchi separati e il collo lungo un inserimento rettilineo; `blocked` e `not-verified` restano distinti. Il profilo standard (3 mm becchi, apertura 8 mm, collo 5×3 mm, lunghezza becchi 18 mm, collo 20 mm, inserimento 24 mm) è soltanto indicativo e va calibrato sulla pinza reale.
-- `src/core/kinematics/tool-access.ts`: contiene `checkNeedleNoseAccess` (pre-screening AABB), `checkNeedleNoseMeshAccess` e `createMeshCollisionScene` (BVH + SAT OBB/triangolo). Il controllo mesh verifica solo l'accesso rettilineo del volume rigido; non verifica la chiusura dei becchi attorno al supporto, la presa, la rotazione o la traiettoria mesh di estrazione.
+- `src/core/kinematics/tool-access.ts`: contiene `checkNeedleNoseAccess` (pre-screening AABB), `checkNeedleNoseMeshAccess` e `createMeshCollisionScene` (BVH + SAT OBB/triangolo). È stato aggiunto `checkNeedleNoseGripFit`, filtro dimensionale tra diametro noto del supporto e intervallo di apertura configurato: `grip-fit` non certifica contatto, forza, attrito o tenuta. Il controllo mesh verifica solo l'accesso rettilineo del volume rigido; non verifica ancora la chiusura cinematica, la presa effettiva, la rotazione o la traiettoria mesh di estrazione.
 - Nello stesso modulo `checkSupportExtraction` esegue un pre-screening della traiettoria traslazionale AABB. `path-clear` significa soltanto percorso AABB libero, non collisione mesh, presa effettiva o estrazione fisica.
 - `tests/tool-access.test.ts`: copre pinze, collisioni, corridoi stretti, un corridoio ampio delimitato da pareti mesh reali (esito `reach-clear`), input e budget. Il test positivo riduce il rischio che il controllo classifichi ogni ambiente come bloccato.
 - `src/core/analysis/trapped.ts`: mostra avvisi che dichiarano esplicitamente che l'analisi dei raggi non simula ingresso e manovra della pinza; offre separazione parti o richiesta all'assistente.
@@ -66,8 +66,8 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 
 ## Cosa fare subito nella prossima sessione
 
-1. Estendere la collisione mesh oltre l'accesso rettilineo: apertura/chiusura, spazio per circondare il supporto, presa e traiettoria di estrazione con collisioni, includendo eventuali rotazioni.
-2. Aggiungere casi positivi d'integrazione con una pinza che attraversa un canale realmente ampio, oltre ai casi blocked; verificare pose diagonali e supporti in posizioni diverse.
+1. Collegare `checkNeedleNoseGripFit` alla geometria effettiva dei supporti quando è disponibile un diametro/ingombro affidabile; non inventare una misura standard. Poi simulare apertura/chiusura dei becchi contro mesh e supporto, contatto e presa.
+2. Aggiungere traiettorie mesh di estrazione con traslazione e rotazione, includendo il supporto come corpo mobile e verificando collisioni contro tutte le altre parti; mantenere gli stati `blocked` e `not-verified`.
 3. Rendere configurabile il profilo pinza nell'interfaccia o nelle impostazioni utente; sostituire i valori indicativi con misure della pinza effettiva.
 4. Correggere i messaggi UI: distinguere ostacolo mesh, spazio insufficiente per l'utensile e campionamento non verificato, senza affermare sempre che la cavità è chiusa.
 5. Verificare performance e memoria su mesh dense e su telefono. La costruzione BVH è riutilizzata; il calcolo degli intervalli è stato reso iterativo per evitare spread su grandi array.
