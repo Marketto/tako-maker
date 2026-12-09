@@ -255,6 +255,29 @@ export interface TriangleMesh {
   indices: ArrayLike<number>;
 }
 
+export interface MeshSupportExtractionInput {
+  /** Mesh del supporto, già trasformata nel frame del modello. */
+  support: TriangleMesh;
+  /** Mesh ostacolo nello stesso frame del supporto. */
+  obstacles: TriangleMesh[];
+  /** Direzione unitaria dall'esterno verso il punto di presa; l'estrazione avviene nel verso opposto. */
+  approach: Vec3;
+  extractionDistanceMm: number;
+  /** Tratto iniziale già distaccato e assunto libero; non viene simulata la rottura dell'interfaccia. */
+  initialReleaseDistanceMm?: number;
+  clearanceMm?: number;
+  sampleStepMm?: number;
+  maxSamples?: number;
+  /** Budget delle query OBB-triangolo del supporto contro il BVH ostacoli. */
+  maxTriangleChecks?: number;
+}
+
+export type MeshSupportExtractionResult =
+  | { status: 'invalid'; reason: string }
+  | { status: 'blocked'; atMm: number; obstacleIndex: number; supportTriangleIndex: number; testedTriangleChecks: number }
+  | { status: 'not-verified'; reason: string; testedTriangleChecks: number }
+  | { status: 'path-clear'; samples: number; testedTriangleChecks: number; note: string };
+
 export interface MeshToolAccessInput extends Omit<ToolAccessInput, 'obstacles'> {
   /** Mesh reali delle parti che possono ostacolare l'utensile. */
   obstacles: TriangleMesh[];
@@ -367,6 +390,137 @@ function bvhCollision(node:BvhNode|null,center:Vec3,axes:[Vec3,Vec3,Vec3],half:V
   }
   const left=bvhCollision(node.left??null,center,axes,half,pad);
   return left>=0 ? left : bvhCollision(node.right??null,center,axes,half,pad);
+}
+
+function supportTriangleObb(
+  triangle: Triangle,
+  shift: Vec3,
+): { center: Vec3; axes: [Vec3, Vec3, Vec3]; half: Vec3 } | null {
+  const translate = (p: Vec3): Vec3 => [p[0] + shift[0], p[1] + shift[1], p[2] + shift[2]];
+  const points = [translate(triangle.a), translate(triangle.b), translate(triangle.c)];
+  const edge = sub(points[1], points[0]);
+  const edgeLength = norm(edge);
+  const normalRaw = cross3(edge, sub(points[2], points[0]));
+  const normalLength = norm(normalRaw);
+  if (edgeLength < 1e-10 || normalLength < 1e-10) return null;
+  const x: Vec3 = [edge[0] / edgeLength, edge[1] / edgeLength, edge[2] / edgeLength];
+  const z: Vec3 = [normalRaw[0] / normalLength, normalRaw[1] / normalLength, normalRaw[2] / normalLength];
+  const yRaw = cross3(z, x);
+  const yLength = norm(yRaw);
+  if (yLength < 1e-10) return null;
+  const y: Vec3 = [yRaw[0] / yLength, yRaw[1] / yLength, yRaw[2] / yLength];
+  const axes: [Vec3, Vec3, Vec3] = [x, y, z];
+  const origin: Vec3 = [
+    (points[0][0] + points[1][0] + points[2][0]) / 3,
+    (points[0][1] + points[1][1] + points[2][1]) / 3,
+    (points[0][2] + points[1][2] + points[2][2]) / 3,
+  ];
+  const projections = points.map((point) => {
+    const delta = sub(point, origin);
+    return axes.map((axis) => dot(delta, axis));
+  });
+  const min = [0, 1, 2].map((axis) => Math.min(...projections.map((p) => p[axis])));
+  const max = [0, 1, 2].map((axis) => Math.max(...projections.map((p) => p[axis])));
+  const middle = min.map((value, axis) => (value + max[axis]) / 2);
+  const center: Vec3 = [
+    origin[0] + x[0] * middle[0] + y[0] * middle[1] + z[0] * middle[2],
+    origin[1] + x[1] * middle[0] + y[1] * middle[1] + z[1] * middle[2],
+    origin[2] + x[2] * middle[0] + y[2] * middle[1] + z[2] * middle[2],
+  ];
+  const half: Vec3 = [
+    (max[0] - min[0]) / 2,
+    (max[1] - min[1]) / 2,
+    (max[2] - min[2]) / 2,
+  ];
+  return { center, axes, half };
+}
+
+/**
+ * Controlla la sola traslazione rigida di un supporto mesh già staccato.
+ * Ogni triangolo del supporto è racchiuso in un OBB e confrontato con il BVH
+ * delle mesh ostacolo: è conservativo (può segnalare falsi blocchi), non può
+ * certificare presa, rotazione, flessione o distacco dell'interfaccia.
+ */
+export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): MeshSupportExtractionResult {
+  if (!input || !input.support || !Array.isArray(input.obstacles)) {
+    return { status: 'invalid', reason: 'Mesh del supporto o lista ostacoli non valide' };
+  }
+  if (!validVec3(input.approach)) return { status: 'invalid', reason: 'Direzione di estrazione non valida' };
+  const directionLength = norm(input.approach);
+  if (!Number.isFinite(directionLength) || Math.abs(directionLength - 1) > 1e-3) {
+    return { status: 'invalid', reason: 'La direzione di estrazione deve essere unitaria' };
+  }
+  if (!finitePositive(input.extractionDistanceMm)) {
+    return { status: 'invalid', reason: 'Distanza di estrazione non valida' };
+  }
+  const initialRelease = input.initialReleaseDistanceMm ?? 0;
+  const step = input.sampleStepMm ?? 1;
+  const clearance = input.clearanceMm ?? 0.3;
+  const maxSamples = input.maxSamples ?? 512;
+  const maxTriangleChecks = input.maxTriangleChecks ?? 200000;
+  if (!Number.isFinite(initialRelease) || initialRelease < 0 ||
+      !finitePositive(step) || !Number.isFinite(clearance) || clearance < 0 ||
+      !Number.isInteger(maxSamples) || maxSamples < 2 ||
+      !Number.isInteger(maxTriangleChecks) || maxTriangleChecks < 1) {
+    return { status: 'invalid', reason: 'Distanza iniziale, passo, gioco o budget non validi' };
+  }
+
+  const supportTriangles = meshTriangles([input.support]);
+  const obstacleTriangles = meshTriangles(input.obstacles);
+  if (!supportTriangles?.length || !obstacleTriangles) {
+    return { status: 'invalid', reason: 'Mesh del supporto o degli ostacoli malformate o vuote' };
+  }
+  const bvh = buildBvh(obstacleTriangles);
+  const samples = Math.ceil(input.extractionDistanceMm / step) + 1;
+  if (!Number.isFinite(samples) || samples > maxSamples) {
+    return { status: 'not-verified', reason: 'Budget di campionamento insufficiente per l’estrazione mesh', testedTriangleChecks: 0 };
+  }
+
+  const sweptClearance = clearance + step / 2;
+  let testedTriangleChecks = 0;
+  for (let sample = 0; sample < samples; sample++) {
+    const distance = initialRelease + Math.min(sample * step, input.extractionDistanceMm);
+    const shift: Vec3 = [
+      -input.approach[0] * distance,
+      -input.approach[1] * distance,
+      -input.approach[2] * distance,
+    ];
+    for (let supportIndex = 0; supportIndex < supportTriangles.length; supportIndex++) {
+      if (++testedTriangleChecks > maxTriangleChecks) {
+        return {
+          status: 'not-verified',
+          reason: 'Budget di collisioni triangolo/BVH insufficiente: estrazione non verificata',
+          testedTriangleChecks: testedTriangleChecks - 1,
+        };
+      }
+      const obb = supportTriangleObb(supportTriangles[supportIndex], shift);
+      if (!obb) {
+        return {
+          status: 'invalid',
+          reason: 'Il supporto contiene triangoli degeneri non verificabili',
+        };
+      }
+      const obstacleIndex = bvhCollision(bvh, obb.center, obb.axes, obb.half, sweptClearance);
+      if (obstacleIndex >= 0) {
+        return {
+          status: 'blocked',
+          atMm: distance,
+          obstacleIndex,
+          supportTriangleIndex: supportIndex,
+          testedTriangleChecks,
+        };
+      }
+    }
+  }
+
+  return {
+    status: 'path-clear',
+    samples,
+    testedTriangleChecks,
+    note: initialRelease > 0
+      ? 'Solo traslazione rigida mesh verificata dopo il distacco iniziale assunto. Presa, rotazione, flessione e forza non sono verificate.'
+      : 'Solo traslazione rigida mesh verificata. Il supporto è assunto già staccato; presa, rotazione, flessione e distacco iniziale non sono verificati.',
+  };
 }
 
 /**
