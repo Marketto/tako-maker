@@ -70,7 +70,7 @@ describe('G-code support path adapter', () => {
       ';TYPE:Support material',
       'G1 X0 Y0 Z1',
       'G1 X10 E1',
-    ].join('\\n'));
+    ].join('\n'));
     expect(result.paths).toHaveLength(1);
     expect(result.paths[0].points).toEqual([[0, 0, 1], [10, 0, 1]]);
   });
