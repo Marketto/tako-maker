@@ -1,3 +1,5 @@
+import { strFromU8, unzipSync } from 'fflate';
+
 export interface SlicerObjectSupportStatistics {
   name: string;
   instance: number;
@@ -134,4 +136,25 @@ export function parseSlicerStatistics(input: string | unknown): SlicerStatistics
     objects,
     warnings,
   };
+}
+
+
+export interface EmbeddedSlicerStatistics {
+  path: string;
+  statistics: SlicerStatisticsResult;
+}
+
+/** Estrae i rapporti statistics.json incorporati nei 3MF sliced OrcaSlicer-compatibili. */
+export function parseEmbeddedSlicerStatistics(zipBytes: Uint8Array): EmbeddedSlicerStatistics[] {
+  try {
+    const files = unzipSync(zipBytes);
+    return Object.entries(files)
+      .filter(([path]) => /^Metadata\/plate_\d+\.statistics\.json$/i.test(path))
+      .map(([path, bytes]) => ({
+        path,
+        statistics: parseSlicerStatistics(strFromU8(bytes)),
+      }));
+  } catch {
+    return [];
+  }
 }
