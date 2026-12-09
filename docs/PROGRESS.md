@@ -310,3 +310,10 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Il pannello post-slicing traduce ora i codici di warning del parser in messaggi leggibili: marcatori assenti, estrusione volumetrica, firmware retract, frame macchina/offset non supportati, archi/spline non ricostruiti e fattore M221 non valido.
 - Le stringhe sono registrate tramite chiamate `t()` statiche, incluse nel catalogo sorgente e nel fallback inglese; le altre lingue usano il fallback senza mostrare codici tecnici grezzi.
 - CI workflow `48356023004` sul commit `07ca8f5` **verde**: 397/397 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Rimozione supporti: ostacoli obbligatori per una verifica positiva (09/12)
+
+- `checkSupportArtifactExtraction()` e `checkSupportArtifactRemovalCandidate()` ora restituiscono `not-verified` se la geometria degli ostacoli/modello manca o è una lista vuota. Non viene più possibile ottenere un esito `path-clear`/`candidate` soltanto perché non è stata fornita alcuna mesh ambiente.
+- Gli input runtime con lista ostacoli mancante vengono gestiti senza eccezioni. I test usano un ostacolo di fixture lontano per rappresentare un ambiente noto ma libero.
+- CI workflow `48356677518` sul commit `7a47717` **verde**: 398/398 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
