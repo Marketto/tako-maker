@@ -4,17 +4,13 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
-- **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato attuale e limiti tecnici sono dettagliati nelle sezioni [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12). I punti ancora aperti sono integrazione nel flusso di analisi, presa/estrazione fisica e fixture post-slicing reali. 
-  - Non considerare un supporto estraibile solo perché un raggio geometrico trova un'apertura: deve poter passare una pinza a becco.
-  - Modellare l'utensile come volume con profilo configurabile: spessore/larghezza dei becchi, apertura utile, larghezza del collo e lunghezza raggiungibile.
-  - Verificare in sequenza ingresso, orientamento, apertura/chiusura dei becchi, presa sul supporto e traiettoria di estrazione, controllando le collisioni lungo tutto il movimento. È stato aggiunto `checkNeedleNoseGripFit` per il solo filtro dimensionale diametro/apertura; va collegato a misure reali del supporto e non equivale a una presa verificata.
-  - La verifica deve distinguere almeno: estraibile con pinza, accesso insufficiente/manovra impossibile, non estraibile e non verificato per limite di calcolo. Non dichiarare «estraibile» se è stata verificata soltanto la raggiungibilità.
-  - [x] Il profilo standard è prudenziale e ora modificabile dall'utente in Impostazioni; il valore generico resta solo un fallback. Le dimensioni configurate vengono passate al pre-screen di accesso. Non assumere che tutte le pinze a becco abbiano le stesse dimensioni.
-  - Aggiungere casi sintetici con apertura inferiore, laterale e diagonale: una via d'uscita stretta per un raggio può comunque essere troppo piccola per la pinza; una cavità chiusa deve restare non estraibile.
-  - Testare anche supporti in posizioni diverse dentro lo stesso guscio e impedire che il supporto stesso ostruisca l'inserimento dei becchi.
-  - Mantenere separati i controlli di accessibilità, manovrabilità e traiettoria di estrazione; non usare un singolo campionamento di raggi come prova fisica.
-  - Misurare il costo computazionale e mantenere il controllo entro il budget dell'analisi sul telefono; se il budget scade, mostrare «non verificato», non un esito positivo.
-  - **Stato CI (09/12):** workflow #48272304202 sul commit `1dd7c29`: 350/350 test superati (40 file), build connettore, typecheck e build principale superati. Aggiunto `checkNeedleNoseGripFit` con test per diametro del supporto, apertura massima e apertura minima: è soltanto un filtro dimensionale, non una prova di contatto o tenuta. Il BVH/SAT continua a controllare i due becchi e il collo durante l'inserimento rettilineo; manovra e traiettoria mesh di estrazione restano da implementare. Il profilo pinza è indicativo; ora è configurabile dall'utente in Impostazioni, ma va ancora calibrato con un utensile reale. Vedi [PROGRESS.md](PROGRESS.md).
+- **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato e limiti dettagliati in [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12).
+  - [x] Verifica dell'accesso rettilineo con due becchi, collo, collisioni mesh e roll alternativi; avvisi distinti tra ostacolo del profilo provato e accesso non verificato.
+  - [x] Profilo pinza a becco configurabile in Impostazioni con dimensioni reali; profilo generico solo come fallback. Le modifiche salvate aggiornano le analisi dei progetti aperti.
+  - [x] Pre-screen di estrazione mesh già staccata e candidato di rimozione che combina accesso, punto/diametro grip misurati, orientamento rispetto all'asse locale e traslazione; geometria ostacolo mancante restituisce `not-verified`.
+  - [ ] Integrare artefatti post-slicing identificabili nel flusso di analisi. Servono fixture reali di più slicer; gli oggetti sconosciuti non vanno classificati per euristica.
+  - [ ] Simulare chiusura/contatto dei becchi, forza/attrito, distacco iniziale e manovre/rotazioni durante l'estrazione. Il risultato `candidate` resta un pre-screen geometrico, non una certificazione di rimovibilità.
+  - [ ] Calibrare e validare il profilo con una pinza reale; misurare prestazioni su modelli densi e telefono.
 - **Takotta e icone (08/12):** su un telefono vero controllare che Takotta segua il dito con lo sguardo, che trascinando sopra arrivino la carezza (occhi a cuore, bolle) e tenendo premuto l'abbraccio, senza far scorrere la pagina; che dopo 2 minuti fermi si addormenti e si svegli al tocco. Installare l'app e controllare la nuova icona su Android (anche rotonda) e iPhone, e la favicon nella scheda del browser.
 
 - **Movimenti, animazioni e colori (08/12):**
