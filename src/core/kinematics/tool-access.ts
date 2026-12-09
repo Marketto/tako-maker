@@ -128,7 +128,7 @@ function obbIntersectsAabb(center: Vec3, axes: [Vec3,Vec3,Vec3], half: Vec3, box
 export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult {
   const {tool}=input;
   const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.neckLengthMm,tool.insertionLengthMm];
-  if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0)
+  if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0 || tool.insertionLengthMm > tool.jawLengthMm + tool.neckLengthMm)
     return {status:'invalid',reason:'Dimensioni utensile non valide'};
   if(!validVec3(input.target)) return {status:'invalid',reason:'Punto bersaglio non valido'};
   if(!Array.isArray(input.obstacles) || !input.obstacles.every(validBox)) return {status:'invalid',reason:'AABB ostacolo non valido'};
