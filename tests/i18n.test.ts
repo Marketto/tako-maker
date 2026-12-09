@@ -45,6 +45,8 @@ describe('traduzioni', () => {
         "versione {version}",
         "Volume supporti: {volume} mm³ · peso: {weight} g",
         "Queste sono quantità aggregate: non indicano posizione, forma o traiettoria di estrazione dei supporti.",
+        "Statistiche incorporate nel 3MF",
+        "Questo 3MF non contiene rapporti statistiche riconosciuti. Puoi esportare anche il file statistics.json dallo slicer.",
         "{total} mesh · {supports} supporti · {interfaces} interfacce · {unknown} non classificati",
         "Puoi classificare manualmente gli oggetti senza metadati. Non vengono usate euristiche e la scelta vale solo per questa analisi.",
         "Ruolo per {id}",
