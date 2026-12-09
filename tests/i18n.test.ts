@@ -51,6 +51,7 @@ describe('traduzioni', () => {
         "Inserisci le misure della tua pinza. Se non le configuri, viene usato un profilo generico indicativo.",
         "Il controllo verifica gli ingombri geometrici, non la forza di serraggio, l’attrito o la tenuta della presa.",
         "Ripristina profilo generico",
+        "Salva profilo pinza",
         "Il G-code non contiene marcatori di tipo o funzione.",
         "Nessun marcatore identifica esplicitamente supporti o interfacce.",
         "Sono presenti marcatori supporto, ma non percorsi di estrusione riconosciuti.",
