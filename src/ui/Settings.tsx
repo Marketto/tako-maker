@@ -84,6 +84,8 @@ function NeedleNoseSettings() {
   const { setup } = useStore();
   if (!setup) return null;
   const profile = setup.needleNoseTool ?? DEFAULT_NEEDLE_NOSE_TOOL;
+  const [draft, setDraft] = useState<NeedleNoseProfile>(profile);
+  useEffect(() => setDraft(profile), [setup.needleNoseTool]);
   const fields: { key: keyof NeedleNoseProfile; label: string }[] = [
     { key: 'jawWidthMm', label: t('Larghezza ganasce (mm)') },
     { key: 'jawThicknessMm', label: t('Spessore ganasce (mm)') },
@@ -96,7 +98,7 @@ function NeedleNoseSettings() {
   ];
   const update = (key: keyof NeedleNoseProfile, value: number) => {
     if (!Number.isFinite(value) || value <= 0) return;
-    store.setSetup({ ...setup, needleNoseTool: { ...profile, [key]: value } });
+    setDraft((current) => ({ ...current, [key]: value }));
   };
   return (
     <section>
@@ -118,15 +120,23 @@ function NeedleNoseSettings() {
                 min="0.1"
                 max="1000"
                 step="0.1"
-                value={profile[key]}
+                value={draft[key]}
                 onChange={(event) => update(key, Number(event.currentTarget.value))}
               />
             </label>
           ))}
         </div>
-        <SeaButton variant="secondary" onClick={() => store.setSetup({ ...setup, needleNoseTool: undefined })}>
-          {t('Ripristina profilo generico')}
-        </SeaButton>
+        <div className="row gap wrap">
+          <SeaButton onClick={() => store.setSetup({ ...setup, needleNoseTool: { ...draft } })}>
+            {t('Salva profilo pinza')}
+          </SeaButton>
+          <SeaButton variant="secondary" onClick={() => {
+            setDraft(DEFAULT_NEEDLE_NOSE_TOOL);
+            store.setSetup({ ...setup, needleNoseTool: undefined });
+          }}>
+            {t('Ripristina profilo generico')}
+          </SeaButton>
+        </div>
       </details>
     </section>
   );
