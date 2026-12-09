@@ -19,8 +19,8 @@ export const TRAPPED = {
   minArea: 15,
   /** Punti di prova al massimo per tutto il modello. */
   maxSamples: 600,
-  /** Distanza sotto la sporgenza da cui partono i raggi (mm). */
-  below: 0.6,
+  /** Distanza sotto la sporgenza da cui partono i raggi (mm). Deve superare le tolleranze delle facce triangolate, restando nel varco minimo verificato da minGap. */
+  below: 1.5,
   /** Sotto questa luce libera (mm) non si mettono supporti: giochi dei giunti, fori dei perni. */
   minGap: 2,
   /** Lato delle celle della griglia di accelerazione (mm). */
