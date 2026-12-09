@@ -43,6 +43,18 @@ describe('accesso pinza a becco (pre-screening AABB)', () => {
     expect(r.status).toBe('blocked');
   });
 
+  it('non dichiara libero un inserimento che supera il budget', () => {
+    const r = checkNeedleNoseAccess({ target: [0,0,0], approach: [0,0,1], tool,
+      obstacles: [], sampleStepMm: 0.1, maxSamples: 10 });
+    expect(r.status).toBe('not-verified');
+  });
+
+  it('rifiuta ostacoli e vettori malformati senza lanciare eccezioni', () => {
+    expect(checkNeedleNoseAccess({ target: [0,0] as never, approach: [0,0,1], tool, obstacles: [] }).status).toBe('invalid');
+    expect(checkNeedleNoseAccess({ target: [0,0,0], approach: [0,0,1], tool, obstacles: null as never }).status).toBe('invalid');
+    expect(checkSupportExtraction({ support: { min: [0,0,0], max: [1,1,1] }, approach: [0,0,1], extractionDistanceMm: 5, obstacles: null as never }).status).toBe('invalid');
+  });
+
   it('rifiuta una direzione non unitaria e dimensioni non valide', () => {
     expect(checkNeedleNoseAccess({
       target: [0,0,0], approach: [0,0,2], tool, obstacles: [],
