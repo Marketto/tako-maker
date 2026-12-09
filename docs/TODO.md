@@ -78,7 +78,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ### Compatibilità multi-slicer per l'analisi dei supporti (09/12)
 
-- [ ] Mantenere il core indipendente dal produttore: contratto interno neutrale per mesh/percorsi, coordinate, unità, ruolo, provenienza e incertezza.
+- [x] Definire il primo contratto core indipendente dal produttore (`src/core/geometry/support-artifact.ts`): mesh, coordinate, unità, ruolo, provenienza e misure di presa opzionali, con validazione e test. Restano da estendere il contratto a percorsi/estrusioni e a metadati di incertezza.
 - [ ] Implementare import 3MF post-slicing che preservi mesh distinte, relazioni, istanze e trasformazioni; non classificare una mesh come supporto se il file non lo dichiara o se la semantica non è verificata.
 - [ ] Valutare G-code come sorgente alternativa: parser dei movimenti/estrusioni separato dagli adapter che interpretano commenti e feature specifici dello slicer. La ricostruzione dei percorsi non deve essere spacciata per una mesh precisa.
 - [ ] Adapter verificati e fixture reali per Anycubic Slicer Next (primo caso di prova), Bambu Studio/OrcaSlicer, PrusaSlicer e altri slicer richiesti. Il test Anycubic non deve creare una dipendenza del prodotto da Anycubic.
