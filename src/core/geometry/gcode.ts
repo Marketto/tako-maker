@@ -7,7 +7,7 @@ export interface GcodeSupportPath {
   role: GcodeSupportRole;
   points: Vec3[];
   /** Filament length extruded along this centerline, not deposited volume. */
-  filamentExtrusionMm: number;
+  filamentExtrusionMm: number | null;
   lineStart: number;
   lineEnd: number;
   tool: number;
@@ -71,6 +71,7 @@ export function parseGcodeSupportPaths(
   let absolutePosition = true;
   let absoluteExtrusion = true;
   let unitScale = 1;
+  let volumetricExtrusion = false;
   let nextId = 1;
   let active: GcodeSupportPath | null = null;
   let supportMarkers = 0;
@@ -115,14 +116,15 @@ export function parseGcodeSupportPaths(
     if (active && active.role === role && active.tool === tool &&
         samePoint(active.points[active.points.length - 1], start)) {
       active.points.push(end);
-      active.filamentExtrusionMm += extrusionDelta;
+      if (volumetricExtrusion || active.filamentExtrusionMm === null) active.filamentExtrusionMm = null;
+      else active.filamentExtrusionMm += extrusionDelta;
       active.lineEnd = lineNumber;
     } else {
       active = {
         id: 'gcode-support-' + nextId++,
         role,
         points: [start, end],
-        filamentExtrusionMm: extrusionDelta,
+        filamentExtrusionMm: volumetricExtrusion ? null : extrusionDelta,
         lineStart: lineNumber,
         lineEnd: lineNumber,
         tool,
@@ -182,6 +184,16 @@ export function parseGcodeSupportPaths(
         continue;
       case 'M83':
         absoluteExtrusion = false;
+        breakPath();
+        continue;
+      case 'M200':
+        volumetricExtrusion = words.D === undefined || words.D > 0;
+        if (volumetricExtrusion) warnings.add('volumetric-extrusion-not-converted');
+        breakPath();
+        continue;
+      case 'G10':
+      case 'G11':
+        warnings.add('firmware-retract-not-tracked');
         breakPath();
         continue;
       case 'G92': {
