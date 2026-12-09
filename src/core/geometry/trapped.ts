@@ -27,7 +27,7 @@ export const TRAPPED = {
   cell: 3,
 };
 
-// 33 direzioni: 16 orizzontali, 16 inclinate verso il basso e il basso.
+// 49 direzioni: 16 orizzontali, 16 a 35,3°, 16 a 15° e il basso.
 // I componenti quasi nulli vengono azzerati: i cardinali devono restare esattamente
 // cardinali, altrimenti il DDA può attraversare celle laterali per errore numerico.
 // La griglia angolare più fitta riduce i falsi positivi vicino ad aperture strette.
@@ -38,11 +38,24 @@ const DIRS: [number, number, number][] = (() => {
     const a = (k * Math.PI) / 8;
     out.push([clean(Math.cos(a)), clean(Math.sin(a)), 0]);
   }
+  // Raggi a 35,3° sotto l'orizzontale (anello già presente).
   for (let k = 0; k < 16; k++) {
     const a = (k * Math.PI) / 8;
     const x = Math.cos(a), y = Math.sin(a);
     const len = Math.hypot(x, y, 1);
     out.push([clean(x / len), clean(y / len), clean(-1 / len)]);
+  }
+  // Un anello più radente (15°) intercetta aperture che arrivano fino a uno spigolo:
+  // una traiettoria più inclinata potrebbe raggiungere il piatto prima di uscire lateralmente.
+  const elevation = (15 * Math.PI) / 180;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    const horizontal = Math.cos(elevation);
+    out.push([
+      clean(Math.cos(a) * horizontal),
+      clean(Math.sin(a) * horizontal),
+      clean(-Math.sin(elevation)),
+    ]);
   }
   out.push([0, 0, -1]);
   return out;
