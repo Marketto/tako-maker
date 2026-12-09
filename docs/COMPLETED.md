@@ -43,3 +43,13 @@ Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.
   - I generatori delle forme sono in `tools/mockup/` e sono portati in TypeScript in `src/ui/sea/shapes.ts`.
   - Lo stile vale dentro ogni elemento con la classe `sea` e si ferma con «riduci movimento».
 - **8/11 – Connettore Cloudflare attivo.** Si ripubblica da solo a ogni push su `main` ([CONNETTORE.md](CONNETTORE.md)).
+
+
+## 09/12 – Sottoattività meccaniche e analisi supporti (PR #76)
+
+- Profilo pinza a becco centralizzato con fallback generico e dimensioni configurabili dall'utente in Impostazioni; propagazione al pre-screen di supporti e aggiornamento delle sessioni aperte al salvataggio.
+- Orientamento roll della pinza derivato dall'asse longitudinale del supporto quando disponibile; input paralleli all'avvicinamento restano `not-verified`.
+- Pre-screen di estrazione supporto che rifiuta l'assenza di mesh ostacolo; input runtime malformati non generano eccezioni.
+- Parser G-code con modalità volumetrica, firmware retract, frame/offset non supportati, spline/archi e override M221 gestiti in modo conservativo; warning tradotti nell'interfaccia.
+- Diagnostica post-slicing 3MF/G-code in PrintPanel, con ruoli espliciti, mesh sconosciute non inferite e limiti dichiarati.
+- CI verificata sul commit `8b598ba`: 401/401 test in 44 file, build connettore MCP, build principale e fallback 404 superati. La PR #76 resta draft e non è stata unita.
