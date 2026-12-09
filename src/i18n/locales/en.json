@@ -627,7 +627,6 @@
  "Quanto deve sporgere il pulsante \"{name}\"?": "How far should the button \"{name}\" stick out?",
  "Quanto devono sporgere i pulsanti ({names})?": "How far should the buttons ({names}) stick out?",
  "quasi a filo, elegante": "almost flush, elegant",
- "Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.": "This diagnostic does not yet verify grip, force, or support removability.",
  "Questa diagnostica non esegue ancora il test di accesso e rimozione: servono geometria ostacolo e dati di presa attendibili.": "This diagnostic does not yet run the access and removal test: obstacle geometry and reliable grip data are required.",
  "Queste parti si impugnano: {names}. Vuoi che siano ergonomiche?": "These parts are held in the hand: {names}. Do you want them to be ergonomic?",
  "Queste parti si uniscono con agganci disegnati, senza i giochi calibrati: {pairs}. Se una parte deve girare o scattare in posizione, chiedi all'assistente un giunto (perno rotante a scatto, scatti): il gioco lo calcola l'app. Gli altri agganci provali con i campioni di prova prima di stampare tutto.": "These parts are joined by hand-drawn couplings, without calibrated clearances: {pairs}. If a part has to turn or click into position, ask the assistant for a joint (snap-fit rotating pin, detents): the app calculates the clearance. Test the other couplings with the test pieces before printing everything.",
