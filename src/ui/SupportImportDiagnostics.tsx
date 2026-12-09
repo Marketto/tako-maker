@@ -103,7 +103,7 @@ export function SupportImportDiagnostics() {
         {t('Importa 3MF, G-code o JSON statistiche dello slicer per verificare quali dati sui supporti sono disponibili.')}
       </p>
       <label className="small">
-        {t('File 3MF o G-code')}
+        {t('File 3MF, G-code o JSON statistiche')}
         <input
           type="file"
           accept=".3mf,.gcode,.gco,.g,.json"
