@@ -23,23 +23,31 @@ Migliorare in modo generale il sistema di progettazione, non creare una correzio
 
 ## Stato della PR al momento dell'aggiornamento
 
-La PR è aperta, draft, base `main`. Head SHA verificato prima degli ultimi due commit: `246ca4699a7a910ba3b5cd17b815e629f2f403b7`. Non usare questo SHA come head corrente: i commit successivi sono:
-- `9aab0454f3b0fe8d4416e2cbdcdf30ca4a37aa31`: correzione DDA in `src/core/geometry/trapped.ts`;
-- `6f56889259551356c0553c83da261476d2bbfc7b`: aggiornamento catalogo `src/i18n/source.json`.
+La PR è aperta, draft, base `main`. Head iniziale delle correzioni: `246ca4699a7a910ba3b5cd17b815e629f2f403b7`. Commit successivi rilevanti:
+- `9aab045`: attraversamento DDA su spigoli/vertici;
+- `6f56889`: primo aggiornamento i18n, non corretto;
+- `026d465`: ripristino delle frasi originali;
+- `a21bc1c`: ripristino catalogo, ancora con una chiave obsoleta;
+- `e18e23e`: dettaglio tradotto ripristinato;
+- `47f4f8e`: test che verifica la presenza della pinza nel prompt AI;
+- `6622c9b`: origine dei raggi portata da 0,6 a 1,5 mm;
+- `3266b79`: diagnostica del controllo i18n;
+- `19b24a4`: rimozione della chiave i18n obsoleta;
+- `6ce8139`: aggiunto anello di raggi a 15° sotto l'orizzontale.
 
-**Head corrente verificato dopo i commit: `b643c9b0d182d7efd820db823ec5352c54cff9b7`. La ricerca di workflow associati a questo SHA sia per `pull_request` sia per `push` ha restituito zero run: al momento non c'è una nuova CI osservabile per questi commit.** L'ultimo run disponibile prima di essi è #48263669725, fallito nel job #148163548136: 338 test passati e 3 falliti su 341.
+Head verificato dopo l'ultimo intervento: `6ce81397569294ed4721b5a12afe43225a47a50a`. La CI del commit `3266b79` ha eseguito 341 test: 339 passati e 2 falliti (catalogo con una chiave obsoleta e apertura sullo spigolo). La chiave obsoleta è stata rimossa nel commit `19b24a4`; l'apertura sullo spigolo è affrontata nel commit `6ce8139`, ancora da verificare. Non dichiarare verdi i test prima del workflow sul nuovo head.
 
-### Diagnosi del run #48263669725
+### Diagnosi dei workflow recenti
 
-1. `tests/i18n.test.ts`: `node tools/i18n/extract.mjs --check` fallisce perché `src/i18n/source.json` non è aggiornato. Lo script legge tutte le chiamate `t()` e `msg()` nei file TS/TSX, ordina con `localeCompare(..., 'it')` e serializza `JSON.stringify(sorted, null, 1) + '\\n'`. È stata aggiornata la lista rimuovendo quattro vecchie frasi e aggiungendone cinque nuove, ma il controllo va ancora eseguito dalla CI; non dichiarare risolto prima del risultato.
-2. `tests/trapped.test.ts`: fallisce il caso `housing('side')` (cavità aperta lateralmente).
-3. `tests/trapped.test.ts`: fallisce il caso `housing('corner')` (apertura sullo spigolo).
+1. `tests/i18n.test.ts`: il workflow #48266519953 ha mostrato una sola chiave obsoleta: `Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.`. Rimossa in `19b24a4`. Lo script di estrazione ora segnala separatamente chiavi mancanti e obsolete.
+2. `tests/trapped.test.ts`: con `below=1.5` il caso `housing('side')` passa; prima falliva perché l'origine del raggio era troppo vicina alla superficie triangolata.
+3. `tests/trapped.test.ts`: `housing('corner')` resta fallito con `below=1.5`; il risultato segnalava entrambi i blocchi `guscio` e `ruota`. Il commit `6ce8139` aggiunge direzioni a 15° sotto l'orizzontale, perché l'anello a 35,3° poteva raggiungere il piatto prima di uscire dall'apertura sullo spigolo.
 
 ### Correzione DDA appena committata — da verificare
 
 Nel metodo `cast()` di `src/core/geometry/trapped.ts`, il vecchio attraversamento Amanatides–Woo sceglieva un solo asse alla volta anche quando due o tre valori `tMax` coincidevano. Sui bordi/vertici della griglia questo poteva visitare celle che il raggio tocca solo in un punto/una linea e trattare triangoli tangenti come ostacoli, generando falsi positivi sulle aperture laterali/diagonali.
 
-Il commit `9aab045` avanza ora tutti gli assi il cui `tMax` coincide con il minimo entro una tolleranza relativa `1e-10 * max(1, abs(exitT))`. È un'ipotesi tecnica motivata dal codice e dai casi falliti, **non ancora convalidata dalla CI**. Se i test restano rossi, non allargare le tolleranze alla cieca e non indebolire i test: aggiungere test unitari del traversal con raggi su faccia, spigolo e vertice; verificare anche raggi quasi paralleli e celle di bordo.
+Il commit `9aab045` avanza ora tutti gli assi il cui `tMax` coincide con il minimo entro una tolleranza relativa `1e-10 * max(1, abs(exitT))`. È un'ipotesi tecnica motivata dal codice e dai casi falliti, **non sufficiente da sola**: il test laterale ha poi richiesto anche l'offset di 1,5 mm e il test sullo spigolo richiede un raggio più radente. Se i test restano rossi, non allargare le tolleranze alla cieca e non indebolire i test: aggiungere test unitari del traversal con raggi su faccia, spigolo e vertice; verificare anche raggi quasi paralleli e celle di bordo.
 
 ### Catalogo i18n
 
@@ -48,7 +56,7 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 ## Architettura e limiti attuali
 
 - `src/core/geometry/trapped.ts`: costruisce una griglia spaziale di triangoli e lancia raggi da punti sotto le sporgenze. `TRAPPED` definisce `minArea=15`, `maxSamples=600`, `below=0.6`, `minGap=2`, `cell=3`.
-- Le direzioni correnti sono 33 (16 orizzontali, 16 inclinate verso il basso, una verso il basso). Non sono una prova fisica di estrazione.
+- Le direzioni correnti sono 49 (16 orizzontali, 16 a 35,3°, 16 a 15° e una verso il basso). Non sono una prova fisica di estrazione.
 - `trappedSupports()` usa mesh triangolari e identifica aree potenzialmente chiuse; la funzione non simula pinze, presa o traiettoria.
 - `src/core/kinematics/tool-access.ts`: contiene `checkNeedleNoseAccess` con modello geometrico semplificato di due becchi, collo, apertura, orientamento, collisione AABB/SAT e campionamento; esiti non verificati quando il budget è insufficiente.
 - Nello stesso modulo `checkSupportExtraction` esegue un pre-screening della traiettoria traslazionale AABB. `path-clear` significa soltanto percorso AABB libero, non collisione mesh, presa effettiva o estrazione fisica.
@@ -60,9 +68,9 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 
 1. Recuperare PR #76, head SHA attuale e ultimo workflow `pull_request`; leggere job e log completi. Il run #48263669725 è precedente ai commit DDA/i18n e non è prova dello stato attuale.
 2. Se CI verde, esaminare build e typecheck e poi integrare i controlli pinza nel flusso di analisi in modo conservativo.
-3. Se CI rosso:
-   - per i18n, eseguire/replicare esattamente `tools/i18n/extract.mjs`;
-   - per cavità, diagnosticare il traversal con casi minimi e log dei raggi che dovrebbero uscire. Non trasformare il rilevatore in un falso positivo permissivo.
+3. Verificare il workflow sul nuovo head `6ce8139`. Se resta rosso:
+   - per i18n, usare il nuovo output diagnostico di `tools/i18n/extract.mjs` e allineare il catalogo esattamente;
+   - per `housing('corner')`, verificare se l'anello a 15° trova una via d'uscita. Se fallisce ancora, aggiungere diagnostica per direzione/triangolo colpito e analizzare la geometria booleana, senza allargare tolleranze alla cieca.
 4. Passare dal pre-screening AABB a collisioni su mesh reali: recuperare mesh, trasformazioni e librerie già presenti nel progetto; non inventare API Manifold. Mantenere stati distinti `clear`, `blocked`, `not-verified`.
 5. Verificare inserimento e orientamento dell'utensile, apertura/chiusura, possibilità di circondare il collo del supporto, presa e trazione lungo tutta la traiettoria. La pinza deve avere profilo configurabile e dimensioni prudenti.
 6. Integrare warning UI e regressioni sui modelli statici e su più meccanismi generici.
