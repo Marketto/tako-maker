@@ -3,7 +3,7 @@
    Da punti appena sotto ogni sporgenza si verificano linee di vista e corridoi di inserimento della pinza contro le mesh reali.
    Puro, su mesh di triangoli. */
 import type { RawMesh } from './evaluate';
-import { createMeshCollisionScene, type NeedleNoseTool } from '../kinematics/tool-access';
+import { createMeshCollisionScene, DEFAULT_NEEDLE_NOSE_TOOL, type NeedleNoseTool } from '../kinematics/tool-access';
 
 export interface TrappedSupport {
   /** Parti del blocco che ha la sporgenza. */
@@ -34,17 +34,8 @@ export const TRAPPED = {
   /** Due orientamenti distinti per la simmetria della pinza: 0° e 90°. */
   toolRollRadians: [0, Math.PI / 2],
   toolSampleStep: 2,
-  /** Profilo indicativo di pinza a becco: modificabile in base all'utensile reale. */
-  needleNose: {
-    jawWidthMm: 3,
-    jawThicknessMm: 1.5,
-    jawOpeningMm: 8,
-    neckWidthMm: 5,
-    neckThicknessMm: 3,
-    jawLengthMm: 18,
-    neckLengthMm: 20,
-    insertionLengthMm: 24,
-  } satisfies NeedleNoseTool,
+  /** Profilo generico usato solo se l'utente non ha configurato la propria pinza. */
+  needleNose: DEFAULT_NEEDLE_NOSE_TOOL,
 };
 
 // 49 direzioni: 16 orizzontali, 16 a 35,3°, 16 a 15° e il basso.
@@ -195,7 +186,7 @@ function cast(s: Soup, o: number[], d: number[], bedZ: number, dist?: { t: numbe
 }
 
 /** `blocks`: i blocchi stampati insieme, già nella posizione di stampa. `overhangDeg`: oltre questo angolo dalla verticale serve il supporto. */
-export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], bedZ: number, overhangDeg = 45): TrappedSupport[] {
+export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], bedZ: number, overhangDeg = 45, needleNose: NeedleNoseTool = TRAPPED.needleNose): TrappedSupport[] {
   if (!blocks.length) return [];
   const soup = buildSoup(blocks.map((b) => b.mesh));
   const limit = Math.cos((overhangDeg * Math.PI) / 180); // -nz oltre questo valore: serve il supporto
@@ -261,7 +252,7 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
             target: start,
             approach: [-d[0], -d[1], -d[2]] as [number, number, number],
             rollRadians,
-            tool: TRAPPED.needleNose,
+            tool: needleNose,
             clearanceMm: 0.3,
             sampleStepMm: TRAPPED.toolSampleStep,
             maxSamples: 128,
