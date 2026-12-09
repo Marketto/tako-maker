@@ -138,6 +138,46 @@ describe('G-code support path adapter', () => {
     expect(result.paths.map((path) => path.filamentExtrusionMm)).toEqual([1, 1, 2]);
   });
 
+  it('applies M221 flow overrides per tool to reported filament extrusion', () => {
+    const result = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G28',
+      'M221 S50',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z0',
+      'G1 X10 E2',
+      'M221 T1 S150',
+      'T1',
+      'G1 X20 E2',
+    ].join('\\n'));
+
+    expect(result.paths).toHaveLength(2);
+    expect(result.paths[0].filamentExtrusionMm).toBeCloseTo(1);
+    expect(result.paths[1].filamentExtrusionMm).toBeCloseTo(3);
+    expect(result.paths.map((path) => path.tool)).toEqual([0, 1]);
+    expect(result.complete).toBe(true);
+  });
+
+  it('does not trust invalid M221 flow factors', () => {
+    const result = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G28',
+      'M221 S1200',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z0',
+      'G1 X10 E1',
+    ].join('\\n'));
+
+    expect(result.paths).toHaveLength(1);
+    expect(result.paths[0].filamentExtrusionMm).toBeCloseTo(1);
+    expect(result.complete).toBe(false);
+    expect(result.warnings).toContain('flow-rate-not-tracked');
+  });
+
   it('keeps volumetric extrusion paths but does not misreport their E values as filament millimeters', () => {
     const result = parseGcodeSupportPaths([
       'G21',
