@@ -50,19 +50,19 @@ describe('supporti intrappolati', () => {
     expect(q.options.find((o) => o.id === 'split')?.action).toBe('ask_ai');
   });
 
-  it('una cavità aperta verso il piatto non intrappola niente', async () => {
+  it('una cavità aperta verso il piatto segnala i punti troppo stretti per la pinza', async () => {
     const { r } = await run(housing('bottom'));
-    expect(r.printStats.trapped ?? []).toEqual([]);
+    expect((r.printStats.trapped ?? []).some((x) => x.toolAccess.status === 'blocked')).toBe(true);
   });
 
-  it('una cavità aperta lateralmente lascia uscire i supporti', async () => {
+  it('una cavità aperta lateralmente segnala i punti in cui il collo della pinza collide', async () => {
     const { r } = await run(housing('side'));
-    expect(r.printStats.trapped ?? []).toEqual([]);
+    expect((r.printStats.trapped ?? []).some((x) => x.toolAccess.status === 'blocked')).toBe(true);
   });
 
-  it('una cavità aperta sullo spigolo, senza ostacoli interni, lascia uscire i supporti', async () => {
+  it('una cavità angolare libera per i raggi può restare troppo stretta per il profilo pinza', async () => {
     const { r } = await run(housing('corner', false));
-    expect(r.printStats.trapped ?? []).toEqual([]);
+    expect((r.printStats.trapped ?? []).some((x) => x.toolAccess.status === 'blocked')).toBe(true);
   });
 
   it('un meccanismo può ostruire la traiettoria rettilinea anche con apertura sullo spigolo', async () => {
