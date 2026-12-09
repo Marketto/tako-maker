@@ -70,10 +70,14 @@ export interface SupportArtifactExtractionInput extends Omit<MeshSupportExtracti
 export function checkSupportArtifactExtraction(
   input: SupportArtifactExtractionInput,
 ): MeshSupportExtractionResult {
-  if (!input || !input.support) {
+  if (!input) {
     return { status: 'not-verified', reason: 'Support artifact mancante', testedTriangleQueries: 0 };
   }
-  const validation = validateSupportArtifact(input.support);
+  const { support, ...options } = input;
+  if (!support) {
+    return { status: 'not-verified', reason: 'Support artifact mancante', testedTriangleQueries: 0 };
+  }
+  const validation = validateSupportArtifact(support);
   if (!validation.ok) {
     return {
       status: 'not-verified',
@@ -81,7 +85,7 @@ export function checkSupportArtifactExtraction(
       testedTriangleQueries: 0,
     };
   }
-  if (input.support.role !== 'support') {
+  if (support.role !== 'support') {
     return {
       status: 'not-verified',
       reason: 'Il ruolo dell’artefatto non è identificato come supporto rimovibile',
@@ -89,7 +93,7 @@ export function checkSupportArtifactExtraction(
     };
   }
 
-  const transformed = transformSupportArtifactToModel(input.support);
+  const transformed = transformSupportArtifactToModel(support);
   if (!transformed.ok) {
     return {
       status: 'not-verified',
@@ -98,7 +102,6 @@ export function checkSupportArtifactExtraction(
     };
   }
 
-  const { support: _support, ...options } = input;
   return checkMeshSupportExtraction({
     ...options,
     support: transformed.mesh,
