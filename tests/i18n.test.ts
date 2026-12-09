@@ -38,6 +38,8 @@ describe('traduzioni', () => {
         "Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.",
         "Analisi parziale: alcuni dati o comandi non sono supportati.",
         "Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.",
+        "{withGrip} supporti con punto e diametro di presa misurati · {withoutGrip} senza misure di presa",
+        "Questa diagnostica non esegue ancora il test di accesso e rimozione: servono geometria ostacolo e dati di presa attendibili.",
         "Larghezza ganasce (mm)",
         "Spessore ganasce (mm)",
         "Apertura massima ganasce (mm)",
