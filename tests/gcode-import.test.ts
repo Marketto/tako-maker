@@ -35,6 +35,7 @@ describe('G-code support path adapter', () => {
       lineStart: 10,
       lineEnd: 10,
     });
+    expect(result.coordinateFrame).toBe('machine');
     expect(result.complete).toBe(true);
     expect(result.warnings).toEqual([]);
     expect(result.source).toEqual({ format: 'gcode', slicer: 'fixture', version: '1' });
