@@ -146,10 +146,18 @@ function cast(s: Soup, o: number[], d: number[], bedZ: number, dist?: { t: numbe
       if (dist) dist.t = floorT;
       return -1;
     }
-    const k = tMax[0] < tMax[1] ? (tMax[0] < tMax[2] ? 0 : 2) : tMax[1] < tMax[2] ? 1 : 2;
-    cell[k] += step[k];
-    if (cell[k] < 0 || cell[k] >= s.dims[k]) return -1;
-    tMax[k] += tDelta[k];
+    // Quando il raggio attraversa uno spigolo o un vertice della griglia, due o tre
+    // tMax coincidono. Avanzare un solo asse visita celle che il raggio tocca soltanto
+    // in un punto/una linea: i triangoli lì presenti diventano falsi ostacoli (soprattutto
+    // per aperture diagonali). Avanziamo tutti gli assi simultanei entro una tolleranza
+    // relativa, senza saltare celle attraversate per un intervallo positivo.
+    const tieEpsilon = 1e-10 * Math.max(1, Math.abs(exitT));
+    for (let k = 0; k < 3; k++) {
+      if (tMax[k] > exitT + tieEpsilon) continue;
+      cell[k] += step[k];
+      if (cell[k] < 0 || cell[k] >= s.dims[k]) return -1;
+      tMax[k] += tDelta[k];
+    }
   }
 }
 
