@@ -52,6 +52,7 @@ describe('traduzioni', () => {
         "Il controllo verifica gli ingombri geometrici, non la forza di serraggio, l’attrito o la tenuta della presa.",
         "Ripristina profilo generico",
         "Salva profilo pinza",
+        "Le misure devono essere positive e la profondità non può superare la lunghezza totale di ganasce e collo.",
         "Il G-code non contiene marcatori di tipo o funzione.",
         "Nessun marcatore identifica esplicitamente supporti o interfacce.",
         "Sono presenti marcatori supporto, ma non percorsi di estrusione riconosciuti.",
