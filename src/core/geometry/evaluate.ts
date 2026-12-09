@@ -1,5 +1,5 @@
 import type { ManifoldToplevel, Manifold } from 'manifold-3d';
-import type { ButtonSpec, Design, Joint, Part, RotaryPrint, ShapeNode, Tolerances, Vec3 } from '../types';
+import type { ButtonSpec, Design, Joint, NeedleNoseProfile, Part, RotaryPrint, ShapeNode, Tolerances, Vec3 } from '../types';
 import { expandTube } from '../design/tube';
 import { jointPrint, pairKey, printedTogether, type JointModes } from '../design/links';
 import { ARCH_SAG_MM, BASE_TOLERANCES, PIN_DETENT, ROTARY_SNAP, ROTARY_SNAP_EXTRA_SUPPORT_G } from '../../data/guidelines';
@@ -138,6 +138,7 @@ export interface OrientInput {
   bed: Vec3;
   overhangDeg: Record<string, number>;
   bridgeMm: Record<string, number>;
+  needleNoseTool?: NeedleNoseProfile;
 }
 
 const BUCKETS = 18;
@@ -1229,12 +1230,12 @@ export function evaluateDesign(
     const found: TrappedSupport[] = [];
     if (design.printPlan.strategy !== 'separate') {
       const blocks = turn('*', comps);
-      if (blocks.length) found.push(...trappedSupports(blocks, lowest(blocks), limit(parts.map((p) => p.id))));
+      if (blocks.length) found.push(...trappedSupports(blocks, lowest(blocks), limit(parts.map((p) => p.id)), orientInput?.needleNoseTool));
     } else {
       for (const p of parts) {
         if (!p.manifold) continue;
         const blocks = turn(p.id, [{ partIds: [p.id], mesh: settleIslands(p.mesh) }]);
-        found.push(...trappedSupports(blocks, lowest(blocks), limit([p.id])));
+        found.push(...trappedSupports(blocks, lowest(blocks), limit([p.id]), orientInput?.needleNoseTool));
       }
     }
     if (found.length) printStats.trapped = found;
