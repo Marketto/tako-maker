@@ -142,6 +142,19 @@ describe('accesso pinza a becco su mesh triangolari', () => {
     }).status).toBe('invalid');
   });
 
+  it('applica la stessa rotazione anche al pre-screening AABB', () => {
+    const walls = [
+      { min: [-6,-30,-30] as const, max: [-5,30,0] as const },
+      { min: [5,-30,-30] as const, max: [6,30,0] as const },
+    ];
+    expect(checkNeedleNoseAccess({
+      target:[0,0,0],approach:[0,0,1],tool,obstacles:walls,
+    }).status).toBe('blocked');
+    expect(checkNeedleNoseAccess({
+      target:[0,0,0],approach:[0,0,1],tool,obstacles:walls,rollRadians:Math.PI/2,
+    }).status).toBe('reach-clear');
+  });
+
   it('non promuove mesh malformate o budget insufficiente a esito libero', () => {
     expect(checkNeedleNoseMeshAccess({
       target:[0,0,0],approach:[0,0,1],tool,
