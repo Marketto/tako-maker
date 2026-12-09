@@ -193,6 +193,12 @@ function targetTouchesSupportMesh(
     const a: Vec3 = [mesh.positions[aIndex], mesh.positions[aIndex + 1], mesh.positions[aIndex + 2]];
     const b: Vec3 = [mesh.positions[bIndex], mesh.positions[bIndex + 1], mesh.positions[bIndex + 2]];
     const c: Vec3 = [mesh.positions[cIndex], mesh.positions[cIndex + 1], mesh.positions[cIndex + 2]];
+    if (target[0] < Math.min(a[0], b[0], c[0]) - toleranceMm ||
+        target[0] > Math.max(a[0], b[0], c[0]) + toleranceMm ||
+        target[1] < Math.min(a[1], b[1], c[1]) - toleranceMm ||
+        target[1] > Math.max(a[1], b[1], c[1]) + toleranceMm ||
+        target[2] < Math.min(a[2], b[2], c[2]) - toleranceMm ||
+        target[2] > Math.max(a[2], b[2], c[2]) + toleranceMm) continue;
     if (pointTriangleDistanceSquared(target, a, b, c) <= toleranceSquared) return true;
   }
   return false;
