@@ -116,6 +116,19 @@ describe('candidato di rimozione con pinza', () => {
     }
   });
 
+  it('orienta la rotazione della pinza rispetto all’asse locale del supporto', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5], axis: [0, 1, 0] };
+    const aligned = checkSupportArtifactRemovalCandidate(baseInput(support));
+    expect(aligned.status).toBe('candidate');
+    if (aligned.status === 'candidate') expect(aligned.rollRadians).toBeCloseTo(-Math.PI / 2);
+
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5], axis: [1, 0, 0] };
+    expect(checkSupportArtifactRemovalCandidate(baseInput(support))).toMatchObject({
+      status: 'not-verified', stage: 'grip',
+    });
+  });
+
   it('restituisce not-verified se manca la posizione o il budget per localizzare il grip', () => {
     const support = artifact();
     support.grip = { diameterMm: 2 };
