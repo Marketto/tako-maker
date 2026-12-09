@@ -101,6 +101,6 @@ Anche il dettaglio della domanda e il prompt all'assistente sono stati resi coer
 ### Orientamento della pinza durante l'accesso (09/12)
 
 - `ToolAccessInput` accetta ora `rollRadians`: la pinza può essere ruotata attorno al proprio asse di avvicinamento senza cambiare la direzione di inserimento. Il controllo AABB e quello mesh applicano la stessa base ruotata a becchi e collo.
-- Aggiunti test mesh che mostrano un corridoio stretto lungo un asse: l'orientamento predefinito collide, la rotazione di 90° libera il passaggio; una rotazione non finita viene rifiutata.
+- Aggiunti test sia per il pre-screening AABB sia per le mesh: in un corridoio stretto lungo un asse l'orientamento predefinito collide, la rotazione di 90° libera il passaggio; una rotazione non finita viene rifiutata.
 - Questa è una verifica di orientamento durante l'inserimento rettilineo, non una simulazione di rotazione dentro la cavità, presa o estrazione. L'integrazione nel campionamento automatico di `trappedSupports` e la valutazione del costo computazionale restano da fare.
-- Commit: `8252179` (funzione), `4c0d481` (test). CI da verificare sul nuovo head.
+- Commit: `8252179` (funzione), `4c0d481` e `051a7f2` (test). I controlli GitHub non mostrano ancora workflow o status check associati ai nuovi commit; la CI resta da verificare.
