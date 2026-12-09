@@ -99,7 +99,7 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   const maxSamples=input.maxSamples ?? 512;
   if(!finitePositive(step) || !Number.isFinite(pad) || pad<0 || !Number.isInteger(maxSamples) || maxSamples<2) return {status:'invalid',reason:'Passo, gioco o budget non validi'};
   const samples=Math.ceil(tool.insertionLengthMm/step)+1;
-  if(samples>maxSamples) return {status:'not-verified',reason:'Budget di campionamento insufficiente: accesso non verificato'};
+  if(!Number.isFinite(samples) || samples>maxSamples) return {status:'not-verified',reason:'Budget di campionamento insufficiente: accesso non verificato'};
   // Costruisce una base ortonormale stabile: asse Z lungo l'inserimento.
   const z=input.approach;
   const seed: Vec3=Math.abs(z[2])<0.9?[0,0,1]:[0,1,0];
@@ -112,7 +112,6 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   // attraversati tra due campioni, evitando collisioni perse per tunnelling.
   const halfJaw:Vec3=[tool.jawThicknessMm/2,tool.jawWidthMm/2,tool.jawLengthMm/2+step/2];
   const halfNeck:Vec3=[tool.neckThicknessMm/2,tool.neckWidthMm/2,tool.neckLengthMm/2+step/2];
-  const intervals=samples-1;
   for(let i=0;i<samples;i++) {
     // t è la distanza residua della punta dal bersaglio: entrambi i volumi
     // traslano rigidamente, mantenendo invariata la distanza reciproca.
