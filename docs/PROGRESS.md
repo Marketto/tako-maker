@@ -271,3 +271,10 @@ Il controllo combinato valida ora anche la direzione di estrazione indipendente 
 - Il parser riconosce `M200 D...` e continua a raccogliere le geometrie delle linee supporto, ma restituisce `filamentExtrusionMm: null` in modalità volumetrica: il valore E in mm³ non viene falsamente dichiarato come lunghezza di filamento. Il risultato resta `complete: false` con warning esplicito.
 - `G10/G11` interrompono la polilinea e aggiungono `firmware-retract-not-tracked`; non vengono collegati segmenti attraverso una retrazione non modellata.
 - Test aggiunti per attivazione/disattivazione M200 e firmware retract. CI `48310791230` sul commit `80581a01bff27d50d7ac5ced87b2a3efd3659604` **verde**: 392/392 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### G-code: coordinate frame e spline non supportati (09/12)
+
+- `G53` e i sistemi di coordinate `G54`–`G59` interrompono la classificazione dei percorsi e rendono il frame non verificato; non vengono riutilizzate coordinate potenzialmente stale.
+- `G5` spline viene segnalato come non espanso, come già avveniva per `G2/G3`. Il parser non approssima curve con segmenti rettilinei.
+- CI `48311335142` sul commit `c7b475d` **verde**: 394/394 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
