@@ -98,7 +98,7 @@ export function checkSupportArtifactExtraction(
       testedTriangleQueries: 0,
     };
   }
-  if (options.obstacles.length === 0) {
+  if (!Array.isArray(options.obstacles) || options.obstacles.length === 0) {
     return {
       status: 'not-verified',
       reason: 'Mesh del modello/ostacoli non disponibili: la traiettoria non può essere verificata',
