@@ -38,13 +38,16 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
       options.push({ id: 'separate', label: t('Sì, stampa le parti separate e montale'), hint: t('i perni diventano a scatto, da montare a mano'), ops });
     }
     const pairs = [...new Set(links.map((j) => pairKey(j.partA, j.partB)))].length;
+    const accessNote = tr.toolAccess.status === 'blocked'
+      ? ' Il controllo del volume dei becchi e del collo contro le mesh ha rilevato collisioni o assenza di una traiettoria rettilinea.'
+      : ' Il controllo mesh della pinza non ha verificato tutti i campioni: non considerare l’accesso libero.';
     options.push({
       id: 'split',
       label: t('Chiedi all’assistente come dividere il modello'),
       action: 'ask_ai',
       prompt: self
-        ? `${name(tr.partIds)} ha supporti potenzialmente difficili da rimuovere in una zona che l’analisi considera chiusa al suo interno (circa ${area} mm²). Prima verifica se una pinza a becco può entrare, aprirsi, afferrare il supporto e sfilarlo; se non è possibile, dividilo in parti da stampare separate e da montare (perni o incastri), così ogni pezzo si stampa con le zone interne accessibili e senza supporti da togliere.`
-        : `${name(tr.partIds)} ha supporti potenzialmente difficili da rimuovere dentro ${name(tr.enclosedBy)} (circa ${area} mm²${pairs ? ', con parti mobili che li uniscono' : ''}). Prima verifica l’accesso con una pinza a becco, compresi inserimento, apertura dei becchi, presa e traiettoria di estrazione; se non è praticabile, dividi il modello in parti da stampare separate e da montare (perni a scatto, incastri o un guscio in due metà), così nessun supporto resta chiuso dentro.`,
+        ? `${name(tr.partIds)} ha supporti potenzialmente difficili da rimuovere in una zona che l’analisi considera chiusa al suo interno (circa ${area} mm²).${accessNote} Prima verifica se una pinza a becco può entrare, aprirsi, afferrare il supporto e sfilarlo; se non è possibile, dividilo in parti da stampare separate e da montare (perni o incastri), così ogni pezzo si stampa con le zone interne accessibili e senza supporti da togliere.`
+        : `${name(tr.partIds)} ha supporti potenzialmente difficili da rimuovere dentro ${name(tr.enclosedBy)} (circa ${area} mm²${pairs ? ', con parti mobili che li uniscono' : ''}).${accessNote} Prima verifica l’accesso con una pinza a becco, compresi inserimento, apertura dei becchi, presa e traiettoria di estrazione; se non è praticabile, dividi il modello in parti da stampare separate e da montare (perni a scatto, incastri o un guscio in due metà), così nessun supporto resta chiuso dentro.`,
     });
     options.push({ id: 'keep', label: t('No, lascia così') });
     questions.push({
