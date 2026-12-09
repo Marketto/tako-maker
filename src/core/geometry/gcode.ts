@@ -52,7 +52,7 @@ function positionCopy(position: Position): Vec3 | null {
  *
  * Recognized feature comments:
  * - Prusa/Slic3r: ;TYPE:Support material / Support material interface
- * - Orca/Bambu family: ; FEATURE: Support / Support interface
+ * - Bambu-compatible firmware tags (also exercised in OrcaSlicer tests): ; FEATURE: Support / Support interface
  * - Cura-style TYPE labels: SUPPORT / SUPPORT-INTERFACE
  *
  * This is a path adapter, not a mesh reconstruction. It deliberately does not
