@@ -404,7 +404,7 @@ function checkNeedleNoseMeshAccessWithBvh(input: Omit<MeshToolAccessInput, 'obst
     const jawBase=addScaled(input.target,z,-retreat-tool.jawLengthMm/2);
     const neckCenter=addScaled(input.target,z,-retreat-tool.jawLengthMm-tool.neckLengthMm/2);
     const offset=tool.jawOpeningMm/2+tool.jawThicknessMm/2;
-    const left=addScaled(jawBase,x,-offset),right=addScaled(jawBase,x,offset);
+    const left=addScaled(jawBase,rolledX,-offset),right=addScaled(jawBase,rolledX,offset);
     const hits=[left,right,neckCenter].map((center,j)=>bvhCollision(bvh,center,axes,j===2?halfNeck:halfJaw,pad));
     const obstacleIndex=hits.findIndex(h=>h>=0);
     if(obstacleIndex>=0) return {status:'blocked',atMm:depth,obstacleIndex:hits[obstacleIndex]};
