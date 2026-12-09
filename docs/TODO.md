@@ -58,6 +58,8 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da fare
 
+- **Verifica reale della rimozione dei supporti.** L'avviso ora distingue ostacolo del profilo pinza e accesso non verificato, senza dichiarare impossibile la rimozione. Restano da implementare: profilo pinza configurabile e calibrato; simulazione della chiusura dei becchi e della presa; traiettoria mesh di estrazione con traslazioni e rotazioni. I supporti generati dallo slicer non hanno al momento un diametro noto nel Design DSL: non usare misure arbitrarie per il test di presa. Verificare anche la resa delle nuove frasi in più lingue.
+
 - **Disposizione sul piatto in diagonale.**
   - Per la stampa del supporto Nordli lo slicer ha messo gli oggetti in diagonale: un pezzo era stretto e lungo quasi quanto la larghezza del piatto.
   - Idea: in `core`, provare la diagonale quando un pezzo lungo non entra dritto o lascia poco spazio.
