@@ -174,6 +174,15 @@ export function SupportImportDiagnostics() {
                     weight: statistics.totalSupportWeightG === null ? '—' : statistics.totalSupportWeightG.toFixed(4),
                   })}
                 </p>
+                {statistics.objects.length > 0 && (
+                  <ul className="small">
+                    {statistics.objects.map((object) => (
+                      <li key={object.name + ':' + object.instance}>
+                        {object.name} #{object.instance}: {object.supportVolumeMm3 === null ? '—' : object.supportVolumeMm3.toFixed(3)} mm³ · {object.supportWeightG === null ? '—' : object.supportWeightG.toFixed(4)} g
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {statistics.warnings.length > 0 && (
                   <ul className="small warn">
                     {statistics.warnings.map((warning) => <li key={warning}>{STATISTICS_WARNING_LABELS[warning]?.() ?? warning}</li>)}
