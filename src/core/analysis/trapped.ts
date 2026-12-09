@@ -17,11 +17,11 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
     const inside = name(tr.enclosedBy);
     const text = self
       ? one
-        ? t('{parts} presenta sporgenze con supporti in una zona che l’analisi dei raggi considera chiusa al suo interno. La verifica non simula l’ingresso e la manovra di una pinza a becco: controlla l’accessibilità prima di stampare.', { parts })
-        : t('{parts} presentano sporgenze con supporti in una zona che l’analisi dei raggi considera chiusa al loro interno. La verifica non simula l’ingresso e la manovra di una pinza a becco: controlla l’accessibilità prima di stampare.', { parts })
+        ? t('{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.', { parts })
+        : t('{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.', { parts })
       : one
-        ? t('{parts} presenta sporgenze con supporti in una zona che l’analisi dei raggi considera chiusa dentro {inside}. La verifica non simula l’ingresso e la manovra di una pinza a becco: controlla l’accessibilità prima di stampare.', { parts, inside })
-        : t('{parts} presentano sporgenze con supporti in una zona che l’analisi dei raggi considera chiusa dentro {inside}. La verifica non simula l’ingresso e la manovra di una pinza a becco: controlla l’accessibilità prima di stampare.', { parts, inside });
+        ? t('{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.', { parts, inside })
+        : t('{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.', { parts, inside });
     warnings.push(text);
     const key = `trapped:${d.printPlan.strategy}:${[...tr.partIds].sort().join(',')}`;
     if (answered.has(key)) continue;
@@ -53,7 +53,7 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
       source: 'analysis',
       text,
       detail: self
-        ? t('Circa {area} mm² di sporgenze interessate. È un controllo geometrico preliminare: non considera le dimensioni delle pinze, l’apertura dei becchi o lo spazio per manovrarle. Verifica manualmente l’accesso prima di scegliere come stampare.', { area })
+        ? t('Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.', { area })
         : t('Circa {area} mm² di sporgenze interessate. È un controllo geometrico preliminare: non considera le dimensioni delle pinze, l’apertura dei becchi o lo spazio per manovrarle. Verifica manualmente l’accesso prima di scegliere come stampare.', { area }),
       options,
     });
