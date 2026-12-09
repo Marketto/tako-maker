@@ -249,3 +249,11 @@ Il candidato ora può ricevere una direzione di estrazione distinta da quella us
 
 
 Il controllo combinato valida ora anche la direzione di estrazione indipendente (vettore unitario), limita a 16 gli orientamenti roll configurabili e mantiene il budget sulla ricerca del punto di presa. Workflow `48308934098` sul commit `ff4e5b45ba09a1759c1799389ab85ead01665e9a` **verde**: 386/386 test in 44 file; build connettore, build principale e fallback 404 superati.
+
+
+### Punto di presa locale associato alla misura di diametro (09/12)
+
+- Esteso `SupportArtifact.grip` con `position` locale: la misura `diameterMm` è riferita proprio a quel punto, non a una dimensione globale della mesh. La validazione rifiuta coordinate grip non finite o vettori asse non validi.
+- `checkSupportArtifactRemovalCandidate` non accetta più un target indipendente che potrebbe non corrispondere alla misura: trasforma la posizione locale nel frame modello, la verifica sulla superficie triangolata entro `targetToleranceMm` e un budget massimo di triangoli, poi la usa per l'accesso pinza.
+- Senza posizione locale, diametro attendibile o punto sulla mesh entro tolleranza, l'esito è `not-verified`. Aggiunto test di trasformazione del punto grip insieme alla mesh.
+- Workflow `48309546597` sul commit `7080f1626cc62381fd320f8796bf1bbaab75f5df` **verde**: 388/388 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
