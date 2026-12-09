@@ -82,10 +82,10 @@ function ShapeSettings() {
 /** Dimensioni della pinza reale: rendono il pre-screen geometrico configurabile e non legato a un solo utensile. */
 function NeedleNoseSettings() {
   const { setup } = useStore();
+  const profile = setup?.needleNoseTool ?? DEFAULT_NEEDLE_NOSE_TOOL;
+  const [draft, setDraft] = useState<NeedleNoseProfile>(DEFAULT_NEEDLE_NOSE_TOOL);
+  useEffect(() => setDraft(profile), [setup?.needleNoseTool]);
   if (!setup) return null;
-  const profile = setup.needleNoseTool ?? DEFAULT_NEEDLE_NOSE_TOOL;
-  const [draft, setDraft] = useState<NeedleNoseProfile>(profile);
-  useEffect(() => setDraft(profile), [setup.needleNoseTool]);
   const fields: { key: keyof NeedleNoseProfile; label: string }[] = [
     { key: 'jawWidthMm', label: t('Larghezza ganasce (mm)') },
     { key: 'jawThicknessMm', label: t('Spessore ganasce (mm)') },
