@@ -35,7 +35,7 @@ La PR è aperta, draft, base `main`. Head iniziale delle correzioni: `246ca4699a
 - `19b24a4`: rimozione della chiave i18n obsoleta;
 - `6ce8139`: aggiunto anello di raggi a 15° sotto l'orizzontale.
 
-Head verificato dopo il test positivo del corridoio: `04852a84528c3fdc0d4c245c8262741e82729406`. Workflow #48271180492: **346/346 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita. Le modifiche successive al controllo dimensionale della presa sono in attesa di CI.
+Head del controllo dimensionale presa: `1dd7c29f979f75bf469214b71f91fa0d76c0f1e3`. Workflow #48272304202: **350/350 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita.
 
 ### Diagnosi dei workflow recenti
 
