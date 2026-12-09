@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkNeedleNoseAccess, checkSupportExtraction, type NeedleNoseTool } from '../src/core/kinematics/tool-access';
+import { checkNeedleNoseAccess, checkNeedleNoseMeshAccess, checkSupportExtraction, type NeedleNoseTool, type TriangleMesh } from '../src/core/kinematics/tool-access';
 
 const tool: NeedleNoseTool = {
   jawWidthMm: 3,
@@ -11,6 +11,22 @@ const tool: NeedleNoseTool = {
   neckLengthMm: 20,
   insertionLengthMm: 20,
 };
+
+
+function boxMesh(min: [number,number,number], max: [number,number,number]): TriangleMesh {
+  const [x0,y0,z0]=min,[x1,y1,z1]=max;
+  return {
+    positions: new Float32Array([
+      x0,y0,z0, x1,y0,z0, x1,y1,z0, x0,y1,z0,
+      x0,y0,z1, x1,y0,z1, x1,y1,z1, x0,y1,z1,
+    ]),
+    indices: new Uint32Array([
+      0,2,1, 0,3,2, 4,5,6, 4,6,7,
+      0,1,5, 0,5,4, 1,2,6, 1,6,5,
+      2,3,7, 2,7,6, 3,0,4, 3,4,7,
+    ]),
+  };
+}
 
 describe('accesso pinza a becco (pre-screening AABB)', () => {
   it('rifiuta un corridoio ostruito', () => {
@@ -76,6 +92,37 @@ describe('accesso pinza a becco (pre-screening AABB)', () => {
   });
 });
 
+
+
+describe('accesso pinza a becco su mesh triangolari', () => {
+  it('rileva la collisione dei becchi o del collo con triangoli reali', () => {
+    const r=checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,
+      obstacles:[boxMesh([-10,-10,-12],[10,10,-8])],
+    });
+    expect(r.status).toBe('blocked');
+  });
+
+  it('lascia passare la pinza quando la mesh è fuori dal corridoio', () => {
+    const r=checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,
+      obstacles:[boxMesh([30,30,-12],[40,40,-8])],
+    });
+    expect(r.status).toBe('reach-clear');
+    if(r.status==='reach-clear') expect(r.note).toContain('triangoli mesh');
+  });
+
+  it('non promuove mesh malformate o budget insufficiente a esito libero', () => {
+    expect(checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,
+      obstacles:[{positions:new Float32Array([0,0,0]),indices:new Uint32Array([0,1,2])}],
+    }).status).toBe('invalid');
+    expect(checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,obstacles:[],
+      sampleStepMm:0.1,maxSamples:10,
+    }).status).toBe('not-verified');
+  });
+});
 
 describe('pre-screening traiettoria di estrazione supporto', () => {
   const support = { min: [-1,-1,-1] as const, max: [1,1,1] as const };
