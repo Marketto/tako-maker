@@ -38,6 +38,16 @@ describe('traduzioni', () => {
         "Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.",
         "Analisi parziale: alcuni dati o comandi non sono supportati.",
         "Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.",
+        "Il G-code non contiene marcatori di tipo o funzione.",
+        "Nessun marcatore identifica esplicitamente supporti o interfacce.",
+        "Sono presenti marcatori supporto, ma non percorsi di estrusione riconosciuti.",
+        "Estrusione volumetrica: la lunghezza del filamento non è convertibile con i dati disponibili.",
+        "Retratta firmware G10/G11 non tracciata: i percorsi sono stati separati.",
+        "Movimento in coordinate macchina G53 non tracciato: il frame successivo non è verificabile.",
+        "Offset di lavoro G54–G59 non supportato: il frame delle coordinate non è verificabile.",
+        "Archi G2/G3 non ricostruiti: il percorso risulta incompleto.",
+        "Curve G5 non ricostruite: il percorso risulta incompleto.",
+        "Fattore di flusso M221 non valido: la quantità estrusa non è verificabile.",
       ];
       const missing = Object.keys(source).filter((k) => !dict[k]?.trim() && !englishFallbackKeys.includes(k));
       for (const k of englishFallbackKeys) expect(source[k]).toBeTruthy();
