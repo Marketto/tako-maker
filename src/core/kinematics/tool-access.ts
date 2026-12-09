@@ -1,10 +1,10 @@
 /**
- * Pre-screening conservativo dell'accesso di una pinza a becco.
+ * Verifiche geometriche conservative per l'accesso e l'estrazione con pinza a becco.
  *
- * Questo modulo NON certifica la presa né l'estrazione del supporto: controlla soltanto
- * se l'inviluppo rettangolare dell'utensile può raggiungere una posa di avvicinamento
- * senza intersecare gli AABB degli ostacoli. Per una certifica servono mesh/collisioni
- * continue e una traiettoria di estrazione, che restano un passaggio successivo.
+ * Sono disponibili sia un pre-screening AABB sia un controllo del volume rigido dei
+ * becchi e del collo contro mesh triangolari. Nessuno dei due certifica la presa:
+ * apertura/chiusura attorno al supporto, manovra e traiettoria mesh dell'estrazione
+ * restano verifiche successive.
  */
 export type Vec3 = readonly [number, number, number];
 export interface Aabb { min: Vec3; max: Vec3 }
@@ -261,8 +261,16 @@ function buildBvh(triangles: Triangle[]): BvhNode | null {
     max[k]=Math.max(max[k],t.max[k]);
   }
   if(triangles.length<=8) return {min:min as unknown as Vec3,max:max as unknown as Vec3,triangles};
-  const ranges=[0,1,2].map(k=>Math.max(...triangles.map(t=>t.center[k]))-Math.min(...triangles.map(t=>t.center[k])));
-  const axis=ranges.indexOf(Math.max(...ranges));
+  // Evita spread su array potenzialmente enormi: su mesh dense può superare il
+  // limite di argomenti della VM e interrompere l'analisi prima del budget previsto.
+  const ranges=[0,0,0];
+  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  for(const t of triangles) for(let k=0;k<3;k++) {
+    lo[k]=Math.min(lo[k],t.center[k]);
+    hi[k]=Math.max(hi[k],t.center[k]);
+  }
+  for(let k=0;k<3;k++) ranges[k]=hi[k]-lo[k];
+  const axis=ranges.indexOf(Math.max(ranges[0],ranges[1],ranges[2]));
   triangles.sort((a,b)=>a.center[axis]-b.center[axis]);
   const mid=Math.floor(triangles.length/2);
   return {min:min as unknown as Vec3,max:max as unknown as Vec3,left:buildBvh(triangles.slice(0,mid))!,right:buildBvh(triangles.slice(mid))!};
