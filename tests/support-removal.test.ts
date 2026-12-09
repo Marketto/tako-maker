@@ -90,6 +90,20 @@ describe('candidato di rimozione con pinza', () => {
     }
   });
 
+  it('restituisce not-verified se manca la posizione o il budget per localizzare il grip', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2 };
+    expect(checkSupportArtifactRemovalCandidate(baseInput(support))).toMatchObject({
+      status: 'not-verified', stage: 'grip',
+    });
+
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    expect(checkSupportArtifactRemovalCandidate({
+      ...baseInput(support),
+      maxTargetTriangles: 1,
+    })).toMatchObject({ status: 'not-verified', stage: 'grip' });
+  });
+
   it('trasforma nel frame modello anche il punto di presa locale misurato', () => {
     const support = artifact('support', [
       1, 0, 0, 0,
