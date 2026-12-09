@@ -264,3 +264,10 @@ Il controllo combinato valida ora anche la direzione di estrazione indipendente 
 - Il diametro locale viene convertito nel frame modello solo se la matrice applica una trasformazione affine con scala uniforme (rotazione/riflessione + traslazione + scala uniforme). Il diametro viene moltiplicato per quel fattore; scale non uniformi o shear restituiscono `not-verified` perché trasformerebbero la sezione in modo anisotropo e la sola misura scalare non sarebbe attendibile.
 - La ricerca del punto grip usa prima il bounding box di ogni triangolo come filtro, poi la distanza punto-triangolo; il budget massimo evita scansioni illimitate. Test su scala uniforme, scala non uniforme e budget.
 - Workflow `48310206897` sul commit `bf0757485b49a06bd123f9b33484da4a052fa13d` **verde**: 390/390 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### G-code: modalità volumetrica e firmware retract (09/12)
+
+- Il parser riconosce `M200 D...` e continua a raccogliere le geometrie delle linee supporto, ma restituisce `filamentExtrusionMm: null` in modalità volumetrica: il valore E in mm³ non viene falsamente dichiarato come lunghezza di filamento. Il risultato resta `complete: false` con warning esplicito.
+- `G10/G11` interrompono la polilinea e aggiungono `firmware-retract-not-tracked`; non vengono collegati segmenti attraverso una retrazione non modellata.
+- Test aggiunti per attivazione/disattivazione M200 e firmware retract. CI `48310791230` sul commit `80581a01bff27d50d7ac5ced87b2a3efd3659604` **verde**: 392/392 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
