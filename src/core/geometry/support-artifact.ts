@@ -38,7 +38,7 @@ const MATRIX_SIZE = 16;
 /** Validate data at the adapter boundary; do not mutate or silently repair it. */
 export function validateSupportArtifact(value: SupportArtifact): SupportArtifactValidation {
   if (!value || typeof value !== 'object') return { ok: false, reason: 'invalid-artifact' };
-  if (!value.id.trim()) return { ok: false, reason: 'missing-id' };
+  if (typeof value.id !== 'string' || !value.id.trim()) return { ok: false, reason: 'missing-id' };
   if (!['support', 'interface', 'obstacle', 'unknown'].includes(value.role)) return { ok: false, reason: 'invalid-role' };
   if (value.units !== 'mm') return { ok: false, reason: 'unsupported-units' };
   if (!value.source || !['3mf', 'stl', 'gcode', 'other'].includes(value.source.format)) return { ok: false, reason: 'invalid-source' };
