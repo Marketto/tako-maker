@@ -243,3 +243,6 @@ Il workflow `48305500502` sul commit `075ed17a7a33feb2a930cd7e7e2a1657fdd6ae97` 
 
 
 Il workflow `48308354646` sul commit documentale `e25ae6d76366447eef00b95968f4e38a0713fb28` è anch'esso **verde**: 385/385 test in 44 file, build connettore, build principale e fallback 404 superati. Nessun deploy perché la PR resta draft.
+
+
+Il candidato ora può ricevere una direzione di estrazione distinta da quella usata per inserire la pinza: se non specificata, l'estrazione resta opposta all'avvicinamento. Aggiunto un test con accesso pinza libero ma traiettoria di estrazione separata bloccata. Workflow `48308632187` sul commit `a37ddcb44ad929fd31d5aa491ce12e4f9e6d4609` **verde**: 386/386 test in 44 file; build connettore, build principale e fallback 404 superati.
