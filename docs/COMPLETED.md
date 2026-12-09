@@ -59,3 +59,11 @@ Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.
 
 
 - Parser delle statistiche OrcaSlicer-compatible v1, incluso `Metadata/plate_N.statistics.json` nei 3MF sliced: unità verificate, volumi/pesi supporti aggregati e per oggetto, valori mancanti conservati come non disponibili. Il pannello mostra anche i rapporti incorporati. CI workflow `48364552768`: 409/409 test, build connettore, build principale e fallback 404 superati.
+
+
+### Bridge core per gli artefatti post-slicing (09/12)
+
+- Aggiunta la funzione `checkImportedSupportArtifactRemovalCandidate()` per eseguire il pre-screen su artefatti 3MF importati e classificati manualmente.
+- La scena collisioni usa soltanto oggetti con ruolo esplicito `obstacle`; mesh sconosciute e interfacce non vengono trattate come modello. Tutte le geometrie sono portate nel frame del modello e le condizioni ambigue o incomplete restano `not-verified`.
+- Aggiunti test per selezione supporto, ostacoli espliciti, mesh unknown/interface, ID ambigui e trasformazioni invalide.
+- Il bridge è core-only: non è ancora collegato alla UI e non inventa punto grip, diametro o direzione. Il risultato `candidate` rimane un pre-screen geometrico, non una certificazione fisica.
