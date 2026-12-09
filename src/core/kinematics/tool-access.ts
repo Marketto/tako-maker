@@ -316,13 +316,12 @@ function bvhCollision(node:BvhNode|null,center:Vec3,axes:[Vec3,Vec3,Vec3],half:V
  * È un controllo di collisione del volume rigido lungo il corridoio: non certifica ancora
  * la presa del supporto, la deformazione o la traiettoria con rotazione durante l'estrazione.
  */
-export function checkNeedleNoseMeshAccess(input: MeshToolAccessInput): ToolAccessResult {
+function checkNeedleNoseMeshAccessWithBvh(input: Omit<MeshToolAccessInput, 'obstacles'>, bvh: BvhNode | null): ToolAccessResult {
   const {tool}=input;
   const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.neckLengthMm,tool.insertionLengthMm];
   if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0)
     return {status:'invalid',reason:'Dimensioni utensile non valide'};
   if(!validVec3(input.target)) return {status:'invalid',reason:'Punto bersaglio non valido'};
-  if(!Array.isArray(input.obstacles)) return {status:'invalid',reason:'Mesh ostacoli non valide'};
   if(!validVec3(input.approach)) return {status:'invalid',reason:'Direzione di avvicinamento non valida'};
   const length=norm(input.approach);
   if(!Number.isFinite(length)||Math.abs(length-1)>1e-3) return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
@@ -331,9 +330,6 @@ export function checkNeedleNoseMeshAccess(input: MeshToolAccessInput): ToolAcces
     return {status:'invalid',reason:'Passo, gioco o budget non validi'};
   const samples=Math.ceil(tool.insertionLengthMm/step)+1;
   if(!Number.isFinite(samples)||samples>maxSamples) return {status:'not-verified',reason:'Budget di campionamento insufficiente: accesso non verificato'};
-  const triangles=meshTriangles(input.obstacles);
-  if(!triangles) return {status:'invalid',reason:'Mesh ostacoli malformata'};
-  const bvh=buildBvh(triangles);
   const z=input.approach;
   const seed:Vec3=Math.abs(z[2])<0.9?[0,0,1]:[0,1,0];
   const x:Vec3=(()=>{const v=cross3(seed,z),n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];})();
@@ -352,4 +348,26 @@ export function checkNeedleNoseMeshAccess(input: MeshToolAccessInput): ToolAcces
     if(obstacleIndex>=0) return {status:'blocked',atMm:depth,obstacleIndex:hits[obstacleIndex]};
   }
   return {status:'reach-clear',samples,note:'Collisioni verificate sui triangoli mesh per i due becchi e il collo durante l’inserimento. Presa, rotazione e traiettoria di estrazione restano da verificare.'};
+}
+
+export interface MeshCollisionScene {
+  checkNeedleNoseAccess(input: Omit<MeshToolAccessInput, 'obstacles'>): ToolAccessResult;
+}
+
+/** Costruisce una sola volta il BVH delle mesh; riutilizzabile per molti punti di supporto. */
+export function createMeshCollisionScene(meshes: TriangleMesh[]): MeshCollisionScene | null {
+  if(!Array.isArray(meshes)) return null;
+  const triangles=meshTriangles(meshes);
+  if(!triangles) return null;
+  const bvh=buildBvh(triangles);
+  return { checkNeedleNoseAccess: (input) => checkNeedleNoseMeshAccessWithBvh(input,bvh) };
+}
+
+/** Controllo singolo: costruisce la scena e verifica un inserimento. */
+export function checkNeedleNoseMeshAccess(input: MeshToolAccessInput): ToolAccessResult {
+  if(!Array.isArray(input.obstacles)) return {status:'invalid',reason:'Mesh ostacoli non valide'};
+  const scene=createMeshCollisionScene(input.obstacles);
+  if(!scene) return {status:'invalid',reason:'Mesh ostacoli malformata'};
+  const {obstacles: _obstacles, ...query}=input;
+  return scene.checkNeedleNoseAccess(query);
 }
