@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkNeedleNoseAccess, checkNeedleNoseGripFit, checkNeedleNoseMeshAccess, checkSupportExtraction, type NeedleNoseTool, type TriangleMesh } from '../src/core/kinematics/tool-access';
+import { checkNeedleNoseAccess, checkNeedleNoseGripFit, checkNeedleNoseMeshAccess, checkSupportExtraction, checkMeshSupportExtraction, type NeedleNoseTool, type TriangleMesh } from '../src/core/kinematics/tool-access';
 
 const tool: NeedleNoseTool = {
   jawWidthMm: 3,
@@ -185,6 +185,64 @@ describe('compatibilità dimensionale della presa con pinza a becco', () => {
   it('rifiuta misure non valide', () => {
     expect(checkNeedleNoseGripFit({ tool, supportDiameterMm: 0 }).status).toBe('invalid');
     expect(checkNeedleNoseGripFit({ tool, supportDiameterMm: 2, clearanceMm: -1 }).status).toBe('invalid');
+  });
+});
+
+describe('estrazione supporto con mesh triangolari', () => {
+  it('rileva una parete che intercetta la traslazione rigida del supporto', () => {
+    const result = checkMeshSupportExtraction({
+      support: boxMesh([0, 0, 0], [1, 1, 1]),
+      obstacles: [boxMesh([-2, 0, 0], [-1, 1, 1])],
+      approach: [1, 0, 0],
+      extractionDistanceMm: 2,
+      sampleStepMm: 1,
+      clearanceMm: 0.1,
+    });
+    expect(result.status).toBe('blocked');
+    if (result.status === 'blocked') {
+      expect(result.atMm).toBe(1);
+      expect(result.obstacleIndex).toBe(0);
+      expect(result.testedTriangleChecks).toBeGreaterThan(0);
+    }
+  });
+
+  it('restituisce path-clear solo per una traslazione mesh libera e già staccata', () => {
+    const result = checkMeshSupportExtraction({
+      support: boxMesh([0, 0, 0], [1, 1, 1]),
+      obstacles: [boxMesh([-10, -10, -10], [-9, -9, -9])],
+      approach: [1, 0, 0],
+      extractionDistanceMm: 3,
+      sampleStepMm: 1,
+    });
+    expect(result.status).toBe('path-clear');
+    if (result.status === 'path-clear') {
+      expect(result.samples).toBe(4);
+      expect(result.note).toContain('già staccato');
+    }
+  });
+
+  it('non dichiara libero un percorso che supera il budget di campioni o triangoli', () => {
+    const support = boxMesh([0, 0, 0], [1, 1, 1]);
+    const obstacles = [boxMesh([-10, -10, -10], [-9, -9, -9])];
+    expect(checkMeshSupportExtraction({
+      support, obstacles, approach: [1, 0, 0], extractionDistanceMm: 10,
+      sampleStepMm: 1, maxSamples: 2,
+    }).status).toBe('not-verified');
+    expect(checkMeshSupportExtraction({
+      support, obstacles, approach: [1, 0, 0], extractionDistanceMm: 1,
+      sampleStepMm: 1, maxTriangleChecks: 1,
+    }).status).toBe('not-verified');
+  });
+
+  it('rifiuta mesh, vettori e distanze malformati', () => {
+    expect(checkMeshSupportExtraction({
+      support: { positions: [], indices: [] }, obstacles: [],
+      approach: [1, 0, 0], extractionDistanceMm: 1,
+    }).status).toBe('invalid');
+    expect(checkMeshSupportExtraction({
+      support: boxMesh([0, 0, 0], [1, 1, 1]), obstacles: [],
+      approach: [2, 0, 0], extractionDistanceMm: 1,
+    }).status).toBe('invalid');
   });
 });
 
