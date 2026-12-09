@@ -75,6 +75,8 @@ export interface ToolAccessInput {
   target: Vec3;
   /** Direzione unitaria dall'esterno verso il bersaglio. */
   approach: Vec3;
+  /** Rotazione della pinza attorno all'asse di avvicinamento (radianti). */
+  rollRadians?: number;
   obstacles: Aabb[];
   tool: NeedleNoseTool;
   clearanceMm?: number;
@@ -138,6 +140,7 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   if(!validVec3(input.approach)) return {status:'invalid',reason:'Direzione di avvicinamento non valida'};
   const length=norm(input.approach);
   if(!Number.isFinite(length) || Math.abs(length-1)>1e-3) return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
+  if(input.rollRadians!==undefined && !Number.isFinite(input.rollRadians)) return {status:'invalid',reason:'Rotazione della pinza non valida'};
   const step=input.sampleStepMm ?? 1;
   const pad=input.clearanceMm ?? 0.3;
   const maxSamples=input.maxSamples ?? 512;
@@ -149,7 +152,10 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   const seed: Vec3=Math.abs(z[2])<0.9?[0,0,1]:[0,1,0];
   const cross=(a:Vec3,b:Vec3):Vec3=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const unit=(v:Vec3):Vec3=>{const n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];};
-  const x=unit(cross(seed,z)), y=unit(cross(z,x));
+  const baseX=unit(cross(seed,z)), baseY=unit(cross(z,baseX));
+  const roll=input.rollRadians??0,cos=Math.cos(roll),sin=Math.sin(roll);
+  const x=addScaled(baseX,baseY,sin).map((v,i)=>v+(baseX[i]*(cos-1))) as unknown as Vec3;
+  const y=addScaled(baseY,baseX,-sin).map((v,i)=>v+(baseY[i]*(cos-1))) as unknown as Vec3;
   const axes:[Vec3,Vec3,Vec3]=[x,y,z];
   // Due becchi separati: il loro ingombro laterale include l'apertura impostata.
   // L'inflazione di mezzo passo lungo l'asse di moto copre anche gli spazi
@@ -377,6 +383,7 @@ function checkNeedleNoseMeshAccessWithBvh(input: Omit<MeshToolAccessInput, 'obst
   if(!validVec3(input.approach)) return {status:'invalid',reason:'Direzione di avvicinamento non valida'};
   const length=norm(input.approach);
   if(!Number.isFinite(length)||Math.abs(length-1)>1e-3) return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
+  if(input.rollRadians!==undefined && !Number.isFinite(input.rollRadians)) return {status:'invalid',reason:'Rotazione della pinza non valida'};
   const step=input.sampleStepMm??1,pad=input.clearanceMm??0.3,maxSamples=input.maxSamples??256;
   if(!finitePositive(step)||!Number.isFinite(pad)||pad<0||!Number.isInteger(maxSamples)||maxSamples<2)
     return {status:'invalid',reason:'Passo, gioco o budget non validi'};
@@ -385,8 +392,11 @@ function checkNeedleNoseMeshAccessWithBvh(input: Omit<MeshToolAccessInput, 'obst
   const z=input.approach;
   const seed:Vec3=Math.abs(z[2])<0.9?[0,0,1]:[0,1,0];
   const x:Vec3=(()=>{const v=cross3(seed,z),n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];})();
-  const y:Vec3=(()=>{const v=cross3(z,x),n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];})();
-  const axes:[Vec3,Vec3,Vec3]=[x,y,z];
+  const baseY:Vec3=(()=>{const v=cross3(z,x),n=norm(v);return [v[0]/n,v[1]/n,v[2]/n];})();
+  const roll=input.rollRadians??0,cos=Math.cos(roll),sin=Math.sin(roll);
+  const rolledX=addScaled(x,baseY,sin).map((v,i)=>v+x[i]*(cos-1)) as unknown as Vec3;
+  const y=addScaled(baseY,x,-sin).map((v,i)=>v+baseY[i]*(cos-1)) as unknown as Vec3;
+  const axes:[Vec3,Vec3,Vec3]=[rolledX,y,z];
   const halfJaw:Vec3=[tool.jawThicknessMm/2,tool.jawWidthMm/2,tool.jawLengthMm/2+step/2];
   const halfNeck:Vec3=[tool.neckThicknessMm/2,tool.neckWidthMm/2,tool.neckLengthMm/2+step/2];
   for(let i=0;i<samples;i++) {
