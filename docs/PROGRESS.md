@@ -199,3 +199,13 @@ Il risultato G-code espone ora esplicitamente `coordinateFrame: 'machine'`: le c
 
 
 Verifica successiva dopo l'esplicitazione del frame macchina: workflow `48304150898` sul commit `25b6cbcba4ad5e2e68a77bd35f40527e584ef21a` **verde**, 370/370 test in 43 file; build connettore, build principale e fallback 404 superati. Il deploy resta saltato per PR draft.
+
+
+### Riconoscimento esplicito dei supporti nel 3MF Core (09/12)
+
+- Il 3MF Core definisce il tipo oggetto `support` e `solidsupport`. L'importatore ora legge questi attributi XML e li usa solo per oggetti con mesh diretta, nome presente e non ambiguo. Il nome viene associato al `Mesh.name` conservato da `ThreeMFLoader`.
+- Gli oggetti compositi, senza nome, di tipo `model`/`surface`/`other` o con nomi in conflitto restano `unknown`. Non si deduce il ruolo dal nome commerciale, dal colore o dalla forma della mesh. Il tipo standard non identifica l'interfaccia, che resta da gestire tramite adapter specifici solo quando i metadati lo provano.
+- Aggiunti test ZIP/XML per `support`, `solidsupport`, tipi non-supporto, oggetti compositi, nome mancante, entità XML e conflitti; test anche sul passaggio del ruolo nel `SupportArtifact`.
+- Riferimento: [3MF Core Specification v1.3.0, Object Resources](https://github.com/3MFConsortium/spec_core/blob/master/3MF%20Core%20Specification.md) definisce i valori validi del tipo oggetto e il comportamento dei supporti.
+- Il workflow `48304592246` sul commit `b10e526c79d658d77ce3f61eda0a2becd3f63c04` è **verde**: 373/373 test in 43 file; build connettore, build principale e fallback 404 superati. Il deploy è saltato per PR draft.
+- Limite: molti slicer possono non usare i tipi standard per i supporti post-slicing o possono salvare i supporti nel G-code/estensioni proprietarie. Il fallback resta `unknown` finché non abbiamo fixture reali che dimostrino una classificazione ulteriore.
