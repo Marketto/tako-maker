@@ -103,6 +103,17 @@ describe('accesso pinza a becco su mesh triangolari', () => {
     expect(r.status).toBe('blocked');
   });
 
+  it('verifica un passaggio ampio delimitato da pareti mesh reali', () => {
+    const r=checkNeedleNoseMeshAccess({
+      target:[0,0,0],approach:[0,0,1],tool,
+      obstacles:[
+        boxMesh([-20,-12,-30],[-12,12,0]),
+        boxMesh([12,-12,-30],[20,12,0]),
+      ],
+    });
+    expect(r.status).toBe('reach-clear');
+  });
+
   it('lascia passare la pinza quando la mesh è fuori dal corridoio', () => {
     const r=checkNeedleNoseMeshAccess({
       target:[0,0,0],approach:[0,0,1],tool,
