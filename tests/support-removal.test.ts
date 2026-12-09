@@ -40,6 +40,7 @@ function artifact(
     units: 'mm',
     transformToModel: transform,
     source: { format: '3mf', slicer: 'fixture' },
+    grip: { position: [0, 0.5, 0.5] },
   };
 }
 
@@ -57,7 +58,6 @@ const needleNose: NeedleNoseTool = {
 describe('candidato di rimozione con pinza', () => {
   const baseInput = (support: SupportArtifact) => ({
     support,
-    target: [0, 0.5, 0.5] as [number, number, number],
     targetToleranceMm: 0.01,
     tool: needleNose,
     obstacles: [],
@@ -72,11 +72,9 @@ describe('candidato di rimozione con pinza', () => {
     const missingDiameter = checkSupportArtifactRemovalCandidate(baseInput(support));
     expect(missingDiameter).toMatchObject({ status: 'not-verified', stage: 'grip' });
 
-    support.grip = { diameterMm: 2 };
-    const farTarget = checkSupportArtifactRemovalCandidate({
-      ...baseInput(support),
-      target: [4, 4, 4],
-    });
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    support.grip = { diameterMm: 2, position: [4, 4, 4] };
+    const farTarget = checkSupportArtifactRemovalCandidate(baseInput(support));
     expect(farTarget).toMatchObject({ status: 'not-verified', stage: 'grip' });
   });
 
@@ -108,7 +106,7 @@ describe('candidato di rimozione con pinza', () => {
 
   it('rifiuta una presa dimensionalmente incompatibile senza chiamarla rimovibile', () => {
     const support = artifact();
-    support.grip = { diameterMm: 9 };
+    support.grip = { diameterMm: 9, position: [0, 0.5, 0.5] };
     expect(checkSupportArtifactRemovalCandidate(baseInput(support))).toMatchObject({
       status: 'blocked',
       stage: 'grip',
