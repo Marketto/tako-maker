@@ -24,6 +24,20 @@ describe('traduzioni', () => {
         '{parts}: il profilo di pinza provato incontra ostacoli lungo le traiettorie rettilinee campionate per circa {area} mm² di supporti in una zona interna a {inside}. La rimozione non è dimostrata impossibile.',
         '{parts}: l’accesso della pinza a circa {area} mm² di supporti in una zona interna a {inside} non è stato verificato completamente. Non è possibile concludere se siano rimovibili.',
         'Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore',
+        "Analisi post-slicing",
+        "Importa il 3MF o il G-code esportato dallo slicer per verificare quali dati sui supporti sono disponibili.",
+        "File 3MF o G-code",
+        "Analisi del file in corso…",
+        "Formato non supportato: scegli un file 3MF o G-code.",
+        "Impossibile leggere il file.",
+        "3MF: {file}",
+        "{total} mesh · {supports} supporti identificati · {interfaces} interfacce · {unknown} sconosciuti",
+        "Nessun supporto identificato: senza metadati espliciti gli oggetti restano sconosciuti.",
+        "G-code: {file}",
+        "{supports} percorsi supporto · {interfaces} percorsi interfaccia",
+        "Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.",
+        "Analisi parziale: alcuni dati o comandi non sono supportati.",
+        "Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.",
       ];
       const missing = Object.keys(source).filter((k) => !dict[k]?.trim() && !englishFallbackKeys.includes(k));
       for (const k of englishFallbackKeys) expect(source[k]).toBeTruthy();
