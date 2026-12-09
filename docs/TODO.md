@@ -14,7 +14,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
   - Testare anche supporti in posizioni diverse dentro lo stesso guscio e impedire che il supporto stesso ostruisca l'inserimento dei becchi.
   - Mantenere separati i controlli di accessibilità, manovrabilità e traiettoria di estrazione; non usare un singolo campionamento di raggi come prova fisica.
   - Misurare il costo computazionale e mantenere il controllo entro il budget dell'analisi sul telefono; se il budget scade, mostrare «non verificato», non un esito positivo.
-  - **Stato CI del commit 363a728:** 328 test superati e 2 falliti su 330. Falliscono i nuovi casi di apertura laterale e diagonale in `tests/trapped.test.ts`; non correggere i test indebolendo il requisito geometrico.
+  - **Stato CI:** l'ultimo run disponibile prima delle correzioni DDA/i18n (commit `246ca46`) ha fallito 3 test su 341: controllo i18n e casi di apertura laterale/angolo in `tests/trapped.test.ts`. Correzioni successive committate, ma al momento GitHub non restituisce run CI associati al nuovo head: non considerare i problemi risolti finché non viene eseguito `npm test`/CI. Diagnosi e passaggio di consegne in [PROGRESS.md](PROGRESS.md).
 - **Takotta e icone (08/12):** su un telefono vero controllare che Takotta segua il dito con lo sguardo, che trascinando sopra arrivino la carezza (occhi a cuore, bolle) e tenendo premuto l'abbraccio, senza far scorrere la pagina; che dopo 2 minuti fermi si addormenti e si svegli al tocco. Installare l'app e controllare la nuova icona su Android (anche rotonda) e iPhone, e la favicon nella scheda del browser.
 
 - **Movimenti, animazioni e colori (08/12):**
