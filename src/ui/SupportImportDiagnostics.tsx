@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { import3mfArtifacts } from '../core/geometry/import';
 import { parseGcodeSupportPaths } from '../core/geometry/gcode';
+import { parseSlicerStatistics, type SlicerStatisticsResult } from '../core/geometry/slicer-statistics';
 import type { SupportArtifact } from '../core/geometry/support-artifact';
 import { t } from '../i18n';
 
@@ -17,11 +18,23 @@ const GCODE_WARNING_LABELS: Record<string, () => string> = {
   'flow-rate-not-tracked': () => t('Fattore di flusso M221 non valido: la quantità estrusa non è verificabile.'),
 };
 
+const STATISTICS_WARNING_LABELS: Record<string, () => string> = {
+  'statistics-json-invalid': () => t('Il file JSON non è un rapporto statistiche slicer valido.'),
+  'statistics-version-unsupported': () => t('Versione del rapporto statistiche non supportata.'),
+  'statistics-units-unsupported': () => t('Unità del rapporto non supportate: servono mm, mm3 e g.'),
+  'support-statistics-incomplete': () => t('Statistiche supporti incomplete: alcune quantità non sono disponibili.'),
+};
+
 type DiagnosticsResult =
   | {
       kind: '3mf';
       fileName: string;
       artifacts: SupportArtifact[];
+    }
+  | {
+      kind: 'statistics';
+      fileName: string;
+      statistics: SlicerStatisticsResult;
     }
   | {
       kind: 'gcode';
@@ -56,6 +69,9 @@ export function SupportImportDiagnostics() {
           fileName: file.name,
           artifacts,
         });
+      } else if (name.endsWith('.json')) {
+        const statistics = parseSlicerStatistics(await file.text());
+        setResult({ kind: 'statistics', fileName: file.name, statistics });
       } else if (/\.(gcode|gco|g)$/i.test(name)) {
         const parsed = parseGcodeSupportPaths(await file.text());
         setResult({
@@ -80,13 +96,13 @@ export function SupportImportDiagnostics() {
     <details className="material-note support-import">
       <summary><strong>{t('Analisi post-slicing')}</strong></summary>
       <p className="small muted">
-        {t('Importa il 3MF o il G-code esportato dallo slicer per verificare quali dati sui supporti sono disponibili.')}
+        {t('Importa 3MF, G-code o JSON statistiche dello slicer per verificare quali dati sui supporti sono disponibili.')}
       </p>
       <label className="small">
         {t('File 3MF o G-code')}
         <input
           type="file"
-          accept=".3mf,.gcode,.gco,.g"
+          accept=".3mf,.gcode,.gco,.g,.json"
           disabled={busy}
           onChange={(event) => {
             const file = event.currentTarget.files?.[0];
@@ -139,6 +155,35 @@ export function SupportImportDiagnostics() {
           {!result.artifacts.some((artifact) => artifact.role === 'support') && (
             <p className="small muted">{t('Nessun supporto identificato: assegna manualmente il ruolo solo agli oggetti che sai essere supporti.')}</p>
           )}
+        </div>
+      )}
+      {result?.kind === 'statistics' && (
+        <div className="support-import-result">
+          <p><strong>{t('Statistiche: {file}', { file: result.fileName })}</strong></p>
+          {result.statistics.generator && <p className="small muted">{result.statistics.generator} · {t('versione {version}', { version: result.statistics.version ?? '?' })}</p>}
+          <p className="small">
+            {t('Volume supporti: {volume} mm³ · peso: {weight} g', {
+              volume: result.statistics.totalSupportVolumeMm3 === null ? '—' : result.statistics.totalSupportVolumeMm3.toFixed(3),
+              weight: result.statistics.totalSupportWeightG === null ? '—' : result.statistics.totalSupportWeightG.toFixed(4),
+            })}
+          </p>
+          {result.statistics.objects.length > 0 && (
+            <ul className="small">
+              {result.statistics.objects.map((object) => (
+                <li key={object.name + ':' + object.instance}>
+                  {object.name} #{object.instance}: {object.supportVolumeMm3 === null ? '—' : object.supportVolumeMm3.toFixed(3)} mm³ · {object.supportWeightG === null ? '—' : object.supportWeightG.toFixed(4)} g
+                </li>
+              ))}
+            </ul>
+          )}
+          {result.statistics.warnings.length > 0 && (
+            <ul className="small warn">
+              {result.statistics.warnings.map((warning) => <li key={warning}>{STATISTICS_WARNING_LABELS[warning]?.() ?? warning}</li>)}
+            </ul>
+          )}
+          <p className="small muted">
+            {t('Queste sono quantità aggregate: non indicano posizione, forma o traiettoria di estrazione dei supporti.')}
+          </p>
         </div>
       )}
       {result?.kind === 'gcode' && (
