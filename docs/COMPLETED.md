@@ -52,4 +52,4 @@ Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.
 - Pre-screen di estrazione supporto che rifiuta l'assenza di mesh ostacolo; input runtime malformati non generano eccezioni.
 - Parser G-code con modalità volumetrica, firmware retract, frame/offset non supportati, spline/archi e override M221 gestiti in modo conservativo; warning tradotti nell'interfaccia.
 - Diagnostica post-slicing 3MF/G-code in PrintPanel, con ruoli espliciti, mesh sconosciute non inferite e limiti dichiarati.
-- CI verificata sul commit `8b598ba`: 401/401 test in 44 file, build connettore MCP, build principale e fallback 404 superati. La PR #76 resta draft e non è stata unita.
+- CI verificata sul commit `8a5b4b9`: 401/401 test in 44 file, build connettore MCP, build principale e fallback 404 superati. Il pannello diagnostico indica anche la disponibilità delle misure di presa nei supporti 3MF. La PR #76 resta draft e non è stata unita.
