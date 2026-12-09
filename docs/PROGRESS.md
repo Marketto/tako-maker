@@ -257,3 +257,10 @@ Il controllo combinato valida ora anche la direzione di estrazione indipendente 
 - `checkSupportArtifactRemovalCandidate` non accetta più un target indipendente che potrebbe non corrispondere alla misura: trasforma la posizione locale nel frame modello, la verifica sulla superficie triangolata entro `targetToleranceMm` e un budget massimo di triangoli, poi la usa per l'accesso pinza.
 - Senza posizione locale, diametro attendibile o punto sulla mesh entro tolleranza, l'esito è `not-verified`. Aggiunto test di trasformazione del punto grip insieme alla mesh.
 - Workflow `48309546597` sul commit `7080f1626cc62381fd320f8796bf1bbaab75f5df` **verde**: 388/388 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Coerenza diametro grip e trasformazioni 3MF (09/12)
+
+- Il diametro locale viene convertito nel frame modello solo se la matrice applica una trasformazione affine con scala uniforme (rotazione/riflessione + traslazione + scala uniforme). Il diametro viene moltiplicato per quel fattore; scale non uniformi o shear restituiscono `not-verified` perché trasformerebbero la sezione in modo anisotropo e la sola misura scalare non sarebbe attendibile.
+- La ricerca del punto grip usa prima il bounding box di ogni triangolo come filtro, poi la distanza punto-triangolo; il budget massimo evita scansioni illimitate. Test su scala uniforme, scala non uniforme e budget.
+- Workflow `48310206897` sul commit `bf0757485b49a06bd123f9b33484da4a052fa13d` **verde**: 390/390 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
