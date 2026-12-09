@@ -32,17 +32,17 @@ export const TRAPPED = {
   /** Direzioni di accesso rettilineo da provare con la pinza per ogni campione. */
   toolDirections: 4,
   toolSampleStep: 2,
-};
-
-const NEEDLE_NOSE: NeedleNoseTool = {
-  jawWidthMm: 3,
-  jawThicknessMm: 1.5,
-  jawOpeningMm: 8,
-  neckWidthMm: 5,
-  neckThicknessMm: 3,
-  jawLengthMm: 18,
-  neckLengthMm: 20,
-  insertionLengthMm: 24,
+  /** Profilo indicativo di pinza a becco: modificabile in base all'utensile reale. */
+  needleNose: {
+    jawWidthMm: 3,
+    jawThicknessMm: 1.5,
+    jawOpeningMm: 8,
+    neckWidthMm: 5,
+    neckThicknessMm: 3,
+    jawLengthMm: 18,
+    neckLengthMm: 20,
+    insertionLengthMm: 24,
+  } satisfies NeedleNoseTool,
 };
 
 // 49 direzioni: 16 orizzontali, 16 a 35,3°, 16 a 15° e il basso.
@@ -257,7 +257,7 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
         const result = meshScene.checkNeedleNoseAccess({
           target: start,
           approach: [-d[0], -d[1], -d[2]] as [number, number, number],
-          tool: NEEDLE_NOSE,
+          tool: TRAPPED.needleNose,
           clearanceMm: 0.3,
           sampleStepMm: TRAPPED.toolSampleStep,
           maxSamples: 128,
