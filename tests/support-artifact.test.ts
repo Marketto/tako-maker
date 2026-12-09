@@ -15,6 +15,12 @@ const artifact = (overrides: Partial<SupportArtifact> = {}): SupportArtifact => 
 });
 
 describe('post-slicing support artifact contract', () => {
+  it('rejects null and malformed runtime values without throwing', () => {
+    expect(isIdentifiedSupport(null as unknown as SupportArtifact)).toBe(false);
+    expect(isIdentifiedSupport({} as SupportArtifact)).toBe(false);
+    expect(isIdentifiedSupport({ role: 'support' } as SupportArtifact)).toBe(false);
+  });
+
   it('accepts a valid support mesh with an explicit transform', () => {
     expect(validateSupportArtifact(artifact()).ok).toBe(true);
     expect(isIdentifiedSupport(artifact())).toBe(true);
