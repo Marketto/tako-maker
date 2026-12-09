@@ -68,8 +68,8 @@ export function collect3mfArtifacts(
   root.traverse((object) => {
     const mesh = object as Mesh;
     if (!mesh.isMesh || !mesh.geometry?.getAttribute('position')) return;
-    meshIndex += 1;
-    const baseId = object.name?.trim() || '3mf-mesh';
+    const objectName = object.name?.trim() || '';
+    const baseId = objectName || '3mf-mesh';
     let id = baseId;
     let suffix = 2;
     while (usedIds.has(id)) id = `${baseId}#${suffix++}`;
@@ -77,7 +77,7 @@ export function collect3mfArtifacts(
     const transform = [...mesh.matrixWorld.elements];
     artifacts.push({
       id,
-      role: supportObjectNames.has(object.name) ? 'support' : 'unknown',
+      role: supportObjectNames.has(objectName) ? 'support' : 'unknown',
       mesh: fromLocalGeometry(mesh.geometry),
       units: 'mm',
       transformToModel: transform,
