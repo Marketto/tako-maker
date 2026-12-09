@@ -66,6 +66,7 @@ export function parseGcodeSupportPaths(
   const warnings = new Set<string>();
   const position: Position = [null, null, null];
   const extrusionByTool = new Map<number, number>();
+  const flowPercentByTool = new Map<number, number>();
   let role: GcodeSupportRole | null = null;
   let tool = 0;
   let absolutePosition = true;
@@ -105,7 +106,8 @@ export function parseGcodeSupportPaths(
       ? oldE
       : absoluteExtrusion ? words.E * unitScale : oldE + words.E * unitScale;
     extrusionByTool.set(tool, nextE);
-    const extrusionDelta = nextE - oldE;
+    const commandedExtrusionDelta = nextE - oldE;
+    const extrusionDelta = commandedExtrusionDelta * (flowPercentByTool.get(tool) ?? 100) / 100;
     const end = positionCopy(position);
     const moved = !!start && !!end && !samePoint(start, end);
 
@@ -192,6 +194,19 @@ export function parseGcodeSupportPaths(
         if (volumetricExtrusion) warnings.add('volumetric-extrusion-not-converted');
         breakPath();
         continue;
+      case 'M221': {
+        if (words.S === undefined) continue;
+        const targetTool = words.T === undefined ? tool : words.T;
+        if (!Number.isInteger(targetTool) || targetTool < 0 ||
+            !Number.isFinite(words.S) || words.S < 0 || words.S > 1000) {
+          warnings.add('flow-rate-not-tracked');
+          breakPath();
+          continue;
+        }
+        flowPercentByTool.set(targetTool, words.S);
+        breakPath();
+        continue;
+      }
       case 'G10':
       case 'G11':
         warnings.add('firmware-retract-not-tracked');
