@@ -238,6 +238,8 @@ export function checkSupportArtifactRemovalCandidate(
   const {
     support,
     target,
+    targetToleranceMm,
+    maxTargetTriangles: maxTargetTrianglesInput,
     tool,
     minJawOpeningMm,
     accessSampleStepMm,
@@ -259,15 +261,15 @@ export function checkSupportArtifactRemovalCandidate(
   }
 
   if (!target || target.length !== 3 || !target.every(Number.isFinite) ||
-      !Number.isFinite(input.targetToleranceMm) || input.targetToleranceMm <= 0) {
+      !Number.isFinite(targetToleranceMm) || targetToleranceMm <= 0) {
     return { status: 'not-verified', stage: 'grip', reason: 'Punto di presa o tolleranza non validi' };
   }
-  const maxTargetTriangles = input.maxTargetTriangles ?? 200000;
+  const maxTargetTriangles = maxTargetTrianglesInput ?? 200000;
   if (!Number.isInteger(maxTargetTriangles) || maxTargetTriangles < 1) {
     return { status: 'not-verified', stage: 'grip', reason: 'Budget per verificare il punto di presa non valido' };
   }
   const targetOnSupport = targetTouchesSupportMesh(
-    target, transformed.mesh, input.targetToleranceMm, maxTargetTriangles,
+    target, transformed.mesh, targetToleranceMm, maxTargetTriangles,
   );
   if (targetOnSupport === null) {
     return { status: 'not-verified', stage: 'grip', reason: 'Budget insufficiente per localizzare il punto di presa sulla mesh' };
