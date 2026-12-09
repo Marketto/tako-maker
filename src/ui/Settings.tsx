@@ -97,9 +97,10 @@ function NeedleNoseSettings() {
     { key: 'insertionLengthMm', label: t('Profondità d’inserimento (mm)') },
   ];
   const update = (key: keyof NeedleNoseProfile, value: number) => {
-    if (!Number.isFinite(value) || value <= 0) return;
     setDraft((current) => ({ ...current, [key]: value }));
   };
+  const valid = Object.values(draft).every((value) => Number.isFinite(value) && value > 0) &&
+    draft.insertionLengthMm <= draft.jawLengthMm + draft.neckLengthMm;
   return (
     <section>
       <h3>{t('Pinza a becco')}</h3>
@@ -127,7 +128,7 @@ function NeedleNoseSettings() {
           ))}
         </div>
         <div className="row gap wrap">
-          <SeaButton onClick={() => store.setSetup({ ...setup, needleNoseTool: { ...draft } })}>
+          <SeaButton disabled={!valid} onClick={() => store.setSetup({ ...setup, needleNoseTool: { ...draft } })}>
             {t('Salva profilo pinza')}
           </SeaButton>
           <SeaButton variant="secondary" onClick={() => {
