@@ -187,16 +187,22 @@ export function validate3mfMillimeterUnits(data: ArrayBuffer): void {
 }
 
 /** Importa un 3MF conservando mesh separate, ruoli prudenti e trasformazioni. */
-export async function import3mfArtifacts(
-  file: File,
+export function import3mfArtifactsFromBuffer(
+  buffer: ArrayBuffer,
   source: { slicer?: string; version?: string } = {},
-): Promise<SupportArtifact[]> {
-  const buffer = await file.arrayBuffer();
+): SupportArtifact[] {
   const supportObjectNames = inspect3mfArchive(buffer);
   const scene = new ThreeMFLoader().parse(buffer) as Object3D;
   const artifacts = collect3mfArtifacts(scene, source, supportObjectNames);
   if (!artifacts.length) throw new Error(t('Il file 3MF non contiene mesh'));
   return artifacts;
+}
+
+export async function import3mfArtifacts(
+  file: File,
+  source: { slicer?: string; version?: string } = {},
+): Promise<SupportArtifact[]> {
+  return import3mfArtifactsFromBuffer(await file.arrayBuffer(), source);
 }
 
 export async function importModelFile(file: File): Promise<RawMesh> {
