@@ -23,6 +23,7 @@ describe('traduzioni', () => {
       const englishFallbackKeys = [
         '{parts}: il profilo di pinza provato incontra ostacoli lungo le traiettorie rettilinee campionate per circa {area} mm² di supporti in una zona interna a {inside}. La rimozione non è dimostrata impossibile.',
         '{parts}: l’accesso della pinza a circa {area} mm² di supporti in una zona interna a {inside} non è stato verificato completamente. Non è possibile concludere se siano rimovibili.',
+        'Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore',
       ];
       const missing = Object.keys(source).filter((k) => !dict[k]?.trim() && !englishFallbackKeys.includes(k));
       for (const k of englishFallbackKeys) expect(source[k]).toBeTruthy();
