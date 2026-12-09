@@ -102,5 +102,7 @@ Anche il dettaglio della domanda e il prompt all'assistente sono stati resi coer
 
 - `ToolAccessInput` accetta ora `rollRadians`: la pinza può essere ruotata attorno al proprio asse di avvicinamento senza cambiare la direzione di inserimento. Il controllo AABB e quello mesh applicano la stessa base ruotata a becchi e collo.
 - Aggiunti test sia per il pre-screening AABB sia per le mesh: in un corridoio stretto lungo un asse l'orientamento predefinito collide, la rotazione di 90° libera il passaggio; una rotazione non finita viene rifiutata.
-- Questa è una verifica di orientamento durante l'inserimento rettilineo, non una simulazione di rotazione dentro la cavità, presa o estrazione. L'integrazione nel campionamento automatico di `trappedSupports` e la valutazione del costo computazionale restano da fare.
-- Commit: `8252179` (funzione), `4c0d481` e `051a7f2` (test). I controlli GitHub non mostrano ancora workflow o status check associati ai nuovi commit; la CI resta da verificare.
+- Questa è una verifica di orientamento durante l'inserimento rettilineo, non una simulazione di rotazione dentro la cavità, presa o estrazione.
+- `trappedSupports` prova ora due orientamenti distinti (0° e 90°) per ciascuna delle direzioni di accesso campionate. La pinza è simmetrica rispetto a una rotazione di 180°, quindi questi due assetti coprono le due configurazioni ortogonali senza esplorare angoli ridondanti. Il numero di campioni di superficie resta limitato dal budget esistente.
+- La prima CI ha individuato un errore: i volumi mesh erano ruotati ma gli offset che separano i becchi no. Corretto in `f56b779`; la CI `48282632358` è verde (353/353 test, build connettore MCP, build principale e fallback 404 superati).
+- Integrazione degli orientamenti nel rilevatore: commit `0acea5c`; CI `48282798003` in esecuzione al momento dell'aggiornamento.
