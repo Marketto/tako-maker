@@ -255,8 +255,11 @@ function meshTriangles(meshes: TriangleMesh[]): Triangle[] | null {
 
 function buildBvh(triangles: Triangle[]): BvhNode | null {
   if(!triangles.length) return null;
-  const min:Vec3=[0,1,2].map(k=>Math.min(...triangles.map(t=>t.min[k]))) as unknown as Vec3;
-  const max:Vec3=[0,1,2].map(k=>Math.max(...triangles.map(t=>t.max[k]))) as unknown as Vec3;
+  const min:Vec3=[Infinity,Infinity,Infinity],max:Vec3=[-Infinity,-Infinity,-Infinity];
+  for(const t of triangles) for(let k=0;k<3;k++) {
+    min[k]=Math.min(min[k],t.min[k]);
+    max[k]=Math.max(max[k],t.max[k]);
+  }
   if(triangles.length<=8) return {min,max,triangles};
   const ranges=[0,1,2].map(k=>Math.max(...triangles.map(t=>t.center[k]))-Math.min(...triangles.map(t=>t.center[k])));
   const axis=ranges.indexOf(Math.max(...ranges));
@@ -304,9 +307,8 @@ function bvhCollision(node:BvhNode|null,center:Vec3,axes:[Vec3,Vec3,Vec3],half:V
     }
     return -1;
   }
-  return bvhCollision(node.left??null,center,axes,half,pad) >= 0
-    ? bvhCollision(node.left??null,center,axes,half,pad)
-    : bvhCollision(node.right??null,center,axes,half,pad);
+  const left=bvhCollision(node.left??null,center,axes,half,pad);
+  return left>=0 ? left : bvhCollision(node.right??null,center,axes,half,pad);
 }
 
 /**
