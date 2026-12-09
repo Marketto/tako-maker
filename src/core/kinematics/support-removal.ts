@@ -211,6 +211,60 @@ function targetTouchesSupportMesh(
   return false;
 }
 
+function transformGripAxisToModel(artifact: SupportArtifact): Vec3 | null {
+  const local = artifact.grip?.axis;
+  if (!local) return null;
+  const matrix = artifact.transformToModel;
+  const axis: Vec3 = [
+    matrix[0] * local[0] + matrix[4] * local[1] + matrix[8] * local[2],
+    matrix[1] * local[0] + matrix[5] * local[1] + matrix[9] * local[2],
+    matrix[2] * local[0] + matrix[6] * local[1] + matrix[10] * local[2],
+  ];
+  const length = Math.hypot(...axis);
+  if (!Number.isFinite(length) || length < 1e-9) return null;
+  return [axis[0] / length, axis[1] / length, axis[2] / length];
+}
+
+function preferredGripRoll(approach: Vec3, supportAxis: Vec3): number | null {
+  const approachLength = Math.hypot(...approach);
+  if (!Number.isFinite(approachLength) || approachLength < 1e-9) return null;
+  const z: Vec3 = [
+    approach[0] / approachLength,
+    approach[1] / approachLength,
+    approach[2] / approachLength,
+  ];
+  const projection = supportAxis[0] * z[0] + supportAxis[1] * z[1] + supportAxis[2] * z[2];
+  const projectedAxis: Vec3 = [
+    supportAxis[0] - z[0] * projection,
+    supportAxis[1] - z[1] * projection,
+    supportAxis[2] - z[2] * projection,
+  ];
+  const projectedLength = Math.hypot(...projectedAxis);
+  if (!Number.isFinite(projectedLength) || projectedLength < 1e-6) return null;
+
+  const seed: Vec3 = Math.abs(z[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0];
+  const cross = (a: Vec3, b: Vec3): Vec3 => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+  const normalize = (v: Vec3): Vec3 => {
+    const length = Math.hypot(...v);
+    return [v[0] / length, v[1] / length, v[2] / length];
+  };
+  const x = normalize(cross(seed, z));
+  const baseY = normalize(cross(z, x));
+  const target: Vec3 = [
+    projectedAxis[0] / projectedLength,
+    projectedAxis[1] / projectedLength,
+    projectedAxis[2] / projectedLength,
+  ];
+  const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  // Il long-axis del supporto viene allineato all'asse di larghezza delle ganasce;
+  // la direzione di apertura resta trasversale al supporto.
+  return Math.atan2(-dot(target, x), dot(target, baseY));
+}
+
 function uniformTransformScale(matrix: readonly number[]): number | null {
   const columns: [Vec3, Vec3, Vec3] = [
     [matrix[0], matrix[1], matrix[2]],
@@ -342,7 +396,19 @@ export function checkSupportArtifactRemovalCandidate(
     };
   }
 
-  const rolls = rollRadians ?? [0, Math.PI / 2];
+  let rolls = rollRadians ?? [0, Math.PI / 2];
+  if (rollRadians === undefined && support.grip?.axis) {
+    const supportAxis = transformGripAxisToModel(support);
+    const alignedRoll = supportAxis ? preferredGripRoll(input.approach, supportAxis) : null;
+    if (alignedRoll === null) {
+      return {
+        status: 'not-verified',
+        stage: 'grip',
+        reason: 'L’asse locale del supporto è parallelo all’avvicinamento o non può essere trasformato: orientamento della presa non verificabile',
+      };
+    }
+    rolls = [alignedRoll];
+  }
   if (!Array.isArray(rolls) || !rolls.length || rolls.length > 16 || !rolls.every(Number.isFinite)) {
     return { status: 'not-verified', stage: 'access', reason: 'Orientamenti pinza non validi' };
   }
