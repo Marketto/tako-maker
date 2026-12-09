@@ -3,7 +3,7 @@ import { strFromU8, unzipSync } from 'fflate';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
 import type { RawMesh } from './evaluate';
-import type { SupportArtifact } from './support-artifact';
+import type { SupportArtifact, SupportArtifactRole } from './support-artifact';
 import { t } from '../../i18n';
 
 /* Importa STL o 3MF scaricati dall'utente come RawMesh per la visualizzazione. */
@@ -59,6 +59,7 @@ function normalize(m: RawMesh): RawMesh {
 export function collect3mfArtifacts(
   root: Object3D,
   source: { slicer?: string; version?: string } = {},
+  supportObjectNames: ReadonlySet<string> = new Set(),
 ): SupportArtifact[] {
   root.updateMatrixWorld(true);
   const artifacts: SupportArtifact[] = [];
@@ -76,7 +77,7 @@ export function collect3mfArtifacts(
     const transform = [...mesh.matrixWorld.elements];
     artifacts.push({
       id,
-      role: 'unknown',
+      role: supportObjectNames.has(object.name) ? 'support' : 'unknown',
       mesh: fromLocalGeometry(mesh.geometry),
       units: 'mm',
       transformToModel: transform,
@@ -84,6 +85,72 @@ export function collect3mfArtifacts(
     });
   });
   return artifacts;
+}
+
+/**
+ * Reads explicit 3MF Core support object declarations.
+ *
+ * Only named objects with a direct mesh and type="support" or
+ * type="solidsupport" are eligible. Names must resolve unambiguously across
+ * every model part in the archive; composites, unnamed objects and conflicts
+ * stay unknown. This avoids guessing roles from vendor names or mesh shape.
+ */
+export function collect3mfSupportObjectNames(data: ArrayBuffer): Set<string> {
+  const files = unzipSync(new Uint8Array(data));
+  const models = Object.entries(files).filter(([path]) =>
+    /^3D\/(?:[^/]+\.model|.+\/.+\.model)$/i.test(path),
+  );
+  const candidates = new Map<string, SupportArtifactRole | null>();
+
+  const decodeAttribute = (value: string): string => value.replace(
+    /&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt);/gi,
+    (_entity, token: string) => {
+      const lower = token.toLowerCase();
+      if (lower === 'amp') return '&';
+      if (lower === 'quot') return '"';
+      if (lower === 'apos') return "'";
+      if (lower === 'lt') return '<';
+      if (lower === 'gt') return '>';
+      const codePoint = lower.startsWith('#x')
+        ? Number.parseInt(lower.slice(2), 16)
+        : Number.parseInt(lower.slice(1), 10);
+      return Number.isFinite(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : '';
+    },
+  );
+
+  for (const [, bytes] of models) {
+    const xml = strFromU8(bytes);
+    for (const match of xml.matchAll(/<object\b([^>]*)>([\s\S]*?)<\/object>/gi)) {
+      const attributes = match[1];
+      const body = match[2];
+      if (!/<mesh\b/i.test(body) || /<components\b/i.test(body)) continue;
+
+      const nameMatch = attributes.match(/\bname\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      const rawName = nameMatch?.[1] ?? nameMatch?.[2];
+      if (!rawName) continue;
+      const name = decodeAttribute(rawName).trim();
+      if (!name) continue;
+
+      const typeMatch = attributes.match(/\btype\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      const type = (typeMatch?.[1] ?? typeMatch?.[2] ?? 'model').toLowerCase();
+      const role: SupportArtifactRole | null =
+        type === 'support' || type === 'solidsupport' ? 'support' : null;
+
+      if (candidates.has(name)) {
+        if (candidates.get(name) !== role) candidates.set(name, null);
+      } else {
+        candidates.set(name, role);
+      }
+    }
+  }
+
+  return new Set(
+    [...candidates.entries()]
+      .filter((entry): entry is [string, 'support'] => entry[1] === 'support')
+      .map(([name]) => name),
+  );
 }
 
 /**
@@ -116,7 +183,8 @@ export async function import3mfArtifacts(
   const buffer = await file.arrayBuffer();
   validate3mfMillimeterUnits(buffer);
   const scene = new ThreeMFLoader().parse(buffer) as Object3D;
-  const artifacts = collect3mfArtifacts(scene, source);
+  const supportObjectNames = collect3mfSupportObjectNames(buffer);
+  const artifacts = collect3mfArtifacts(scene, source, supportObjectNames);
   if (!artifacts.length) throw new Error(t('Il file 3MF non contiene mesh'));
   return artifacts;
 }
