@@ -198,10 +198,25 @@ function targetTouchesSupportMesh(
   return false;
 }
 
+function transformGripPointToModel(artifact: SupportArtifact): Vec3 | null {
+  const local = artifact.grip?.position;
+  if (!local) return null;
+  const matrix = artifact.transformToModel;
+  const x = local[0];
+  const y = local[1];
+  const z = local[2];
+  const w = matrix[3] * x + matrix[7] * y + matrix[11] * z + matrix[15];
+  if (!Number.isFinite(w) || Math.abs(w) < 1e-12) return null;
+  const point: Vec3 = [
+    (matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12]) / w,
+    (matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13]) / w,
+    (matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14]) / w,
+  ];
+  return point.every(Number.isFinite) ? point : null;
+}
+
 export interface SupportArtifactRemovalCandidateInput extends SupportArtifactExtractionInput {
-  /** Punto di presa nel frame del modello, da verificare sulla superficie mesh. */
-  target: Vec3;
-  /** Tolleranza massima per associare il punto di presa alla superficie del supporto. */
+  /** Tolleranza massima per associare la posizione grip locale alla superficie del supporto. */
   targetToleranceMm: number;
   maxTargetTriangles?: number;
   tool: NeedleNoseTool;
@@ -240,7 +255,6 @@ export function checkSupportArtifactRemovalCandidate(
   }
   const {
     support,
-    target,
     targetToleranceMm,
     maxTargetTriangles: maxTargetTrianglesInput,
     extractionDirection,
@@ -264,9 +278,12 @@ export function checkSupportArtifactRemovalCandidate(
     return { status: 'not-verified', stage: 'artifact', reason: 'Trasformazione non verificabile: ' + transformed.reason };
   }
 
-  if (!target || target.length !== 3 || !target.every(Number.isFinite) ||
-      !Number.isFinite(targetToleranceMm) || targetToleranceMm <= 0) {
-    return { status: 'not-verified', stage: 'grip', reason: 'Punto di presa o tolleranza non validi' };
+  if (!support.grip?.position) {
+    return { status: 'not-verified', stage: 'grip', reason: 'Posizione locale del punto di presa non disponibile' };
+  }
+  const target = transformGripPointToModel(support);
+  if (!target || !Number.isFinite(targetToleranceMm) || targetToleranceMm <= 0) {
+    return { status: 'not-verified', stage: 'grip', reason: 'Punto di presa trasformato o tolleranza non validi' };
   }
   const maxTargetTriangles = maxTargetTrianglesInput ?? 200000;
   if (!Number.isInteger(maxTargetTriangles) || maxTargetTriangles < 1) {
