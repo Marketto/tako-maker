@@ -34,6 +34,12 @@ describe('post-slicing support artifact contract', () => {
     expect(validateSupportArtifact(artifact({ transformToModel: matrix }))).toMatchObject({ ok: false, reason: 'invalid-transform' });
   });
 
+  it('rejects non-finite local grip positions', () => {
+    expect(validateSupportArtifact(artifact({
+      grip: { diameterMm: 2, position: [Number.NaN, 0, 0] },
+    }))).toMatchObject({ ok: false, reason: 'invalid-grip-position' });
+  });
+
   it('rejects guessed or invalid grip dimensions', () => {
     expect(validateSupportArtifact(artifact({ grip: { diameterMm: 0 } }))).toMatchObject({ ok: false, reason: 'invalid-grip-diameter' });
     expect(validateSupportArtifact(artifact({ grip: { diameterMm: 2, axis: [0, 0, 0] } }))).toMatchObject({ ok: false, reason: 'invalid-grip-axis' });
