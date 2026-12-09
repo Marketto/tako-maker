@@ -43,6 +43,7 @@ describe('supporti intrappolati', () => {
     const q = a.questions.find((x) => x.key.startsWith('trapped:') && x.key.includes('ruota'))!;
     expect(q.text).toContain('«Ruota»');
     expect(q.text).toContain('«Guscio»');
+    expect(q.text).toMatch(/non è dimostrata impossibile|non è possibile concludere/i);
     const sep = q.options.find((o) => o.id === 'separate')!;
     const d2 = applyOps(housing('closed'), sep.ops!);
     expect(d2.printPlan.strategy).toBe('separate');
@@ -81,7 +82,8 @@ describe('supporti intrappolati', () => {
     };
     const { a } = await run(d);
     const q = a.questions.find((x) => x.key.startsWith('trapped:'))!;
-    expect(q.text).toContain('al suo interno');
+    expect(q.text).toContain('zona interna a «Cubo»');
+    expect(q.text).toContain('non è dimostrata impossibile');
     expect(q.options.map((o) => o.id)).toEqual(['split', 'keep']);
   });
 });
