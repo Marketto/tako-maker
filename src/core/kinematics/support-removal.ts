@@ -114,9 +114,95 @@ export function checkSupportArtifactExtraction(
 }
 
 
+function distanceSquared(a: Vec3, b: Vec3): number {
+  const x = a[0] - b[0];
+  const y = a[1] - b[1];
+  const z = a[2] - b[2];
+  return x * x + y * y + z * z;
+}
+
+function pointTriangleDistanceSquared(point: Vec3, a: Vec3, b: Vec3, c: Vec3): number {
+  const sub = (left: Vec3, right: Vec3): Vec3 => [
+    left[0] - right[0], left[1] - right[1], left[2] - right[2],
+  ];
+  const dot = (left: Vec3, right: Vec3) =>
+    left[0] * right[0] + left[1] * right[1] + left[2] * right[2];
+  const addScaled = (origin: Vec3, axis: Vec3, scale: number): Vec3 => [
+    origin[0] + axis[0] * scale,
+    origin[1] + axis[1] * scale,
+    origin[2] + axis[2] * scale,
+  ];
+  const ab = sub(b, a);
+  const ac = sub(c, a);
+  const ap = sub(point, a);
+  const d1 = dot(ab, ap);
+  const d2 = dot(ac, ap);
+  if (d1 <= 0 && d2 <= 0) return distanceSquared(point, a);
+
+  const bp = sub(point, b);
+  const d3 = dot(ab, bp);
+  const d4 = dot(ac, bp);
+  if (d3 >= 0 && d4 <= d3) return distanceSquared(point, b);
+
+  const vc = d1 * d4 - d3 * d2;
+  if (vc <= 0 && d1 >= 0 && d3 <= 0) {
+    const v = d1 / (d1 - d3);
+    return distanceSquared(point, addScaled(a, ab, v));
+  }
+
+  const cp = sub(point, c);
+  const d5 = dot(ab, cp);
+  const d6 = dot(ac, cp);
+  if (d6 >= 0 && d5 <= d6) return distanceSquared(point, c);
+
+  const vb = d5 * d2 - d1 * d6;
+  if (vb <= 0 && d2 >= 0 && d6 <= 0) {
+    const w = d2 / (d2 - d6);
+    return distanceSquared(point, addScaled(a, ac, w));
+  }
+
+  const va = d3 * d6 - d5 * d4;
+  if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) {
+    const edge = sub(c, b);
+    const w = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+    return distanceSquared(point, addScaled(b, edge, w));
+  }
+
+  const denominator = va + vb + vc;
+  if (Math.abs(denominator) < 1e-20) return Number.POSITIVE_INFINITY;
+  const inverse = 1 / denominator;
+  const v = vb * inverse;
+  const w = vc * inverse;
+  return distanceSquared(point, addScaled(addScaled(a, ab, v), ac, w));
+}
+
+function targetTouchesSupportMesh(
+  target: Vec3,
+  mesh: TriangleMesh,
+  toleranceMm: number,
+  maxTriangles: number,
+): boolean | null {
+  const triangleCount = mesh.indices.length / 3;
+  if (triangleCount > maxTriangles) return null;
+  const toleranceSquared = toleranceMm * toleranceMm;
+  for (let i = 0; i < mesh.indices.length; i += 3) {
+    const aIndex = mesh.indices[i] * 3;
+    const bIndex = mesh.indices[i + 1] * 3;
+    const cIndex = mesh.indices[i + 2] * 3;
+    const a: Vec3 = [mesh.positions[aIndex], mesh.positions[aIndex + 1], mesh.positions[aIndex + 2]];
+    const b: Vec3 = [mesh.positions[bIndex], mesh.positions[bIndex + 1], mesh.positions[bIndex + 2]];
+    const c: Vec3 = [mesh.positions[cIndex], mesh.positions[cIndex + 1], mesh.positions[cIndex + 2]];
+    if (pointTriangleDistanceSquared(target, a, b, c) <= toleranceSquared) return true;
+  }
+  return false;
+}
+
 export interface SupportArtifactRemovalCandidateInput extends SupportArtifactExtractionInput {
-  /** Punto di presa nel frame del modello, distinto dal centro della mesh. */
+  /** Punto di presa nel frame del modello, da verificare sulla superficie mesh. */
   target: Vec3;
+  /** Tolleranza massima per associare il punto di presa alla superficie del supporto. */
+  targetToleranceMm: number;
+  maxTargetTriangles?: number;
   tool: NeedleNoseTool;
   minJawOpeningMm?: number;
   accessSampleStepMm?: number;
@@ -170,6 +256,24 @@ export function checkSupportArtifactRemovalCandidate(
   const transformed = transformSupportArtifactToModel(support);
   if (!transformed.ok) {
     return { status: 'not-verified', stage: 'artifact', reason: 'Trasformazione non verificabile: ' + transformed.reason };
+  }
+
+  if (!target || target.length !== 3 || !target.every(Number.isFinite) ||
+      !Number.isFinite(input.targetToleranceMm) || input.targetToleranceMm <= 0) {
+    return { status: 'not-verified', stage: 'grip', reason: 'Punto di presa o tolleranza non validi' };
+  }
+  const maxTargetTriangles = input.maxTargetTriangles ?? 200000;
+  if (!Number.isInteger(maxTargetTriangles) || maxTargetTriangles < 1) {
+    return { status: 'not-verified', stage: 'grip', reason: 'Budget per verificare il punto di presa non valido' };
+  }
+  const targetOnSupport = targetTouchesSupportMesh(
+    target, transformed.mesh, input.targetToleranceMm, maxTargetTriangles,
+  );
+  if (targetOnSupport === null) {
+    return { status: 'not-verified', stage: 'grip', reason: 'Budget insufficiente per localizzare il punto di presa sulla mesh' };
+  }
+  if (!targetOnSupport) {
+    return { status: 'not-verified', stage: 'grip', reason: 'Il punto di presa non coincide con la superficie della mesh del supporto' };
   }
 
   const rolls = rollRadians ?? [0, Math.PI / 2];
