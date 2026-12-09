@@ -1,5 +1,6 @@
+import { strToU8, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
-import { parseSlicerStatistics } from '../src/core/geometry/slicer-statistics';
+import { parseEmbeddedSlicerStatistics, parseSlicerStatistics } from '../src/core/geometry/slicer-statistics';
 
 const sample = {
   version: 1,
@@ -59,6 +60,23 @@ describe('statistiche supporti post-slicing', () => {
     expect(result.totalSupportWeightG).toBeNull();
     expect(result.objects[0].supportWeightG).toBeNull();
     expect(result.warnings).toContain('support-statistics-incomplete');
+  });
+
+  it('estrae i rapporti statistics.json incorporati nei 3MF sliced', () => {
+    const archive = zipSync({
+      'Metadata/plate_1.statistics.json': strToU8(JSON.stringify(sample)),
+      'Metadata/other.json': strToU8('{}'),
+      '3D/3dmodel.model': strToU8('<model />'),
+    });
+    const embedded = parseEmbeddedSlicerStatistics(archive);
+    expect(embedded).toHaveLength(1);
+    expect(embedded[0].path).toBe('Metadata/plate_1.statistics.json');
+    expect(embedded[0].statistics.totalSupportVolumeMm3).toBe(16);
+  });
+
+  it('ignora archivi non ZIP o senza statistiche riconosciute', () => {
+    expect(parseEmbeddedSlicerStatistics(new Uint8Array([1, 2, 3]))).toEqual([]);
+    expect(parseEmbeddedSlicerStatistics(zipSync({ 'Metadata/other.json': strToU8('{}') }))).toEqual([]);
   });
 
   it('non accetta numeri negativi o non finiti', () => {
