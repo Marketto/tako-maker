@@ -64,3 +64,13 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
   - Per la stampa del supporto Nordli lo slicer ha messo gli oggetti in diagonale: un pezzo era stretto e lungo quasi quanto la larghezza del piatto.
   - Idea: in `core`, provare la diagonale quando un pezzo lungo non entra dritto o lascia poco spazio.
 - **Tema marino.** Il kelp è disegnato solo nei generatori dei mockup (`tools/mockup/`): manca in `src/ui/sea/shapes.ts`.
+
+
+## Integrazione dei supporti reali dello slicer (09/12)
+
+- [ ] **Ottenere geometria post-slicing identificabile.** Printopus genera progetti 3MF/STL e imposta l'uso dei supporti, ma non esegue lo slicing: le mesh analizzate da `trappedSupports()` sono quelle del modello, non i supporti auto-generati. Il 3MF di progetto non contiene la mesh dei supporti generati dopo lo slicing.
+- [ ] Raccogliere file reali post-slicing per ogni slicer da supportare (almeno Bambu Studio/Orca e PrusaSlicer) e verificare quali dati sono effettivamente disponibili: mesh supporti separata, volumi/istanze, G-code con marcatori di feature o soltanto traiettorie estruse. Non presumere che i formati abbiano la stessa struttura.
+- [ ] Definire un contratto `SupportArtifact` esplicito: mesh del supporto, sistema di coordinate/trasformazione, unità, identificativo/provenienza e riferimenti alle mesh ostacolo. Il diametro/asse di presa deve essere opzionale e provenire da una misura o da geometria analizzata, non da una costante arbitraria.
+- [ ] Non riutilizzare `importModelFile()` come import diretto dei supporti: oggi unisce le mesh STL/3MF e le normalizza all'origine, perdendo identità e coordinate assolute necessarie alla collisione. Creare un percorso dedicato solo dopo aver verificato il formato sorgente scelto.
+- [ ] Collegare l'artefatto post-slicing alla simulazione di apertura/chiusura dei becchi e alla traiettoria mesh di estrazione. Se manca geometria identificabile o il budget è insufficiente, restituire `not-verified`; non dedurre che il supporto sia estraibile.
+- [ ] Prima di aggiungere parser o dipendenze, documentare i campioni reali, i limiti di versione e i test fixture. Evitare di legarsi a un solo slicer o a un formato non stabile.
