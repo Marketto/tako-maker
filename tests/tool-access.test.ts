@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkNeedleNoseAccess, checkNeedleNoseMeshAccess, checkSupportExtraction, type NeedleNoseTool, type TriangleMesh } from '../src/core/kinematics/tool-access';
+import { checkNeedleNoseAccess, checkNeedleNoseGripFit, checkNeedleNoseMeshAccess, checkSupportExtraction, type NeedleNoseTool, type TriangleMesh } from '../src/core/kinematics/tool-access';
 
 const tool: NeedleNoseTool = {
   jawWidthMm: 3,
@@ -132,6 +132,27 @@ describe('accesso pinza a becco su mesh triangolari', () => {
       target:[0,0,0],approach:[0,0,1],tool,obstacles:[],
       sampleStepMm:0.1,maxSamples:10,
     }).status).toBe('not-verified');
+  });
+});
+
+describe('compatibilità dimensionale della presa con pinza a becco', () => {
+  it('accetta un supporto che rientra nell’apertura utile', () => {
+    const r = checkNeedleNoseGripFit({ tool, supportDiameterMm: 2, clearanceMm: 0.2, minJawOpeningMm: 1 });
+    expect(r.status).toBe('grip-fit');
+    if (r.status === 'grip-fit') expect(r.note).toContain('non sono verificati');
+  });
+
+  it('rifiuta un supporto più largo dell’apertura massima', () => {
+    expect(checkNeedleNoseGripFit({ tool, supportDiameterMm: 9 }).status).toBe('blocked');
+  });
+
+  it('rifiuta un supporto sotto la minima apertura configurata', () => {
+    expect(checkNeedleNoseGripFit({ tool, supportDiameterMm: 0.4, minJawOpeningMm: 0.5 }).status).toBe('blocked');
+  });
+
+  it('rifiuta misure non valide', () => {
+    expect(checkNeedleNoseGripFit({ tool, supportDiameterMm: 0 }).status).toBe('invalid');
+    expect(checkNeedleNoseGripFit({ tool, supportDiameterMm: 2, clearanceMm: -1 }).status).toBe('invalid');
   });
 });
 
