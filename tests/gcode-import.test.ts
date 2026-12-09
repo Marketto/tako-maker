@@ -19,6 +19,7 @@ describe('G-code support path adapter', () => {
     ].join('\n');
 
     const result = parseGcodeSupportPaths(gcode, { slicer: 'fixture', version: '1' });
+    expect(result.warnings).toEqual([]);
     expect(result.paths).toHaveLength(2);
     expect(result.paths[0]).toMatchObject({
       role: 'support',
