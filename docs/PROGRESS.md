@@ -184,3 +184,12 @@ Verifica successiva dopo l'aggiornamento della descrizione PR e della documentaz
 - Riferimenti di formato: [Prusa G-code Viewer](https://help.prusa3d.com/article/prusaslicer-g-code-viewer_193152) documenta i commenti `;TYPE:` e le informazioni aggiunte da PrusaSlicer 2.3+; [OrcaSlicer McpTools.hpp](https://github.com/OrcaSlicer/OrcaSlicer/blob/0299b5c2d78bd87094430245e85ab8293f7b77a1/src/slic3r/GUI/Mcp/McpTools.hpp) fa riferimento ai nomi inglesi dei tag `;FEATURE:`.
 - Questi sono adapter iniziali basati sui commenti, non certificazione di compatibilità con ogni versione/slicer. Restano fixture G-code reali, validazione delle varianti effettive Anycubic/Bambu/Orca/Prusa/Cura e ricostruzione volumetrica (se fattibile) prima di usare i percorsi per la verifica di presa.
 - CI sul nuovo HEAD da verificare.
+
+
+### Correzione del primo test G-code e verifica CI (09/12)
+
+Il primo workflow `48303337189` ha rilevato che il parser non produceva percorsi: `positionCopy()` restituiva un riferimento alla stessa tupla mutabile, quindi la posizione iniziale cambiava insieme a quella finale e ogni segmento risultava di lunghezza zero. Corretto creando una copia effettiva dei tre assi. Raffinato anche `G28` per non assumere che gli assi non richiesti siano stati homed; aggiunto un test dedicato. Il test di diagnostica ora controlla che un file con marcatori e movimenti supporto espliciti non produca avvisi.
+
+Il workflow `48303829116` sul commit `7dde1f40a3588d0b387b7ce4626a503a70b5ef7f` è **verde**: 370/370 test in 43 file; build connettore MCP, typecheck/build principale e fallback 404 superati. Il deploy è saltato perché la PR è draft.
+
+**Limiti del parser G-code:** gli archi G2/G3 sono dichiarati incompleti; non sono ancora coperti tutti i comandi firmware, i formati compressi o le varianti dei commenti. I percorsi sono solo centrolinee e non rappresentano il volume del supporto. Prima di collegarli alla simulazione di presa servono fixture reali da slicer e una ricostruzione volumetrica attendibile (larghezza/altezza o mesh esportata); in assenza, l'esito resta `not-verified`.
