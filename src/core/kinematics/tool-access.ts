@@ -275,8 +275,8 @@ export interface MeshSupportExtractionInput {
 export type MeshSupportExtractionResult =
   | { status: 'invalid'; reason: string }
   | { status: 'blocked'; atMm: number; obstacleIndex: number; supportTriangleIndex: number; testedTriangleQueries: number }
-  | { status: 'not-verified'; reason: string; testedObbQueries: number }
-  | { status: 'path-clear'; samples: number; testedObbQueries: number; note: string };
+  | { status: 'not-verified'; reason: string; testedTriangleQueries: number }
+  | { status: 'path-clear'; samples: number; testedTriangleQueries: number; note: string };
 
 export interface MeshToolAccessInput extends Omit<ToolAccessInput, 'obstacles'> {
   /** Mesh reali delle parti che possono ostacolare l'utensile. */
@@ -443,11 +443,11 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
   const step = input.sampleStepMm ?? 1;
   const clearance = input.clearanceMm ?? 0.3;
   const maxSamples = input.maxSamples ?? 512;
-  const maxObbQueries = input.maxObbQueries ?? 200000;
+  const maxTriangleQueries = input.maxTriangleQueries ?? 200000;
   if (!Number.isFinite(initialRelease) || initialRelease < 0 ||
       !finitePositive(step) || !Number.isFinite(clearance) || clearance < 0 ||
       !Number.isInteger(maxSamples) || maxSamples < 2 ||
-      !Number.isInteger(maxObbQueries) || maxObbQueries < 1) {
+      !Number.isInteger(maxTriangleQueries) || maxTriangleQueries < 1) {
     return { status: 'invalid', reason: 'Distanza iniziale, passo, gioco o budget non validi' };
   }
 
@@ -459,11 +459,11 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
   const bvh = buildBvh(obstacleTriangles);
   const samples = Math.ceil(input.extractionDistanceMm / step) + 1;
   if (!Number.isFinite(samples) || samples > maxSamples) {
-    return { status: 'not-verified', reason: 'Budget di campionamento insufficiente per l’estrazione mesh', testedObbQueries: 0 };
+    return { status: 'not-verified', reason: 'Budget di campionamento insufficiente per l’estrazione mesh', testedTriangleQueries: 0 };
   }
 
   const sweptClearance = clearance + step / 2;
-  let testedObbQueries = 0;
+  let testedTriangleQueries = 0;
   for (let sample = 0; sample < samples; sample++) {
     const distance = initialRelease + Math.min(sample * step, input.extractionDistanceMm);
     const shift: Vec3 = [
@@ -472,11 +472,11 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
       -input.approach[2] * distance,
     ];
     for (let supportIndex = 0; supportIndex < supportTriangles.length; supportIndex++) {
-      if (++testedObbQueries > maxObbQueries) {
+      if (++testedTriangleQueries > maxTriangleQueries) {
         return {
           status: 'not-verified',
           reason: 'Budget di collisioni triangolo/BVH insufficiente: estrazione non verificata',
-          testedObbQueries: testedObbQueries - 1,
+          testedTriangleQueries: testedTriangleQueries - 1,
         };
       }
       const aabb = supportTriangleAabb(supportTriangles[supportIndex], shift);
@@ -487,7 +487,7 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
           atMm: distance,
           obstacleIndex,
           supportTriangleIndex: supportIndex,
-          testedObbQueries,
+          testedTriangleQueries,
         };
       }
     }
@@ -496,7 +496,7 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
   return {
     status: 'path-clear',
     samples,
-    testedObbQueries,
+    testedTriangleQueries,
     note: initialRelease > 0
       ? 'Solo traslazione rigida mesh verificata dopo il distacco iniziale assunto. Presa, rotazione, flessione e forza non sono verificate.'
       : 'Solo traslazione rigida mesh verificata. Il supporto è assunto già staccato; presa, rotazione, flessione e distacco iniziale non sono verificati.',
