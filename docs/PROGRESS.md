@@ -325,3 +325,12 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Se l'asse è disponibile e non parallelo alla direzione di avvicinamento, `checkSupportArtifactRemovalCandidate()` trasforma l'asse nel frame modello e calcola il roll della pinza per allineare la larghezza delle ganasce all'asse del supporto, mantenendo l'apertura trasversale. Se l'asse è parallelo all'avvicinamento o non trasformabile, l'esito è `not-verified` anziché scegliere un orientamento arbitrario.
 - Se l'asse non è fornito, resta il fallback dei roll 0°/90°; se il chiamante fornisce esplicitamente `rollRadians`, prevale la configurazione esplicita. Questo migliora l'orientamento geometrico, ma non simula ancora contatto/forza/attrito o distacco.
 - CI workflow `48357462271` sul commit `da150eb` **verde**: 399/399 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Profilo pinza a becco configurabile dall'utente (09/12)
+
+- Aggiunto `UserSetup.needleNoseTool` con le otto dimensioni geometriche della pinza. Il profilo generico precedente è ora centralizzato in `DEFAULT_NEEDLE_NOSE_TOOL` e usato solo come fallback.
+- In Impostazioni è presente la sezione Pinza a becco: l'utente può inserire le misure, salvarle tutte insieme o ripristinare il profilo generico. Il salvataggio valida valori positivi e profondità d'inserimento non superiore alla lunghezza fisica ganasce+collo; la validazione core applica lo stesso vincolo anche all'accesso su mesh.
+- `orientInputFor()` trasferisce il profilo a `evaluateDesign()` e `trappedSupports()`. Le sessioni aperte ricalcolano l'analisi quando il profilo viene salvato; la procedura guidata di modifica stampante conserva la configurazione.
+- Il profilo configura solo gli ingombri geometrici della pinza: non misura né simula forza, attrito, contatto, tenuta o rottura iniziale. Le dimensioni vanno misurate sull'utensile reale.
+- CI workflow `48359481773` sul commit `8b598ba` **verde**: 401/401 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
