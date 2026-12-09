@@ -36,10 +36,13 @@ export interface ToolAccessInput {
   clearanceMm?: number;
   /** Passo di campionamento lungo l'inserimento (mm). */
   sampleStepMm?: number;
+  /** Numero massimo di campioni; oltre il limite il controllo resta non verificato. */
+  maxSamples?: number;
 }
 export type ToolAccessResult =
   | { status: 'invalid'; reason: string }
   | { status: 'blocked'; atMm: number; obstacleIndex: number }
+  | { status: 'not-verified'; reason: string }
   | { status: 'reach-clear'; samples: number; note: string };
 
 const finitePositive = (n: number) => Number.isFinite(n) && n > 0;
@@ -48,8 +51,12 @@ const sub = (a: Vec3, b: Vec3): Vec3 => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
 const addScaled = (a: Vec3, b: Vec3, s: number): Vec3 => [a[0]+b[0]*s, a[1]+b[1]*s, a[2]+b[2]*s];
 const norm = (v: Vec3) => Math.hypot(v[0],v[1],v[2]);
 
+function validVec3(v: unknown): v is Vec3 {
+  return Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+}
+
 function validBox(b: Aabb): boolean {
-  return [0,1,2].every(k => Number.isFinite(b.min[k]) && Number.isFinite(b.max[k]) && b.min[k] <= b.max[k]);
+  return !!b && validVec3(b.min) && validVec3(b.max) && [0,1,2].every(k => b.min[k] <= b.max[k]);
 }
 
 /** Intersezione tra AABB e parallelepipedo utensile orientato (SAT sui 15 assi). */
@@ -82,13 +89,17 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   const dims=[tool.jawWidthMm,tool.jawThicknessMm,tool.neckWidthMm,tool.neckThicknessMm,tool.jawLengthMm,tool.neckLengthMm,tool.insertionLengthMm];
   if(dims.some(n=>!finitePositive(n)) || !Number.isFinite(tool.jawOpeningMm) || tool.jawOpeningMm<0)
     return {status:'invalid',reason:'Dimensioni utensile non valide'};
-  if(!input.target.every(Number.isFinite)) return {status:'invalid',reason:'Punto bersaglio non valido'};
+  if(!validVec3(input.target)) return {status:'invalid',reason:'Punto bersaglio non valido'};
   if(!Array.isArray(input.obstacles) || !input.obstacles.every(validBox)) return {status:'invalid',reason:'AABB ostacolo non valido'};
+  if(!validVec3(input.approach)) return {status:'invalid',reason:'Direzione di avvicinamento non valida'};
   const length=norm(input.approach);
   if(!Number.isFinite(length) || Math.abs(length-1)>1e-3) return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
   const step=input.sampleStepMm ?? 1;
   const pad=input.clearanceMm ?? 0.3;
-  if(!finitePositive(step) || !Number.isFinite(pad) || pad<0) return {status:'invalid',reason:'Passo o gioco non validi'};
+  const maxSamples=input.maxSamples ?? 512;
+  if(!finitePositive(step) || !Number.isFinite(pad) || pad<0 || !Number.isInteger(maxSamples) || maxSamples<2) return {status:'invalid',reason:'Passo, gioco o budget non validi'};
+  const samples=Math.ceil(tool.insertionLengthMm/step)+1;
+  if(samples>maxSamples) return {status:'not-verified',reason:'Budget di campionamento insufficiente: accesso non verificato'};
   // Costruisce una base ortonormale stabile: asse Z lungo l'inserimento.
   const z=input.approach;
   const seed: Vec3=Math.abs(z[2])<0.9?[0,0,1]:[0,1,0];
@@ -101,8 +112,8 @@ export function checkNeedleNoseAccess(input: ToolAccessInput): ToolAccessResult 
   // attraversati tra due campioni, evitando collisioni perse per tunnelling.
   const halfJaw:Vec3=[tool.jawThicknessMm/2,tool.jawWidthMm/2,tool.jawLengthMm/2+step/2];
   const halfNeck:Vec3=[tool.neckThicknessMm/2,tool.neckWidthMm/2,tool.neckLengthMm/2+step/2];
-  const samples=Math.ceil(tool.insertionLengthMm/step);
-  for(let i=0;i<=samples;i++) {
+  const intervals=samples-1;
+  for(let i=0;i<samples;i++) {
     // t è la distanza residua della punta dal bersaglio: entrambi i volumi
     // traslano rigidamente, mantenendo invariata la distanza reciproca.
     const depth=Math.min(i*step,tool.insertionLengthMm);
@@ -151,8 +162,9 @@ export type SupportExtractionResult =
  */
 export function checkSupportExtraction(input: SupportExtractionInput): SupportExtractionResult {
   const {support, approach, obstacles}=input;
-  if(!validBox(support) || !obstacles.every(validBox))
+  if(!validBox(support) || !Array.isArray(obstacles) || !obstacles.every(validBox))
     return {status:'invalid',reason:'AABB del supporto o degli ostacoli non valido'};
+  if(!validVec3(approach)) return {status:'invalid',reason:'Direzione di avvicinamento non valida'};
   const length=norm(approach);
   if(!Number.isFinite(length) || Math.abs(length-1)>1e-3)
     return {status:'invalid',reason:'La direzione di avvicinamento deve essere unitaria'};
