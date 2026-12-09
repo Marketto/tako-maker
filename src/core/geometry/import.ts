@@ -170,6 +170,12 @@ export function collect3mfSupportObjectNames(data: ArrayBuffer): Set<string> {
   return collect3mfSupportNamesFromXml(get3mfModelXmls(data));
 }
 
+function inspect3mfArchive(data: ArrayBuffer): Set<string> {
+  const modelXmls = get3mfModelXmls(data);
+  validate3mfModelXmls(modelXmls);
+  return collect3mfSupportNamesFromXml(modelXmls);
+}
+
 /**
  * ThreeMFLoader r180 conserva le trasformazioni ma non converte le unità dichiarate
  * nei singoli documenti .model. Accettiamo quindi solo millimetri (o unità omessa,
@@ -186,9 +192,7 @@ export async function import3mfArtifacts(
   source: { slicer?: string; version?: string } = {},
 ): Promise<SupportArtifact[]> {
   const buffer = await file.arrayBuffer();
-  const modelXmls = get3mfModelXmls(buffer);
-  validate3mfModelXmls(modelXmls);
-  const supportObjectNames = collect3mfSupportNamesFromXml(modelXmls);
+  const supportObjectNames = inspect3mfArchive(buffer);
   const scene = new ThreeMFLoader().parse(buffer) as Object3D;
   const artifacts = collect3mfArtifacts(scene, source, supportObjectNames);
   if (!artifacts.length) throw new Error(t('Il file 3MF non contiene mesh'));
