@@ -160,3 +160,8 @@ Questo è il confine dati per i futuri adapter, non un parser 3MF/G-code e non p
 - Aggiunti test per unità mm, unità omessa, pollici/centimetri e unità non-mm in un componente esterno. Il vecchio import generico `importModelFile()` non cambia.
 - Limite ancora aperto: il loader standard non conserva i metadati specifici degli slicer (`model_settings.config`, relazioni/istanze e ruoli supporto). Il prossimo passo deve leggere il pacchetto ZIP/XML in modo mirato e validare i riferimenti tra oggetti, senza dedurre il ruolo dalle sole mesh.
 - La CI va verificata sul nuovo HEAD prima di considerare conclusa questa sottofase.
+
+
+### Correzione del fallback i18n per l'avviso sulle unità 3MF (09/12)
+
+Il primo workflow dopo l'aggiunta del controllo unità ha correttamente segnalato che il nuovo messaggio non era incluso nell'elenco esplicito delle chiavi ammesse al fallback inglese: 41 file di test erano verdi, ma `tests/i18n.test.ts` falliva sulle lingue senza traduzione locale. Aggiunta la chiave all'elenco di fallback e verificata la presenza della traduzione inglese. Non è stato indebolito il controllo: il messaggio rimane obbligatorio nel catalogo sorgente e nel catalogo inglese. La CI sul nuovo HEAD è da verificare.
