@@ -246,3 +246,6 @@ Il workflow `48308354646` sul commit documentale `e25ae6d76366447eef00b95968f4e3
 
 
 Il candidato ora può ricevere una direzione di estrazione distinta da quella usata per inserire la pinza: se non specificata, l'estrazione resta opposta all'avvicinamento. Aggiunto un test con accesso pinza libero ma traiettoria di estrazione separata bloccata. Workflow `48308632187` sul commit `a37ddcb44ad929fd31d5aa491ce12e4f9e6d4609` **verde**: 386/386 test in 44 file; build connettore, build principale e fallback 404 superati.
+
+
+Il controllo combinato valida ora anche la direzione di estrazione indipendente (vettore unitario), limita a 16 gli orientamenti roll configurabili e mantiene il budget sulla ricerca del punto di presa. Workflow `48308934098` sul commit `ff4e5b45ba09a1759c1799389ab85ead01665e9a` **verde**: 386/386 test in 44 file; build connettore, build principale e fallback 404 superati.
