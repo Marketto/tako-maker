@@ -27,7 +27,7 @@ La PR è aperta, draft, base `main`. Head SHA verificato prima degli ultimi due 
 - `9aab0454f3b0fe8d4416e2cbdcdf30ca4a37aa31`: correzione DDA in `src/core/geometry/trapped.ts`;
 - `6f56889259551356c0553c83da261476d2bbfc7b`: aggiornamento catalogo `src/i18n/source.json`.
 
-**È necessario recuperare nuovamente head SHA e CI dopo questi commit.** L'ultimo run disponibile prima di essi è #48263669725, fallito nel job #148163548136: 338 test passati e 3 falliti su 341.
+**Head corrente verificato dopo i commit: `b643c9b0d182d7efd820db823ec5352c54cff9b7`. La ricerca di workflow associati a questo SHA sia per `pull_request` sia per `push` ha restituito zero run: al momento non c'è una nuova CI osservabile per questi commit.** L'ultimo run disponibile prima di essi è #48263669725, fallito nel job #148163548136: 338 test passati e 3 falliti su 341.
 
 ### Diagnosi del run #48263669725
 
