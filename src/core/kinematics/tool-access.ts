@@ -269,14 +269,14 @@ export interface MeshSupportExtractionInput {
   sampleStepMm?: number;
   maxSamples?: number;
   /** Budget delle query OBB-triangolo del supporto contro il BVH ostacoli. */
-  maxTriangleChecks?: number;
+  maxObbQueries?: number;
 }
 
 export type MeshSupportExtractionResult =
   | { status: 'invalid'; reason: string }
-  | { status: 'blocked'; atMm: number; obstacleIndex: number; supportTriangleIndex: number; testedTriangleChecks: number }
-  | { status: 'not-verified'; reason: string; testedTriangleChecks: number }
-  | { status: 'path-clear'; samples: number; testedTriangleChecks: number; note: string };
+  | { status: 'blocked'; atMm: number; obstacleIndex: number; supportTriangleIndex: number; testedObbQueries: number }
+  | { status: 'not-verified'; reason: string; testedObbQueries: number }
+  | { status: 'path-clear'; samples: number; testedObbQueries: number; note: string };
 
 export interface MeshToolAccessInput extends Omit<ToolAccessInput, 'obstacles'> {
   /** Mesh reali delle parti che possono ostacolare l'utensile. */
@@ -457,11 +457,11 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
   const step = input.sampleStepMm ?? 1;
   const clearance = input.clearanceMm ?? 0.3;
   const maxSamples = input.maxSamples ?? 512;
-  const maxTriangleChecks = input.maxTriangleChecks ?? 200000;
+  const maxObbQueries = input.maxObbQueries ?? 200000;
   if (!Number.isFinite(initialRelease) || initialRelease < 0 ||
       !finitePositive(step) || !Number.isFinite(clearance) || clearance < 0 ||
       !Number.isInteger(maxSamples) || maxSamples < 2 ||
-      !Number.isInteger(maxTriangleChecks) || maxTriangleChecks < 1) {
+      !Number.isInteger(maxObbQueries) || maxObbQueries < 1) {
     return { status: 'invalid', reason: 'Distanza iniziale, passo, gioco o budget non validi' };
   }
 
@@ -473,11 +473,11 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
   const bvh = buildBvh(obstacleTriangles);
   const samples = Math.ceil(input.extractionDistanceMm / step) + 1;
   if (!Number.isFinite(samples) || samples > maxSamples) {
-    return { status: 'not-verified', reason: 'Budget di campionamento insufficiente per l’estrazione mesh', testedTriangleChecks: 0 };
+    return { status: 'not-verified', reason: 'Budget di campionamento insufficiente per l’estrazione mesh', testedObbQueries: 0 };
   }
 
   const sweptClearance = clearance + step / 2;
-  let testedTriangleChecks = 0;
+  let testedObbQueries = 0;
   for (let sample = 0; sample < samples; sample++) {
     const distance = initialRelease + Math.min(sample * step, input.extractionDistanceMm);
     const shift: Vec3 = [
@@ -486,11 +486,11 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
       -input.approach[2] * distance,
     ];
     for (let supportIndex = 0; supportIndex < supportTriangles.length; supportIndex++) {
-      if (++testedTriangleChecks > maxTriangleChecks) {
+      if (++testedObbQueries > maxObbQueries) {
         return {
           status: 'not-verified',
           reason: 'Budget di collisioni triangolo/BVH insufficiente: estrazione non verificata',
-          testedTriangleChecks: testedTriangleChecks - 1,
+          testedObbQueries: testedObbQueries - 1,
         };
       }
       const obb = supportTriangleObb(supportTriangles[supportIndex], shift);
@@ -507,7 +507,7 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
           atMm: distance,
           obstacleIndex,
           supportTriangleIndex: supportIndex,
-          testedTriangleChecks,
+          testedObbQueries,
         };
       }
     }
@@ -516,7 +516,7 @@ export function checkMeshSupportExtraction(input: MeshSupportExtractionInput): M
   return {
     status: 'path-clear',
     samples,
-    testedTriangleChecks,
+    testedObbQueries,
     note: initialRelease > 0
       ? 'Solo traslazione rigida mesh verificata dopo il distacco iniziale assunto. Presa, rotazione, flessione e forza non sono verificate.'
       : 'Solo traslazione rigida mesh verificata. Il supporto è assunto già staccato; presa, rotazione, flessione e distacco iniziale non sono verificati.',
