@@ -35,7 +35,7 @@ La PR è aperta, draft, base `main`. Head iniziale delle correzioni: `246ca4699a
 - `19b24a4`: rimozione della chiave i18n obsoleta;
 - `6ce8139`: aggiunto anello di raggi a 15° sotto l'orizzontale.
 
-Head verificato dopo la correzione: `08d5c13814d1bffe86ec5ad097589514e17b5a1c`. Workflow #48267281879: **341/341 test superati**, build del connettore MCP superata e build principale superata. La PR è ancora draft e non è stata unita.
+Head verificato dopo l'integrazione mesh: `97bff76a2658483d0c262d6784040bbf6ce0749d`. Workflow #48268265524: **345/345 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita.
 
 ### Diagnosi dei workflow recenti
 
@@ -55,10 +55,10 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 
 ## Architettura e limiti attuali
 
-- `src/core/geometry/trapped.ts`: costruisce una griglia spaziale di triangoli e lancia raggi da punti sotto le sporgenze. `TRAPPED` definisce `minArea=15`, `maxSamples=600`, `below=0.6`, `minGap=2`, `cell=3`.
+- `src/core/geometry/trapped.ts`: costruisce una griglia spaziale di triangoli e lancia raggi da punti sotto le sporgenze. `TRAPPED` definisce `minArea=15`, `maxSamples=600`, `below=1.5`, `minGap=2`, `cell=3`, più un budget separato per i campioni pinza.
 - Le direzioni correnti sono 49 (16 orizzontali, 16 a 35,3°, 16 a 15° e una verso il basso). L'origine dei raggi è a 1,5 mm sotto la sporgenza; il varco verticale minimo viene comunque verificato prima con `minGap=2 mm`. Non sono una prova fisica di estrazione.
-- `trappedSupports()` usa mesh triangolari e identifica aree potenzialmente chiuse; la funzione non simula pinze, presa o traiettoria.
-- `src/core/kinematics/tool-access.ts`: contiene `checkNeedleNoseAccess` con modello geometrico semplificato di due becchi, collo, apertura, orientamento, collisione AABB/SAT e campionamento; esiti non verificati quando il budget è insufficiente.
+- `trappedSupports()` integra ora il volume rigido della pinza contro le mesh triangolari reali: costruisce un BVH una volta e lo riutilizza per campioni/direzioni. Il controllo include i due becchi separati e il collo lungo un inserimento rettilineo; `blocked` e `not-verified` restano distinti. Il profilo standard (3 mm becchi, apertura 8 mm, collo 5×3 mm, lunghezza becchi 18 mm, collo 20 mm, inserimento 24 mm) è soltanto indicativo e va calibrato sulla pinza reale.
+- `src/core/kinematics/tool-access.ts`: contiene `checkNeedleNoseAccess` (pre-screening AABB), `checkNeedleNoseMeshAccess` e `createMeshCollisionScene` (BVH + SAT OBB/triangolo). Il controllo mesh verifica solo l'accesso rettilineo del volume rigido; non verifica la chiusura dei becchi attorno al supporto, la presa, la rotazione o la traiettoria mesh di estrazione.
 - Nello stesso modulo `checkSupportExtraction` esegue un pre-screening della traiettoria traslazionale AABB. `path-clear` significa soltanto percorso AABB libero, non collisione mesh, presa effettiva o estrazione fisica.
 - `tests/tool-access.test.ts`: copre pinze, collisioni, corridoi stretti, input e budget; mantenere e ampliare.
 - `src/core/analysis/trapped.ts`: mostra avvisi che dichiarano esplicitamente che l'analisi dei raggi non simula ingresso e manovra della pinza; offre separazione parti o richiesta all'assistente.
@@ -66,15 +66,13 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 
 ## Cosa fare subito nella prossima sessione
 
-1. Recuperare PR #76, head SHA attuale e ultimo workflow `pull_request`; verificare che CI resti verde dopo ogni commit.
-2. La base attuale ha test, build connettore e build principale verdi.
-3. Integrare i controlli pinza nel flusso di analisi: non basta il rilevatore a raggi, perché verifica soltanto linee di vista e non il volume reale dell'utensile.
-   - per i18n, usare il nuovo output diagnostico di `tools/i18n/extract.mjs` e allineare il catalogo esattamente;
-   - per `housing('corner')`, verificare se l'anello a 15° trova una via d'uscita. Se fallisce ancora, aggiungere diagnostica per direzione/triangolo colpito e analizzare la geometria booleana, senza allargare tolleranze alla cieca.
-4. Passare dal pre-screening AABB a collisioni su mesh reali: riutilizzare le mesh/trasformazioni effettive e verificare la collisione del volume dei due becchi e del collo lungo tutto l'inserimento. Se si usa Manifold, verificare l'API già presente nel progetto prima di introdurre nuove dipendenze. Mantenere stati distinti `clear`, `blocked`, `not-verified`.
-5. Verificare inserimento e orientamento dell'utensile, apertura/chiusura, possibilità di circondare il collo del supporto, presa e trazione lungo tutta la traiettoria. La pinza deve avere profilo configurabile e dimensioni prudenti. Il profilo AABB attuale è soltanto un pre-screening, non una certificazione.
-6. Integrare warning UI e regressioni sui modelli statici e su più meccanismi generici.
-7. Documentare ogni diagnosi, decisione, commit, test e gap qui e aggiornare `docs/TODO.md`. Non dichiarare concluso ciò che non è stato verificato fisicamente.
+1. Estendere la collisione mesh oltre l'accesso rettilineo: apertura/chiusura, spazio per circondare il supporto, presa e traiettoria di estrazione con collisioni, includendo eventuali rotazioni.
+2. Aggiungere casi positivi d'integrazione con una pinza che attraversa un canale realmente ampio, oltre ai casi blocked; verificare pose diagonali e supporti in posizioni diverse.
+3. Rendere configurabile il profilo pinza nell'interfaccia o nelle impostazioni utente; sostituire i valori indicativi con misure della pinza effettiva.
+4. Correggere i messaggi UI: distinguere ostacolo mesh, spazio insufficiente per l'utensile e campionamento non verificato, senza affermare sempre che la cavità è chiusa.
+5. Verificare performance e memoria su mesh dense e su telefono. La costruzione BVH è riutilizzata; il calcolo degli intervalli è stato reso iterativo per evitare spread su grandi array.
+6. Fare regressione su modelli statici già riusciti e su più meccanismi generici; poi verificare fisicamente stampa e rimozione dei supporti.
+7. In seguito integrare ChatGPT via MCP nel prodotto e ridurre la dipendenza AI preservando qualità/elasticità. Non dichiarare concluso ciò che non è stato verificato.
 
 ## Cronologia tecnica rilevante precedente
 
