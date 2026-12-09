@@ -1,7 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three';
-import { collect3mfArtifacts } from '../src/core/geometry/import';
+import { strToU8, zipSync } from 'fflate';
+import { collect3mfArtifacts, validate3mfMillimeterUnits } from '../src/core/geometry/import';
 import { isIdentifiedSupport, validateSupportArtifact } from '../src/core/geometry/support-artifact';
+
+describe('3MF declared units', () => {
+  const archive = (rootUnit?: string, childUnit?: string) => {
+    const attr = (unit?: string) => unit ? ` unit="${unit}"` : '';
+    return zipSync({
+      '3D/3dmodel.model': strToU8(`<?xml version="1.0"?><model${attr(rootUnit)}><resources/><build/></model>`),
+      ...(childUnit ? { '3D/Objects/part.model': strToU8(`<?xml version="1.0"?><model${attr(childUnit)}><resources/><build/></model>`) } : {}),
+    }).buffer;
+  };
+
+  it('accepts millimeters and the 3MF default when unit is omitted', () => {
+    expect(() => validate3mfMillimeterUnits(archive('millimeter'))).not.toThrow();
+    expect(() => validate3mfMillimeterUnits(archive())).not.toThrow();
+  });
+
+  it('rejects non-millimeter units in the root model', () => {
+    expect(() => validate3mfMillimeterUnits(archive('inch'))).toThrow(/unità diverse dai millimetri/);
+    expect(() => validate3mfMillimeterUnits(archive('centimeter'))).toThrow();
+  });
+
+  it('checks units in component model files as well as the root model', () => {
+    expect(() => validate3mfMillimeterUnits(archive('millimeter', 'meter'))).toThrow();
+  });
+});
 
 describe('3MF scene import', () => {
   it('preserves independent meshes and world transforms without guessing support roles', () => {
