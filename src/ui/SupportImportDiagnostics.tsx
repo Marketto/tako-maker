@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { import3mfArtifacts } from '../core/geometry/import';
 import { parseGcodeSupportPaths } from '../core/geometry/gcode';
+import type { SupportArtifact } from '../core/geometry/support-artifact';
 import { t } from '../i18n';
 
 const GCODE_WARNING_LABELS: Record<string, () => string> = {
@@ -20,12 +21,7 @@ type DiagnosticsResult =
   | {
       kind: '3mf';
       fileName: string;
-      total: number;
-      supports: string[];
-      supportsWithGrip: number;
-      supportsWithoutGrip: number;
-      interfaces: number;
-      unknown: number;
+      artifacts: SupportArtifact[];
     }
   | {
       kind: 'gcode';
@@ -41,6 +37,12 @@ export function SupportImportDiagnostics() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<DiagnosticsResult | null>(null);
 
+  const updateArtifactRole = (id: string, role: SupportArtifact['role']) => {
+    setResult((current) => current?.kind === '3mf'
+      ? { ...current, artifacts: current.artifacts.map((artifact) => artifact.id === id ? { ...artifact, role } : artifact) }
+      : current);
+  };
+
   const readFile = async (file: File) => {
     setBusy(true);
     setError(null);
@@ -52,12 +54,7 @@ export function SupportImportDiagnostics() {
         setResult({
           kind: '3mf',
           fileName: file.name,
-          total: artifacts.length,
-          supports: artifacts.filter((artifact) => artifact.role === 'support').map((artifact) => artifact.id),
-          supportsWithGrip: artifacts.filter((artifact) => artifact.role === 'support' && !!artifact.grip?.diameterMm && !!artifact.grip.position).length,
-          supportsWithoutGrip: artifacts.filter((artifact) => artifact.role === 'support' && !(artifact.grip?.diameterMm && artifact.grip.position)).length,
-          interfaces: artifacts.filter((artifact) => artifact.role === 'interface').length,
-          unknown: artifacts.filter((artifact) => artifact.role === 'unknown').length,
+          artifacts,
         });
       } else if (/\.(gcode|gco|g)$/i.test(name)) {
         const parsed = parseGcodeSupportPaths(await file.text());
@@ -104,28 +101,43 @@ export function SupportImportDiagnostics() {
         <div className="support-import-result">
           <p><strong>{t('3MF: {file}', { file: result.fileName })}</strong></p>
           <p className="small">
-            {t('{total} mesh · {supports} supporti identificati · {interfaces} interfacce · {unknown} sconosciuti', {
-              total: result.total,
-              supports: result.supports.length,
-              interfaces: result.interfaces,
-              unknown: result.unknown,
+            {t('{total} mesh · {supports} supporti · {interfaces} interfacce · {unknown} non classificati', {
+              total: result.artifacts.length,
+              supports: result.artifacts.filter((artifact) => artifact.role === 'support').length,
+              interfaces: result.artifacts.filter((artifact) => artifact.role === 'interface').length,
+              unknown: result.artifacts.filter((artifact) => artifact.role === 'unknown').length,
             })}
           </p>
-          {result.supports.length > 0 && (
+          {result.artifacts.some((artifact) => artifact.role === 'support') && (
             <p className="small muted">
               {t('{withGrip} supporti con punto e diametro di presa misurati · {withoutGrip} senza misure di presa', {
-                withGrip: result.supportsWithGrip,
-                withoutGrip: result.supportsWithoutGrip,
+                withGrip: result.artifacts.filter((artifact) => artifact.role === 'support' && !!artifact.grip?.diameterMm && !!artifact.grip.position).length,
+                withoutGrip: result.artifacts.filter((artifact) => artifact.role === 'support' && !(artifact.grip?.diameterMm && artifact.grip.position)).length,
               })}
             </p>
           )}
-          {result.supports.length > 0 && (
-            <ul className="small">
-              {result.supports.slice(0, 8).map((id) => <li key={id}>{id}</li>)}
-            </ul>
-          )}
-          {result.supports.length === 0 && (
-            <p className="small muted">{t('Nessun supporto identificato: senza metadati espliciti gli oggetti restano sconosciuti.')}</p>
+          <p className="small muted">
+            {t('Puoi classificare manualmente gli oggetti senza metadati. Non vengono usate euristiche e la scelta vale solo per questa analisi.')}
+          </p>
+          <div className="support-import-artifacts">
+            {result.artifacts.map((artifact) => (
+              <label className="support-import-artifact small" key={artifact.id}>
+                <span title={artifact.id}>{artifact.id}</span>
+                <select
+                  aria-label={t('Ruolo per {id}', { id: artifact.id })}
+                  value={artifact.role}
+                  onChange={(event) => updateArtifactRole(artifact.id, event.currentTarget.value as SupportArtifact['role'])}
+                >
+                  <option value="unknown">{t('Non classificato')}</option>
+                  <option value="support">{t('Supporto')}</option>
+                  <option value="interface">{t('Interfaccia')}</option>
+                  <option value="obstacle">{t('Modello/ostacolo')}</option>
+                </select>
+              </label>
+            ))}
+          </div>
+          {!result.artifacts.some((artifact) => artifact.role === 'support') && (
+            <p className="small muted">{t('Nessun supporto identificato: assegna manualmente il ruolo solo agli oggetti che sai essere supporti.')}</p>
           )}
         </div>
       )}
