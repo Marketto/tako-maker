@@ -15,7 +15,7 @@ import { buildSTLZip } from '../core/export/stl';
 import { buildListing, buildPublishZip, LICENSE_NO_DERIVATIVES, type License, type Listing } from '../core/export/publish';
 import { bedOf } from '../core/analysis/estimate';
 import { settleIslands } from '../core/geometry/islands';
-import type { Design, Filament, Question, StylePrefs } from '../core/types';
+import type { Design, Filament, Question, StylePrefs, UserSetup } from '../core/types';
 import { Budget, addTally, diffTally, estimateTokens, type EstimatedMode, type TokenTally } from '../agent/budget';
 import type { AiClient } from '../agent/client';
 import { KeyRouter } from '../agent/providers/keyRouter';
@@ -96,6 +96,7 @@ export class ProjectSession {
   private evalSeq = 0;
   private filaments: Filament[] = [];
   private style: StylePrefs | undefined;
+  private needleNoseTool: UserSetup['needleNoseTool'];
   private unsubStore: (() => void) | null = null;
 
   private constructor(project: Project) {
@@ -121,14 +122,24 @@ export class ProjectSession {
     void this.refresh();
   }
 
+  /** Le dimensioni della pinza cambiano il pre-screen dei supporti e richiedono una nuova valutazione. */
+  private syncNeedleNoseTool() {
+    const now = store.get().setup?.needleNoseTool;
+    if (JSON.stringify(now) === JSON.stringify(this.needleNoseTool)) return;
+    this.needleNoseTool = now ? { ...now } : undefined;
+    void this.refresh();
+  }
+
   static async open(project: Project): Promise<ProjectSession> {
     const s = new ProjectSession(project);
     openProjectIds.add(project.id);
     s.syncFilaments(false);
     s.style = store.get().setup?.style;
+    s.needleNoseTool = store.get().setup?.needleNoseTool ? { ...store.get().setup!.needleNoseTool! } : undefined;
     s.unsubStore = store.subscribe(() => {
       s.syncFilaments();
       s.syncStyle();
+      s.syncNeedleNoseTool();
     });
     for (const id of project.meshIds) {
       const m = await loadMesh(id);
