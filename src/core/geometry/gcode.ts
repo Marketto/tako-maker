@@ -6,7 +6,7 @@ export interface GcodeSupportPath {
   id: string;
   role: GcodeSupportRole;
   points: Vec3[];
-  /** Filament length extruded along this centerline, not deposited volume. */
+  /** Filament length in mm, not deposited volume; null when volumetric E cannot be converted. */
   filamentExtrusionMm: number | null;
   lineStart: number;
   lineEnd: number;
