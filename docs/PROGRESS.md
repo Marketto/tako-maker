@@ -77,3 +77,14 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 ## Cronologia tecnica rilevante precedente
 
 Tra i commit già presenti nella PR: `fb6f242`, `190b77f`, `c02480d`, `d2f4f40`, `ffaa2b3`, `8e41247`, oltre a correzioni successive. I dettagli dei test e dei limiti sono descritti sopra e nei test del repository. La PR include anche aggiornamenti a `docs/CONNETTORE.md` per distinguere il connettore MCP pubblico dal tool MCP remoto usato tramite Responses API e i relativi limiti di piano/costo.
+
+
+### Avvisi sui supporti: distinzione tra ostacolo e impossibilità (09/12)
+
+Aggiornata `src/core/analysis/trapped.ts`: l'interfaccia non dichiara più che i supporti «non si possono togliere» solo perché l'analisi ha trovato un ostacolo. Ora distingue:
+- **blocked**: il profilo indicativo della pinza incontra ostacoli lungo le traiettorie rettilinee campionate; non è una prova che manovre alternative o un altro utensile siano impossibili;
+- **not-verified**: il campionamento non basta per concludere se l'accesso sia praticabile.
+
+Anche il dettaglio della domanda e il prompt all'assistente sono stati resi coerenti. Le nuove chiavi sono in `src/i18n/source.json`; aggiunto il fallback inglese in `src/i18n/locales/en.json`, usato dalle altre lingue quando manca una traduzione specifica. CI sul commit `ffdb564` avviata; esito da verificare.
+
+**Limiti ancora aperti:** i supporti non sono entità geometriche modellate dal Design DSL: vengono suggeriti/attivati per lo slicer, quindi il diametro effettivo del supporto non è disponibile in modo affidabile. Non collegare `checkNeedleNoseGripFit` a una misura inventata. La simulazione corrente verifica il volume rigido della pinza in inserimento rettilineo, non la chiusura dei becchi, la presa o l'estrazione con rotazione. Il profilo pinza resta indicativo e non calibrato su un utensile reale.
