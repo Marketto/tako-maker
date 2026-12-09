@@ -53,7 +53,7 @@ describe('support artifact to mesh extraction', () => {
     const result = transformSupportArtifactToModel(source);
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(Array.from(result.mesh.positions.slice(0, 3))).toEqual([5, 2, 3]);
+      expect(Array.from(result.mesh.positions).slice(0, 3)).toEqual([5, 2, 3]);
       expect(Array.from(source.mesh.positions).slice(0, 3)).toEqual([0, 0, 0]);
     }
   });
