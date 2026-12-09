@@ -106,3 +106,17 @@ Anche il dettaglio della domanda e il prompt all'assistente sono stati resi coer
 - `trappedSupports` prova ora due orientamenti distinti (0° e 90°) per ciascuna delle direzioni di accesso campionate. La pinza è simmetrica rispetto a una rotazione di 180°, quindi questi due assetti coprono le due configurazioni ortogonali senza esplorare angoli ridondanti. Il numero di campioni di superficie resta limitato dal budget esistente.
 - La prima CI ha individuato un errore: i volumi mesh erano ruotati ma gli offset che separano i becchi no. Corretto in `f56b779`; la CI `48282632358` è verde (353/353 test, build connettore MCP, build principale e fallback 404 superati).
 - Integrazione degli orientamenti nel rilevatore: commit `0acea5c`. Il run `48282873438` sul successivo head documentale `d31c5a5` è **verde**: 353/353 test in 40 file, build connettore MCP, build principale e fallback 404 superati. Il run intermedio `48282798003` è stato annullato automaticamente quando la PR è avanzata al commit documentale; non è un fallimento di test.
+
+
+### Confine reale tra Printopus e slicer: geometria dei supporti (09/12)
+
+Verifica del flusso sorgente completata su `evaluate.ts`, `geometry/import.ts`, `core/export/threemf.ts`, `bambu3mf.ts`, `stl.ts` e `docs/3MF.md`:
+
+- Printopus **non esegue lo slicing**: prepara mesh delle parti e genera un progetto 3MF (Bambu Studio/derivati o PrusaSlicer) oppure STL separati. Nel 3MF scrive impostazioni come `enable_support` / `support_material_auto`, tipo e interfaccia dei supporti; la generazione effettiva dei supporti avviene successivamente nello slicer.
+- `evaluateDesign()` chiama `trappedSupports()` sulle mesh delle parti orientate. Questi risultati sono campioni/aree di sporgenza e accessibilità stimata, non mesh dei supporti fisici che lo slicer creerà.
+- `importModelFile()` accetta STL/3MF ma unisce tutte le mesh e trasla il minimo a (0,0,0). Non conserva l'identità delle parti/volumi né offre una distinzione supporti/modello: non è un canale valido per attribuire automaticamente una geometria importata ai supporti.
+- Il 3MF esportato da Printopus precede lo slicing e contiene la geometria del modello più metadati/impostazioni. Non si può ricavare da quel file la geometria effettiva dei supporti auto-generati.
+
+**Conseguenza architetturale:** la simulazione presa/estrazione non può essere collegata correttamente al solo `Design` né al 3MF di progetto generato da Printopus. Serve un artefatto post-slicing fornito dallo slicer o esportato dall'utente, con geometria in coordinate coerenti con il pezzo. Il contratto d'ingresso dovrà mantenere separati almeno: mesh del modello/ostacoli, mesh del supporto da afferrare, provenienza e unità/trasformazione; diametro o asse di presa saranno opzionali e utilizzabili solo se misurati/forniti, mai dedotti da un valore standard. Se la sorgente non identifica supporti e ostacoli in modo affidabile, l'esito deve restare `not-verified`.
+
+**Non implementato in questa sottofase:** parser G-code, estrazione di mesh da pacchetti 3MF post-slicing o collegamento diretto a uno slicer. I formati/varianti e le semantiche dei dati di supporto non sono ancora verificati per Bambu/Orca, Prusa e gli altri slicer supportati. Prima di scegliere un parser o una dipendenza occorre un campione reale post-slicing per ciascun formato che si intende supportare.
