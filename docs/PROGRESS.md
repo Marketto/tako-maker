@@ -134,3 +134,10 @@ Architettura da perseguire:
 - **Fallback sicuro**: se si ottiene soltanto la mesh del modello, o non è possibile distinguere i supporti, mostrare che l'analisi di presa/estrazione non è verificata; mai trattare tutto il modello come supporto.
 
 Anycubic Slicer Next è il primo campione pratico perché è disponibile all'utente ed è già usato per verificare l'export 3MF; la compatibilità universale sarà ottenuta per livelli e verificata con fixture reali, non dichiarata sulla sola base dell'estensione del file. La CI sul commit precedente `405ce16` è verde (run `48286075421`); questa nota non aggiunge ancora parser né dichiara supportati nuovi slicer.
+
+
+### Primo contratto neutrale per gli artefatti post-slicing (09/12)
+
+Aggiunto `src/core/geometry/support-artifact.ts`: definisce `SupportArtifact` indipendente dallo slicer, con mesh triangolare, unità esplicita in mm, matrice 4×4 verso il frame del modello, ruolo/provenienza e dati di presa opzionali. `validateSupportArtifact()` controlla identificativo, ruolo, unità, sorgente, mesh, indici, trasformazione e misure opzionali; `isIdentifiedSupport()` ammette alla futura analisi soltanto gli artefatti classificati esplicitamente come `support`. Aggiunti test in `tests/support-artifact.test.ts` per mesh valide, ruolo sconosciuto, indici fuori intervallo, trasformazioni non finite e misure di presa non valide.
+
+Questo è il confine dati per i futuri adapter, non un parser 3MF/G-code e non prova ancora la presa/estrazione. Non classifica automaticamente mesh di file arbitrari. CI da verificare sul nuovo head.
