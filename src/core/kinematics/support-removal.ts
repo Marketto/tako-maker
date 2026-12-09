@@ -578,13 +578,8 @@ export function checkImportedSupportArtifactRemovalCandidate(
     };
   }
 
-  const {
-    artifacts: _artifacts,
-    supportId: _supportId,
-    ...candidateOptions
-  } = input;
   return checkSupportArtifactRemovalCandidate({
-    ...candidateOptions,
+    ...input,
     support,
     obstacles,
   });
