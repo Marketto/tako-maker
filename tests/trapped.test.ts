@@ -4,6 +4,7 @@ import { analyze } from '../src/core/analysis';
 import { applyOps } from '../src/core/design/ops';
 import { emptyDesign, type Design } from '../src/core/types';
 import { manifold, printer, setup } from './fixtures';
+import { TRAPPED } from '../src/core/geometry/trapped';
 
 const orient = { bed: [256, 256, 256] as [number, number, number], overhangDeg: {}, bridgeMm: {} };
 
@@ -61,8 +62,13 @@ describe('supporti intrappolati', () => {
   });
 
   it('una cavità aperta sullo spigolo lascia uscire i supporti', async () => {
-    const { r } = await run(housing('corner'));
-    expect(r.printStats.trapped ?? []).toEqual([]);
+    TRAPPED.debug = true;
+    try {
+      const { r } = await run(housing('corner'));
+      expect(r.printStats.trapped ?? []).toEqual([]);
+    } finally {
+      TRAPPED.debug = false;
+    }
   });
 
   it('una parte cava chiusa: chiede di dividerla', async () => {
