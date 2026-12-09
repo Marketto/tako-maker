@@ -165,3 +165,8 @@ Questo è il confine dati per i futuri adapter, non un parser 3MF/G-code e non p
 ### Correzione del fallback i18n per l'avviso sulle unità 3MF (09/12)
 
 Il primo workflow dopo l'aggiunta del controllo unità ha correttamente segnalato che il nuovo messaggio non era incluso nell'elenco esplicito delle chiavi ammesse al fallback inglese: 41 file di test erano verdi, ma `tests/i18n.test.ts` falliva sulle lingue senza traduzione locale. Aggiunta la chiave all'elenco di fallback e verificata la presenza della traduzione inglese. Non è stato indebolito il controllo: il messaggio rimane obbligatorio nel catalogo sorgente e nel catalogo inglese. La CI sul nuovo HEAD è da verificare.
+
+
+### Verifica CI del controllo unità 3MF (09/12)
+
+Il workflow GitHub Actions `48302596692` sul commit `1389bb45dd6ee721427446cd0570c3b481174083` è **verde**: 363/363 test in 42 file; build connettore MCP, typecheck/build principale e fallback 404 superati. Il workflow precedente `48302172982` aveva fallito esclusivamente perché il nuovo messaggio non era ammesso nella lista esplicita di fallback inglese e perché il catalogo sorgente non era ancora stato rigenerato in ordine; entrambi i problemi sono stati corretti e il controllo non è stato disattivato. La PR resta draft e non è stata unita.
