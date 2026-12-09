@@ -334,3 +334,10 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - `orientInputFor()` trasferisce il profilo a `evaluateDesign()` e `trappedSupports()`. Le sessioni aperte ricalcolano l'analisi quando il profilo viene salvato; la procedura guidata di modifica stampante conserva la configurazione.
 - Il profilo configura solo gli ingombri geometrici della pinza: non misura né simula forza, attrito, contatto, tenuta o rottura iniziale. Le dimensioni vanno misurate sull'utensile reale.
 - CI workflow `48359481773` sul commit `8b598ba` **verde**: 401/401 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Diagnostica post-slicing: misure di presa mancanti (09/12)
+
+- Il riepilogo 3MF mostra ora quanti supporti espliciti dispongono di un punto e diametro di presa misurati e quanti ne sono privi. La diagnostica non avvia il test di rimozione se mancano geometria ostacolo o dati di presa attendibili.
+- Rimossi dal catalogo i18n i vecchi messaggi non più usati; i nuovi messaggi restano estratti tramite chiamate `t()` statiche e hanno fallback inglese.
+- CI workflow `48360985681` sul commit `8a5b4b9` **verde**: 401/401 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
