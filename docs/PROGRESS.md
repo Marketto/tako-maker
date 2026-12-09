@@ -357,3 +357,11 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - La documentazione OrcaSlicer indica che `Gcode.3MF` include G-code e informazioni printer/material/process; le statistiche sono opzionali (attivazione `Export statistics with G-code`) e possono includere support volume/weight per filamento e oggetto. `Toolpaths as OBJ` esporta invece il preview 3D dei percorsi. Questi dati non costituiscono una mesh di supporto né indicano posizione o traiettoria di estrazione: restano diagnostica quantitativa. Riferimento: [OrcaSlicer – Import and Export](https://github.com/OrcaSlicer/OrcaSlicer/wiki/import_export), sezioni Export Sliced / Export Statistics.
 - Non è ancora dimostrato che ogni versione di Anycubic Slicer Next esporti lo stesso schema; servono fixture reali prima di dichiarare compatibilità.
 - CI workflow `48364552768` sul commit `1600a7b` **verde**: 409/409 test in 45 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Collegamento tra artefatti 3MF e pre-screen di rimozione (09/12)
+
+- Aggiunta `checkImportedSupportArtifactRemovalCandidate()`: riceve l'elenco di artefatti importati e classificati, seleziona il supporto tramite ID e costruisce la scena collisioni usando esclusivamente le mesh con ruolo esplicito `obstacle`.
+- Supporto e ostacoli vengono trasformati nel frame comune del modello prima del controllo. Le mesh `unknown` e `interface` non vengono promosse automaticamente a ostacoli; se non resta almeno un ostacolo esplicito, l'esito è `not-verified`.
+- Gestiti ID assenti/duplicati, ruoli errati e trasformazioni non valide con esito prudente. Aggiunti test d'integrazione con ostacoli lontani, mesh non classificate, interfacce e trasformazioni invalide.
+- Il bridge core è ora disponibile, ma non è ancora invocato dal pannello UI: mancano selezione del punto di presa, direzione e misura attendibile. Non è un test fisico né prova che il supporto sia rimovibile.
