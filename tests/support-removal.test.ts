@@ -203,8 +203,14 @@ describe('support artifact to mesh extraction', () => {
     const support = artifact();
     support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
     expect(checkSupportArtifactRemovalCandidate({
-      ...baseInput(support),
+      support,
+      targetToleranceMm: 0.01,
+      tool: needleNose,
       obstacles: [],
+      approach: [1, 0, 0],
+      extractionDistanceMm: 1,
+      sampleStepMm: 1,
+      clearanceMm: 0.1,
     })).toMatchObject({ status: 'not-verified', stage: 'access' });
 
     expect(checkSupportArtifactExtraction({
