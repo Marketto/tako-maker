@@ -289,3 +289,10 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Per 3MF mostra mesh totali, supporti/interfacce esplicitamente identificati e oggetti sconosciuti. Per G-code mostra percorsi supporto/interfaccia, warning e frame macchina.
 - Il pannello conserva solo un riepilogo, non le mesh importate; è una diagnostica per raccogliere evidenze reali multi-slicer, non una verifica di presa o rimovibilità. Il prossimo passo è collegare l'importazione al flusso di analisi senza classificare automaticamente gli oggetti sconosciuti.
 - CI `48312450534` sul commit `2a36c0658f54e486e967259f4a7d0684751b9172` **verde**: 394/394 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Validazione difensiva del contratto SupportArtifact (09/12)
+
+- `isIdentifiedSupport()` ora invoca prima `validateSupportArtifact()` e legge il ruolo soltanto dopo una validazione positiva: input `null`, oggetti incompleti o mesh malformate non causano eccezioni.
+- Aggiunti test runtime per `null`, oggetto vuoto e artefatto incompleto.
+- CI workflow `48354510372` sul commit `06ad362369e479ba9fec6043943b04f8289c01c2` **verde**: 395/395 test in 44 file; build connettore MCP, build principale e fallback 404 superati. Il deploy resta saltato perché la PR è draft.
