@@ -341,3 +341,10 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Il riepilogo 3MF mostra ora quanti supporti espliciti dispongono di un punto e diametro di presa misurati e quanti ne sono privi. La diagnostica non avvia il test di rimozione se mancano geometria ostacolo o dati di presa attendibili.
 - Rimossi dal catalogo i18n i vecchi messaggi non più usati; i nuovi messaggi restano estratti tramite chiamate `t()` statiche e hanno fallback inglese.
 - CI workflow `48360985681` sul commit `8a5b4b9` **verde**: 401/401 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+### Classificazione manuale degli oggetti 3MF senza metadati (09/12)
+
+- Il pannello post-slicing elenca le mesh separate del 3MF e permette di assegnare esplicitamente il ruolo `support`, `interface`, `obstacle` o `unknown`. È un intervento manuale e locale alla diagnostica corrente: non modifica il file e non applica euristiche ai nomi.
+- Il riepilogo aggiorna conteggi e disponibilità di punto/diametro grip mentre si classificano gli oggetti. La classificazione non avvia ancora la simulazione di rimovibilità: restano necessari geometria ostacolo correttamente associata e misure di presa attendibili.
+- CI workflow `48361642169` sul commit `f90a18d` **verde**: 401/401 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
