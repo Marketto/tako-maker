@@ -278,3 +278,6 @@ Il controllo combinato valida ora anche la direzione di estrazione indipendente 
 - `G53` e i sistemi di coordinate `G54`–`G59` interrompono la classificazione dei percorsi e rendono il frame non verificato; non vengono riutilizzate coordinate potenzialmente stale.
 - `G5` spline viene segnalato come non espanso, come già avveniva per `G2/G3`. Il parser non approssima curve con segmenti rettilinei.
 - CI `48311335142` sul commit `c7b475d` **verde**: 394/394 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+
+
+Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` (documentazione e commenti aggiornati) è **verde**: 394/394 test in 44 file, build connettore, build principale e fallback 404 superati. Deploy saltato perché la PR è draft.
