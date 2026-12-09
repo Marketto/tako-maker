@@ -3,17 +3,17 @@ import { import3mfArtifacts } from '../core/geometry/import';
 import { parseGcodeSupportPaths } from '../core/geometry/gcode';
 import { t } from '../i18n';
 
-const GCODE_WARNING_LABELS: Record<string, string> = {
-  'no-feature-tags': 'Il G-code non contiene marcatori di tipo o funzione.',
-  'no-explicit-support-tags': 'Nessun marcatore identifica esplicitamente supporti o interfacce.',
-  'no-support-extrusion-paths': 'Sono presenti marcatori supporto, ma non percorsi di estrusione riconosciuti.',
-  'volumetric-extrusion-not-converted': 'Estrusione volumetrica: la lunghezza del filamento non è convertibile con i dati disponibili.',
-  'firmware-retract-not-tracked': 'Retratta firmware G10/G11 non tracciata: i percorsi sono stati separati.',
-  'machine-coordinate-move-not-tracked': 'Movimento in coordinate macchina G53 non tracciato: il frame successivo non è verificabile.',
-  'work-coordinate-offset-not-tracked': 'Offset di lavoro G54–G59 non supportato: il frame delle coordinate non è verificabile.',
-  'arc-moves-not-expanded': 'Archi G2/G3 non ricostruiti: il percorso risulta incompleto.',
-  'curve-moves-not-expanded': 'Curve G5 non ricostruite: il percorso risulta incompleto.',
-  'flow-rate-not-tracked': 'Fattore di flusso M221 non valido: la quantità estrusa non è verificabile.',
+const GCODE_WARNING_LABELS: Record<string, () => string> = {
+  'no-feature-tags': () => t('Il G-code non contiene marcatori di tipo o funzione.'),
+  'no-explicit-support-tags': () => t('Nessun marcatore identifica esplicitamente supporti o interfacce.'),
+  'no-support-extrusion-paths': () => t('Sono presenti marcatori supporto, ma non percorsi di estrusione riconosciuti.'),
+  'volumetric-extrusion-not-converted': () => t('Estrusione volumetrica: la lunghezza del filamento non è convertibile con i dati disponibili.'),
+  'firmware-retract-not-tracked': () => t('Retratta firmware G10/G11 non tracciata: i percorsi sono stati separati.'),
+  'machine-coordinate-move-not-tracked': () => t('Movimento in coordinate macchina G53 non tracciato: il frame successivo non è verificabile.'),
+  'work-coordinate-offset-not-tracked': () => t('Offset di lavoro G54–G59 non supportato: il frame delle coordinate non è verificabile.'),
+  'arc-moves-not-expanded': () => t('Archi G2/G3 non ricostruiti: il percorso risulta incompleto.'),
+  'curve-moves-not-expanded': () => t('Curve G5 non ricostruite: il percorso risulta incompleto.'),
+  'flow-rate-not-tracked': () => t('Fattore di flusso M221 non valido: la quantità estrusa non è verificabile.'),
 };
 
 type DiagnosticsResult =
@@ -134,7 +134,7 @@ export function SupportImportDiagnostics() {
           )}
           {result.warnings.length > 0 && (
             <ul className="small">
-              {result.warnings.map((warning) => <li key={warning}>{t(GCODE_WARNING_LABELS[warning] ?? warning)}</li>)}
+              {result.warnings.map((warning) => <li key={warning}>{GCODE_WARNING_LABELS[warning]?.() ?? warning}</li>)}
             </ul>
           )}
         </div>
