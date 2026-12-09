@@ -151,7 +151,7 @@ describe('G-code support path adapter', () => {
       'M221 T1 S150',
       'T1',
       'G1 X20 E2',
-    ].join('\\n'));
+    ].join('\n'));
 
     expect(result.paths).toHaveLength(2);
     expect(result.paths[0].filamentExtrusionMm).toBeCloseTo(1);
@@ -170,7 +170,7 @@ describe('G-code support path adapter', () => {
       ';TYPE:Support material',
       'G1 X0 Y0 Z0',
       'G1 X10 E1',
-    ].join('\\n'));
+    ].join('\n'));
 
     expect(result.paths).toHaveLength(1);
     expect(result.paths[0].filamentExtrusionMm).toBeCloseTo(1);
