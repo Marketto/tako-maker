@@ -102,11 +102,13 @@ export function parseSlicerStatistics(input: string | unknown): SlicerStatistics
   const supportRows = filaments.map((item) => record(record(item)?.support));
   const volumes = supportRows.map((row) => nonNegative(row?.volume));
   const weights = supportRows.map((row) => nonNegative(row?.weight));
-  const totalSupportVolumeMm3 = supportRows.length && volumes.every((value): value is number => value !== null)
-    ? volumes.reduce((sum, value) => sum + value, 0)
+  const volumeSum = volumes.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+  const weightSum = weights.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+  const totalSupportVolumeMm3 = supportRows.length && volumes.every((value) => value !== null) && Number.isFinite(volumeSum)
+    ? volumeSum
     : null;
-  const totalSupportWeightG = supportRows.length && weights.every((value): value is number => value !== null)
-    ? weights.reduce((sum, value) => sum + value, 0)
+  const totalSupportWeightG = supportRows.length && weights.every((value) => value !== null) && Number.isFinite(weightSum)
+    ? weightSum
     : null;
 
   const objectsRaw = Array.isArray(root.objects) ? root.objects : [];
@@ -122,7 +124,7 @@ export function parseSlicerStatistics(input: string | unknown): SlicerStatistics
     }];
   });
 
-  if (totalSupportVolumeMm3 === null || totalSupportWeightG === null || !objects.length ||
+  if (totalSupportVolumeMm3 === null || totalSupportWeightG === null || !objects.length || objectsRaw.length !== objects.length ||
       objects.some((object) => object.supportVolumeMm3 === null || object.supportWeightG === null)) {
     warnings.push('support-statistics-incomplete');
   }
