@@ -4,6 +4,7 @@
    inferiore e sul piano: se nessuno esce dal modello, quel supporto è intrappolato.
    Puro, su mesh di triangoli. */
 import type { RawMesh } from './evaluate';
+import { createMeshCollisionScene, type NeedleNoseTool } from '../kinematics/tool-access';
 
 export interface TrappedSupport {
   /** Parti del blocco che ha la sporgenza. */
@@ -12,6 +13,8 @@ export interface TrappedSupport {
   area: number;
   /** Parti del blocco che le chiude (il più colpito dai raggi). */
   enclosedBy: string[];
+  /** Esito conservativo del corridoio d'inserimento della pinza contro le mesh. */
+  toolAccess: { status: 'blocked' | 'not-verified'; testedSamples: number; clearSamples: number; note: string };
 }
 
 export const TRAPPED = {
@@ -25,6 +28,22 @@ export const TRAPPED = {
   minGap: 2,
   /** Lato delle celle della griglia di accelerazione (mm). */
   cell: 3,
+  /** Campioni mesh massimi per il controllo utensile; oltre il budget l'esito resta non verificato. */
+  toolSamples: 120,
+  /** Direzioni di accesso rettilineo da provare con la pinza per ogni campione. */
+  toolDirections: 4,
+  toolSampleStep: 2,
+};
+
+const NEEDLE_NOSE: NeedleNoseTool = {
+  jawWidthMm: 3,
+  jawThicknessMm: 1.5,
+  jawOpeningMm: 8,
+  neckWidthMm: 5,
+  neckThicknessMm: 3,
+  jawLengthMm: 18,
+  neckLengthMm: 20,
+  insertionLengthMm: 24,
 };
 
 // 49 direzioni: 16 orizzontali, 16 a 35,3°, 16 a 15° e il basso.
@@ -198,8 +217,10 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
   // Campioni pesati per area: i triangoli più grandi contano di più, senza superare maxSamples.
   const total = over.reduce((s, o) => s + o.area, 0);
   const per = total / TRAPPED.maxSamples;
-  const byBlock = new Map<number, { area: number; hits: Map<number, number> }>();
-  let acc = 0;
+  const byBlock = new Map<number, { area: number; unknownArea: number; hits: Map<number, number>; tested: number; clear: number }>();
+  const meshScene = createMeshCollisionScene(blocks.map((b) => b.mesh));
+  const stride = Math.max(1, Math.ceil(Math.min(TRAPPED.maxSamples, over.length) / TRAPPED.toolSamples));
+  let acc = 0, sampleIndex = 0;
   for (const o of over) {
     acc += o.area;
     if (acc < per && over.length > TRAPPED.maxSamples) continue;
@@ -211,29 +232,73 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
     if (gap.t < TRAPPED.minGap) continue;
     const start = [o.c[0], o.c[1], o.c[2] - TRAPPED.below];
     const hits = new Map<number, number>();
-    let escaped = false;
+    const exits: [number, number, number][] = [];
     for (const d of DIRS) {
       const who = cast(soup, start, d, bedZ);
       if (who < 0) {
-        escaped = true;
-        break;
+        if (exits.length < TRAPPED.toolDirections) exits.push(d);
+      } else {
+        hits.set(who, (hits.get(who) ?? 0) + 1);
       }
-      hits.set(who, (hits.get(who) ?? 0) + 1);
     }
-    if (escaped) continue;
     const blk = soup.owner[o.i];
-    const rec = byBlock.get(blk) ?? { area: 0, hits: new Map() };
-    rec.area += weight;
+    const rec = byBlock.get(blk) ?? { area: 0, unknownArea: 0, hits: new Map(), tested: 0, clear: 0 };
+    sampleIndex++;
+    let status: 'clear' | 'blocked' | 'not-verified';
+    if (!exits.length) {
+      // Nessuna linea di accesso: la pinza rigida non può essere inserita con un avvicinamento rettilineo.
+      status = 'blocked';
+    } else if (sampleIndex % stride !== 0 || !meshScene) {
+      status = 'not-verified';
+    } else {
+      status = 'blocked';
+      let unknown = false;
+      rec.tested++;
+      for (const d of exits) {
+        const result = meshScene.checkNeedleNoseAccess({
+          target: start,
+          approach: [-d[0], -d[1], -d[2]],
+          tool: NEEDLE_NOSE,
+          clearanceMm: 0.3,
+          sampleStepMm: TRAPPED.toolSampleStep,
+          maxSamples: 128,
+        });
+        if (result.status === 'reach-clear') {
+          status = 'clear';
+          rec.clear++;
+          break;
+        }
+        if (result.status === 'not-verified' || result.status === 'invalid') unknown = true;
+        if (result.status === 'blocked') hits.set(result.obstacleIndex, (hits.get(result.obstacleIndex) ?? 0) + 1);
+      }
+      if (status !== 'clear' && unknown) status = 'not-verified';
+    }
+    if (status === 'blocked') rec.area += weight;
+    else if (status === 'not-verified') rec.unknownArea += weight;
     for (const [k, v] of hits) rec.hits.set(k, (rec.hits.get(k) ?? 0) + v);
     byBlock.set(blk, rec);
   }
   const out: TrappedSupport[] = [];
   for (const [blk, rec] of byBlock) {
-    if (rec.area < TRAPPED.minArea) continue;
+    const area = rec.area + rec.unknownArea;
+    if (area < TRAPPED.minArea) continue;
     // Chi la chiude: il blocco più colpito tra gli altri; se i raggi colpiscono solo lei stessa, è chiusa al suo interno.
     const others = [...rec.hits.entries()].filter(([k]) => k !== blk).sort((a, b) => b[1] - a[1]);
     const enc = others[0]?.[0] ?? blk;
-    out.push({ partIds: blocks[blk].partIds, area: Math.round(rec.area), enclosedBy: blocks[enc].partIds });
+    const status = rec.area >= TRAPPED.minArea ? 'blocked' : 'not-verified';
+    out.push({
+      partIds: blocks[blk].partIds,
+      area: Math.round(area),
+      enclosedBy: blocks[enc].partIds,
+      toolAccess: {
+        status,
+        testedSamples: rec.tested,
+        clearSamples: rec.clear,
+        note: status === 'blocked'
+          ? 'Collisione rilevata o nessuna traiettoria rettilinea per il volume dei becchi e del collo.'
+          : 'Campionamento insufficiente per verificare tutto l’accesso della pinza.',
+      },
+    });
   }
   return out;
 }
