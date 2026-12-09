@@ -221,7 +221,7 @@ describe('estrazione supporto con mesh triangolari', () => {
     }
   });
 
-  it('non dichiara libero un percorso che supera il budget di campioni o triangoli', () => {
+  it('non dichiara libero un percorso che supera il budget di campioni o query OBB', () => {
     const support = boxMesh([0, 0, 0], [1, 1, 1]);
     const obstacles = [boxMesh([-10, -10, -10], [-9, -9, -9])];
     expect(checkMeshSupportExtraction({
