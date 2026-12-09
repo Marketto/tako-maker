@@ -26,6 +26,8 @@ export interface SupportArtifact {
   grip?: {
     /** Misura locale al punto di presa pianificato, non diametro globale della mesh. */
     diameterMm?: number;
+    /** Punto locale misurato sulla superficie dove vale diameterMm. */
+    position?: readonly [number, number, number];
     axis?: readonly [number, number, number];
   };
 }
@@ -60,6 +62,10 @@ export function validateSupportArtifact(value: SupportArtifact): SupportArtifact
   if (value.grip?.diameterMm !== undefined &&
       (!Number.isFinite(value.grip.diameterMm) || value.grip.diameterMm <= 0))
     return { ok: false, reason: 'invalid-grip-diameter' };
+  if (value.grip?.position) {
+    const [x, y, z] = value.grip.position;
+    if (![x, y, z].every(Number.isFinite)) return { ok: false, reason: 'invalid-grip-position' };
+  }
   if (value.grip?.axis) {
     const [x, y, z] = value.grip.axis;
     if (![x, y, z].every(Number.isFinite) || Math.hypot(x, y, z) < 1e-9)
