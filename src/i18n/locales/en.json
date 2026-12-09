@@ -822,4 +822,5 @@
  "Vuoi anche armonizzare le forme?": "Do you also want to smooth out the shapes?",
  "Wow, sei proprio un maker!": "Wow, you're a real maker!",
  "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… taking a little nap, wake me up whenever you like"
+ "Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore": "The 3MF file uses units other than millimeters, which this importer does not support",
 }
