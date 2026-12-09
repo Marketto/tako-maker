@@ -58,4 +58,4 @@ Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.
 - Classificazione manuale e non euristica delle mesh 3MF sconosciute nel pannello post-slicing; ruoli supporto/interfaccia/ostacolo e conteggi aggiornati in memoria. CI workflow `48361642169`: 401/401 test, build connettore, build principale e fallback 404 superati.
 
 
-- Parser delle statistiche OrcaSlicer-compatible v1, incluso `Metadata/plate_N.statistics.json` nei 3MF sliced: unità verificate, volumi/pesi supporti aggregati e per oggetto, valori mancanti conservati come non disponibili. Il pannello mostra anche i rapporti incorporati. CI workflow `48363287610`: 409/409 test, build connettore, build principale e fallback 404 superati.
+- Parser delle statistiche OrcaSlicer-compatible v1, incluso `Metadata/plate_N.statistics.json` nei 3MF sliced: unità verificate, volumi/pesi supporti aggregati e per oggetto, valori mancanti conservati come non disponibili. Il pannello mostra anche i rapporti incorporati. CI workflow `48364552768`: 409/409 test, build connettore, build principale e fallback 404 superati.
