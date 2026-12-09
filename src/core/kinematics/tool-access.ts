@@ -26,6 +26,50 @@ export interface NeedleNoseTool {
   /** Lunghezza di inserimento necessaria per raggiungere il supporto (mm). */
   insertionLengthMm: number;
 }
+/** Esito del solo controllo dimensionale di compatibilità tra becchi e supporto. */
+export type NeedleNoseGripFitResult =
+  | { status: 'invalid'; reason: string }
+  | { status: 'blocked'; reason: string; requiredOpeningMm: number; availableOpeningMm: number }
+  | { status: 'grip-fit'; requiredOpeningMm: number; availableOpeningMm: number; note: string };
+
+/**
+ * Controlla se il diametro del supporto rientra nell'intervallo di apertura della pinza.
+ * Non prova contatto, forza di serraggio, attrito o tenuta: è soltanto un filtro dimensionale.
+ */
+export function checkNeedleNoseGripFit(input: {
+  tool: NeedleNoseTool;
+  supportDiameterMm: number;
+  clearanceMm?: number;
+  minJawOpeningMm?: number;
+}): NeedleNoseGripFitResult {
+  const { tool } = input;
+  if (!tool || !finitePositive(tool.jawOpeningMm) ||
+      !Number.isFinite(input.supportDiameterMm) || input.supportDiameterMm <= 0 ||
+      (input.clearanceMm !== undefined && (!Number.isFinite(input.clearanceMm) || input.clearanceMm < 0)) ||
+      (input.minJawOpeningMm !== undefined && (!Number.isFinite(input.minJawOpeningMm) || input.minJawOpeningMm < 0))) {
+    return { status: 'invalid', reason: 'Diametro del supporto, apertura o gioco non validi' };
+  }
+  const requiredOpeningMm = input.supportDiameterMm + (input.clearanceMm ?? 0);
+  const availableOpeningMm = tool.jawOpeningMm;
+  const minOpening = input.minJawOpeningMm ?? 0;
+  if (requiredOpeningMm > availableOpeningMm || input.supportDiameterMm < minOpening) {
+    return {
+      status: 'blocked',
+      requiredOpeningMm,
+      availableOpeningMm,
+      reason: requiredOpeningMm > availableOpeningMm
+        ? 'Il supporto è più largo dell’apertura utile dei becchi'
+        : 'Il supporto è più piccolo dell’apertura minima configurata',
+    };
+  }
+  return {
+    status: 'grip-fit',
+    requiredOpeningMm,
+    availableOpeningMm,
+    note: 'Compatibilità dimensionale soltanto: contatto, forza di serraggio, attrito e tenuta non sono verificati.',
+  };
+}
+
 export interface ToolAccessInput {
   /** Punto da raggiungere, al centro della presa. */
   target: Vec3;
