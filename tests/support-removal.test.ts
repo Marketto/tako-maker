@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { SupportArtifact } from '../src/core/geometry/support-artifact';
 import {
   checkSupportArtifactExtraction,
+  checkImportedSupportArtifactRemovalCandidate,
   checkSupportArtifactRemovalCandidate,
   transformSupportArtifactToModel,
 } from '../src/core/kinematics/support-removal';
@@ -259,5 +260,73 @@ describe('support artifact to mesh extraction', () => {
     const nonAffine = [...identity];
     nonAffine[3] = 0.1;
     expect(transformSupportArtifactToModel(artifact('support', nonAffine)).ok).toBe(false);
+  });
+});
+
+
+describe('integrazione artefatti importati nella scena di rimozione', () => {
+  const input = (artifacts: SupportArtifact[]) => ({
+    artifacts,
+    supportId: 'support-1',
+    targetToleranceMm: 0.01,
+    tool: needleNose,
+    approach: [1, 0, 0] as [number, number, number],
+    extractionDistanceMm: 1,
+    sampleStepMm: 1,
+    clearanceMm: 0.1,
+  });
+
+  it('usa soltanto mesh esplicitamente classificate come ostacolo e trasforma entrambi i frame', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    const obstacle = artifact('obstacle', [
+      1, 0, 0, 0,
+      0, 1, 0, 0,
+      0, 0, 1, 0,
+      100, 100, 100, 1,
+    ]);
+    obstacle.id = 'model-obstacle';
+    const unknown = artifact('unknown');
+    unknown.id = 'unclassified';
+    const result = checkImportedSupportArtifactRemovalCandidate(input([support, obstacle, unknown]));
+    expect(result.status).toBe('candidate');
+  });
+
+  it('non promuove mesh unknown/interfaccia a ostacoli e non produce falsi esiti positivi', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    const unknown = artifact('unknown');
+    unknown.id = 'unknown-mesh';
+    expect(checkImportedSupportArtifactRemovalCandidate(input([support, unknown])))
+      .toMatchObject({ status: 'not-verified', stage: 'access' });
+
+    unknown.role = 'interface';
+    expect(checkImportedSupportArtifactRemovalCandidate(input([support, unknown])))
+      .toMatchObject({ status: 'not-verified', stage: 'access' });
+  });
+
+  it('rifiuta selezioni assenti, ambigue o con ruolo non supporto', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    const obstacle = artifact('obstacle');
+    obstacle.id = 'obstacle';
+    expect(checkImportedSupportArtifactRemovalCandidate(input([obstacle])))
+      .toMatchObject({ status: 'not-verified', stage: 'artifact' });
+    expect(checkImportedSupportArtifactRemovalCandidate(input([support, { ...support }])))
+      .toMatchObject({ status: 'not-verified', stage: 'artifact' });
+    support.role = 'unknown';
+    expect(checkImportedSupportArtifactRemovalCandidate(input([support, obstacle])))
+      .toMatchObject({ status: 'not-verified', stage: 'artifact' });
+  });
+
+  it('rifiuta trasformazioni non valide delle mesh ostacolo', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    const obstacle = artifact('obstacle');
+    obstacle.id = 'bad-obstacle';
+    obstacle.transformToModel = [...identity];
+    (obstacle.transformToModel as number[])[0] = 0;
+    expect(checkImportedSupportArtifactRemovalCandidate(input([support, obstacle])))
+      .toMatchObject({ status: 'not-verified', stage: 'artifact' });
   });
 });
