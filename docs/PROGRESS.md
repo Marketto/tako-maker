@@ -215,3 +215,10 @@ Verifica successiva dopo l'esplicitazione del frame macchina: workflow `48304150
 
 - Consolidata la lettura del pacchetto in un solo passaggio ZIP per l'importatore dedicato: unità e ruoli espliciti vengono analizzati dagli stessi XML già estratti. Le stringhe XML vengono rilasciate prima del parsing della scena Three.js; il loader esegue poi il proprio parsing del 3MF. Evitata la precedente doppia decompressione aggiuntiva del pacchetto da parte dei due controlli indipendenti.
 - Il workflow `48305083483` sul commit `d8fe7c6a7385dbcb0e3b5d61ff0e1a399a2eddc1` è **verde**: 373/373 test in 43 file; build connettore MCP, typecheck/build principale e fallback 404 superati. Deploy saltato per PR draft.
+
+
+### Fixture del marcatore G-code Bambu-compatible (09/12)
+
+Il parser è stato verificato anche con una fixture che riproduce il marcatore `; FEATURE: Support` usato nei test upstream di OrcaSlicer (il test distingue i tag `FEATURE:` per firmware Bambu-compatibile dai tag `TYPE:` Slic3r-compatible). Il test verifica che l'estrusione sotto il marcatore supporto venga raccolta e che `Outer wall` successivo non venga classificato come supporto. Resta una fixture di test, non un file G-code reale completo esportato da uno slicer.
+
+Il workflow `48305500502` sul commit `075ed17a7a33feb2a930cd7e7e2a1657fdd6ae97` è **verde**: 374/374 test in 43 file; build connettore MCP, typecheck/build principale e fallback 404 superati. Deploy saltato per PR draft.
