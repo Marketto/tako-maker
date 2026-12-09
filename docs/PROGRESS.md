@@ -240,3 +240,6 @@ Il workflow `48305500502` sul commit `075ed17a7a33feb2a930cd7e7e2a1657fdd6ae97` 
 - Prova per default due roll della pinza (0°/90°) e riusa il BVH degli ostacoli. Se accesso, fit dimensionale e traslazione passano, restituisce `candidate`, non `removable`.
 - Test aggiunti per target lontano, diametro mancante, fit incompatibile e percorso candidato. CI `48308099653` sul commit `5901769d406e98c54d23457a2cdd70186887718f` **verde**: 385/385 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
 - Limite ancora sostanziale: non verifica contatto effettivo, chiusura dei becchi sul supporto, forza/attrito, rottura dell'interfaccia, rotazione/manovra del supporto durante l'estrazione. Non è ancora collegato a `trappedSupports` o alla UI; il risultato `candidate` è soltanto un pre-screen geometrico.
+
+
+Il workflow `48308354646` sul commit documentale `e25ae6d76366447eef00b95968f4e38a0713fb28` è anch'esso **verde**: 385/385 test in 44 file, build connettore, build principale e fallback 404 superati. Nessun deploy perché la PR resta draft.
