@@ -199,6 +199,52 @@ describe('G-code support path adapter', () => {
     expect(result.warnings).toContain('no-explicit-support-tags');
   });
 
+  it('stops classifying paths after unsupported machine/work coordinate modes', () => {
+    const machine = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G28',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z0',
+      'G1 X10 E1',
+      'G53 G0 X100 Y100 Z100',
+      'G1 X20 E1',
+    ].join('\\n'));
+    expect(machine.paths).toHaveLength(1);
+    expect(machine.complete).toBe(false);
+    expect(machine.warnings).toContain('machine-coordinate-move-not-tracked');
+
+    const workOffset = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G54',
+      'G28',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z0',
+      'G1 X10 E1',
+    ].join('\\n'));
+    expect(workOffset.paths).toEqual([]);
+    expect(workOffset.complete).toBe(false);
+    expect(workOffset.warnings).toContain('work-coordinate-offset-not-tracked');
+  });
+
+  it('marks spline moves as incomplete rather than flattening them into straight paths', () => {
+    const result = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G28',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z0',
+      'G5 X10 Y0 I2 J0 P2 Q0 E1',
+    ].join('\\n'));
+    expect(result.paths).toEqual([]);
+    expect(result.complete).toBe(false);
+    expect(result.warnings).toContain('curve-moves-not-expanded');
+  });
+
   it('marks curved support motion as incomplete instead of flattening it into a false straight path', () => {
     const result = parseGcodeSupportPaths([
       'G21',
