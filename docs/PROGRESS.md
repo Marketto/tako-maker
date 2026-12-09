@@ -96,3 +96,11 @@ Anche il dettaglio della domanda e il prompt all'assistente sono stati resi coer
 - Gli avvisi UI ora distinguono l'ostacolo del profilo di pinza testato dall'accesso non verificato; entrambi specificano che non provano l'impossibilità assoluta di rimozione. Il testo conserva il riferimento alla parte che contiene la zona.
 - Le due nuove frasi sono tradotte in inglese. Per le altre lingue si usa il fallback inglese previsto da `src/i18n/index.ts`; aggiungere le traduzioni locali è un'attività residua. Il test i18n codifica esplicitamente questa eccezione e verifica che le traduzioni inglesi esistano.
 - Durante la correzione sono stati eliminati dal catalogo sorgente i messaggi precedenti che affermavano erroneamente che i supporti non fossero rimovibili; il controllo `i18n:extract --check` passa nella CI verde.
+
+
+### Orientamento della pinza durante l'accesso (09/12)
+
+- `ToolAccessInput` accetta ora `rollRadians`: la pinza può essere ruotata attorno al proprio asse di avvicinamento senza cambiare la direzione di inserimento. Il controllo AABB e quello mesh applicano la stessa base ruotata a becchi e collo.
+- Aggiunti test mesh che mostrano un corridoio stretto lungo un asse: l'orientamento predefinito collide, la rotazione di 90° libera il passaggio; una rotazione non finita viene rifiutata.
+- Questa è una verifica di orientamento durante l'inserimento rettilineo, non una simulazione di rotazione dentro la cavità, presa o estrazione. L'integrazione nel campionamento automatico di `trappedSupports` e la valutazione del costo computazionale restano da fare.
+- Commit: `8252179` (funzione), `4c0d481` (test). CI da verificare sul nuovo head.
