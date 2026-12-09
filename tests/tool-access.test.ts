@@ -202,7 +202,7 @@ describe('estrazione supporto con mesh triangolari', () => {
     if (result.status === 'blocked') {
       expect(result.atMm).toBe(1);
       expect(result.obstacleIndex).toBe(0);
-      expect(result.testedTriangleChecks).toBeGreaterThan(0);
+      expect(result.testedObbQueries).toBeGreaterThan(0);
     }
   });
 
@@ -230,7 +230,7 @@ describe('estrazione supporto con mesh triangolari', () => {
     }).status).toBe('not-verified');
     expect(checkMeshSupportExtraction({
       support, obstacles, approach: [1, 0, 0], extractionDistanceMm: 1,
-      sampleStepMm: 1, maxTriangleChecks: 1,
+      sampleStepMm: 1, maxObbQueries: 1,
     }).status).toBe('not-verified');
   });
 
