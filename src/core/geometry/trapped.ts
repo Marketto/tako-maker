@@ -27,19 +27,22 @@ export const TRAPPED = {
   cell: 3,
 };
 
-// 17 direzioni: 8 orizzontali, 8 inclinate verso il basso (cardinali e diagonali) e il basso.
-// Le direzioni verso l'alto non si usano: intercetterebbero la stessa sporgenza da cui parte il raggio.
+// 33 direzioni: 16 orizzontali, 16 inclinate verso il basso e il basso.
+// I componenti quasi nulli vengono azzerati: i cardinali devono restare esattamente
+// cardinali, altrimenti il DDA può attraversare celle laterali per errore numerico.
+// La griglia angolare più fitta riduce i falsi positivi vicino ad aperture strette.
 const DIRS: [number, number, number][] = (() => {
   const out: [number, number, number][] = [];
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4;
-    out.push([Math.cos(a), Math.sin(a), 0]);
+  const clean = (v: number) => Math.abs(v) < 1e-12 ? 0 : v;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    out.push([clean(Math.cos(a)), clean(Math.sin(a)), 0]);
   }
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
     const x = Math.cos(a), y = Math.sin(a);
     const len = Math.hypot(x, y, 1);
-    out.push([x / len, y / len, -1 / len]);
+    out.push([clean(x / len), clean(y / len), clean(-1 / len)]);
   }
   out.push([0, 0, -1]);
   return out;
