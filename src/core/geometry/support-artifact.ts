@@ -28,6 +28,7 @@ export interface SupportArtifact {
     diameterMm?: number;
     /** Punto locale misurato sulla superficie dove vale diameterMm. */
     position?: readonly [number, number, number];
+    /** Asse longitudinale locale del supporto al punto grip; orienta la rotazione della pinza. */
     axis?: readonly [number, number, number];
   };
 }
