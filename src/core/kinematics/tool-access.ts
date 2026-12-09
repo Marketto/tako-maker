@@ -1,3 +1,4 @@
+import type { NeedleNoseProfile } from '../types';
 /**
  * Verifiche geometriche conservative per l'accesso e l'estrazione con pinza a becco.
  *
@@ -8,24 +9,18 @@
  */
 export type Vec3 = readonly [number, number, number];
 export interface Aabb { min: Vec3; max: Vec3 }
-export interface NeedleNoseTool {
-  /** Larghezza esterna dei becchi quando sono chiusi (mm). */
-  jawWidthMm: number;
-  /** Spessore massimo dei becchi (mm). */
-  jawThicknessMm: number;
-  /** Apertura massima tra i becchi (mm). */
-  jawOpeningMm: number;
-  /** Larghezza del collo/corpo dietro ai becchi (mm). */
-  neckWidthMm: number;
-  /** Spessore del collo/corpo (mm). */
-  neckThicknessMm: number;
-  /** Distanza tra punta e inizio del collo (mm). */
-  jawLengthMm: number;
-  /** Lunghezza del collo/corpo inserito dietro ai becchi (mm). */
-  neckLengthMm: number;
-  /** Lunghezza di inserimento necessaria per raggiungere il supporto (mm). */
-  insertionLengthMm: number;
-}
+export type NeedleNoseTool = NeedleNoseProfile;
+
+export const DEFAULT_NEEDLE_NOSE_TOOL: NeedleNoseTool = {
+  jawWidthMm: 3,
+  jawThicknessMm: 1.5,
+  jawOpeningMm: 8,
+  neckWidthMm: 5,
+  neckThicknessMm: 3,
+  jawLengthMm: 18,
+  neckLengthMm: 20,
+  insertionLengthMm: 24,
+};
 /** Esito del solo controllo dimensionale di compatibilità tra becchi e supporto. */
 export type NeedleNoseGripFitResult =
   | { status: 'invalid'; reason: string }
