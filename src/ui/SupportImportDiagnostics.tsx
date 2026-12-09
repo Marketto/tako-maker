@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { import3mfArtifacts } from '../core/geometry/import';
+import { import3mfArtifactsFromBuffer } from '../core/geometry/import';
 import { parseGcodeSupportPaths } from '../core/geometry/gcode';
 import { parseEmbeddedSlicerStatistics, parseSlicerStatistics, type EmbeddedSlicerStatistics, type SlicerStatisticsResult } from '../core/geometry/slicer-statistics';
 import type { SupportArtifact } from '../core/geometry/support-artifact';
@@ -64,10 +64,9 @@ export function SupportImportDiagnostics() {
     try {
       const name = file.name.toLowerCase();
       if (name.endsWith('.3mf')) {
-        const [artifacts, statistics] = await Promise.all([
-          import3mfArtifacts(file),
-          file.arrayBuffer().then((buffer) => parseEmbeddedSlicerStatistics(new Uint8Array(buffer))),
-        ]);
+        const buffer = await file.arrayBuffer();
+        const artifacts = import3mfArtifactsFromBuffer(buffer);
+        const statistics = parseEmbeddedSlicerStatistics(new Uint8Array(buffer));
         setResult({
           kind: '3mf',
           fileName: file.name,
