@@ -68,6 +68,18 @@ export interface Filament {
   hex: string;
 }
 
+/** Profilo dimensionale della pinza a becco usata per il pre-screen geometrico. */
+export interface NeedleNoseProfile {
+  jawWidthMm: number;
+  jawThicknessMm: number;
+  jawOpeningMm: number;
+  neckWidthMm: number;
+  neckThicknessMm: number;
+  jawLengthMm: number;
+  neckLengthMm: number;
+  insertionLengthMm: number;
+}
+
 export interface UserSetup {
   printerId: string;
   /** Override per stampante personalizzata o volume diverso. */
@@ -81,6 +93,8 @@ export interface UserSetup {
   tolerances?: Record<string, Partial<Tolerances>>;
   /** Caratteristiche della stampante personalizzata (printerId "custom"). */
   custom?: { enclosed: boolean; kinematics: 'corexy' | 'bedslinger'; multiSlots: number };
+  /** Dimensioni misurate della pinza a becco; se assente si usa il profilo generico prudenziale. */
+  needleNoseTool?: NeedleNoseProfile;
   /** Preferenze di forma per tutti i progetti (chieste una volta sola). */
   style?: StylePrefs;
 }
