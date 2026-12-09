@@ -26,6 +26,16 @@ describe('3MF scene import', () => {
     expect(artifacts.every((artifact) => !isIdentifiedSupport(artifact))).toBe(true);
   });
 
+  it('makes identifiers unique when slicer object names are repeated', () => {
+    const root = new Group();
+    const a = new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial());
+    const b = new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial());
+    a.name = 'repeated';
+    b.name = 'repeated';
+    root.add(a, b);
+    expect(collect3mfArtifacts(root).map((artifact) => artifact.id)).toEqual(['repeated', 'repeated#2']);
+  });
+
   it('keeps parent and child transforms in the world matrix', () => {
     const root = new Group();
     root.position.set(100, 0, 0);
