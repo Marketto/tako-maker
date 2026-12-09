@@ -95,6 +95,17 @@ describe('accesso pinza a becco (pre-screening AABB)', () => {
 
 
 describe('accesso pinza a becco su mesh triangolari', () => {
+  it('rifiuta una profondità di inserimento maggiore della lunghezza fisica della pinza', () => {
+    const result = checkNeedleNoseMeshAccess({
+      target: [0, 0, 0],
+      approach: [0, 0, 1],
+      tool: { ...tool, insertionLengthMm: tool.jawLengthMm + tool.neckLengthMm + 1 },
+      obstacles: [boxMesh([-10, -10, -10], [-9, -9, -9])],
+    });
+    expect(result.status).toBe('invalid');
+  });
+
+
   it('rileva la collisione dei becchi o del collo con triangoli reali', () => {
     const r=checkNeedleNoseMeshAccess({
       target:[0,0,0],approach:[0,0,1],tool,
