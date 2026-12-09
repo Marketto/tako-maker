@@ -77,6 +77,32 @@ describe('candidato di rimozione con pinza', () => {
     expect(farTarget).toMatchObject({ status: 'not-verified', stage: 'grip' });
   });
 
+  it('scala il diametro con trasformazioni uniformi e rifiuta scale non uniformi', () => {
+    const uniform = artifact('support', [
+      2, 0, 0, 0,
+      0, 2, 0, 0,
+      0, 0, 2, 0,
+      0, 0, 0, 1,
+    ]);
+    uniform.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    const narrowTool = { ...needleNose, jawOpeningMm: 3 };
+    expect(checkSupportArtifactRemovalCandidate({
+      ...baseInput(uniform),
+      tool: narrowTool,
+    })).toMatchObject({ status: 'blocked', stage: 'grip' });
+
+    const nonUniform = artifact('support', [
+      2, 0, 0, 0,
+      0, 1, 0, 0,
+      0, 0, 1, 0,
+      0, 0, 0, 1,
+    ]);
+    nonUniform.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
+    expect(checkSupportArtifactRemovalCandidate(baseInput(nonUniform))).toMatchObject({
+      status: 'not-verified', stage: 'grip',
+    });
+  });
+
   it('restituisce candidate soltanto dopo accesso, fit dimensionale e pre-screen di estrazione', () => {
     const support = artifact();
     support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
