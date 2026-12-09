@@ -24,6 +24,7 @@ export interface SupportArtifact {
   };
   /** Optional only when measured or explicitly supplied by a trusted adapter. */
   grip?: {
+    /** Misura locale al punto di presa pianificato, non diametro globale della mesh. */
     diameterMm?: number;
     axis?: readonly [number, number, number];
   };
