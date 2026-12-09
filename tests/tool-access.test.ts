@@ -202,7 +202,7 @@ describe('estrazione supporto con mesh triangolari', () => {
     if (result.status === 'blocked') {
       expect(result.atMm).toBe(1);
       expect(result.obstacleIndex).toBe(0);
-      expect(result.testedObbQueries).toBeGreaterThan(0);
+      expect(result.testedTriangleQueries).toBeGreaterThan(0);
     }
   });
 
@@ -221,7 +221,7 @@ describe('estrazione supporto con mesh triangolari', () => {
     }
   });
 
-  it('non dichiara libero un percorso che supera il budget di campioni o query OBB', () => {
+  it('non dichiara libero un percorso che supera il budget di campioni o query AABB', () => {
     const support = boxMesh([0, 0, 0], [1, 1, 1]);
     const obstacles = [boxMesh([-10, -10, -10], [-9, -9, -9])];
     expect(checkMeshSupportExtraction({
@@ -230,7 +230,7 @@ describe('estrazione supporto con mesh triangolari', () => {
     }).status).toBe('not-verified');
     expect(checkMeshSupportExtraction({
       support, obstacles, approach: [1, 0, 0], extractionDistanceMm: 1,
-      sampleStepMm: 1, maxObbQueries: 1,
+      sampleStepMm: 1, maxTriangleQueries: 1,
     }).status).toBe('not-verified');
   });
 
