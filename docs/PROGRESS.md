@@ -281,3 +281,11 @@ Il controllo combinato valida ora anche la direzione di estrazione indipendente 
 
 
 Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` (documentazione e commenti aggiornati) è **verde**: 394/394 test in 44 file, build connettore, build principale e fallback 404 superati. Deploy saltato perché la PR è draft.
+
+
+### Diagnostica post-slicing nell'interfaccia (09/12)
+
+- Aggiunto il pannello "Analisi post-slicing" in PrintPanel: accetta file `3MF` e G-code (`.gcode`, `.gco`, `.g`) esportati dallo slicer.
+- Per 3MF mostra mesh totali, supporti/interfacce esplicitamente identificati e oggetti sconosciuti. Per G-code mostra percorsi supporto/interfaccia, warning e frame macchina.
+- Il pannello conserva solo un riepilogo, non le mesh importate; è una diagnostica per raccogliere evidenze reali multi-slicer, non una verifica di presa o rimovibilità. Il prossimo passo è collegare l'importazione al flusso di analisi senza classificare automaticamente gli oggetti sconosciuti.
+- CI `48312450534` sul commit `2a36c0658f54e486e967259f4a7d0684751b9172` **verde**: 394/394 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
