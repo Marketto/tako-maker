@@ -7,10 +7,11 @@ import { isIdentifiedSupport, validateSupportArtifact } from '../src/core/geomet
 describe('3MF declared units', () => {
   const archive = (rootUnit?: string, childUnit?: string) => {
     const attr = (unit?: string) => unit ? ` unit="${unit}"` : '';
-    return zipSync({
+    const zipped = zipSync({
       '3D/3dmodel.model': strToU8(`<?xml version="1.0"?><model${attr(rootUnit)}><resources/><build/></model>`),
       ...(childUnit ? { '3D/Objects/part.model': strToU8(`<?xml version="1.0"?><model${attr(childUnit)}><resources/><build/></model>`) } : {}),
-    }).buffer;
+    });
+    return zipped.buffer.slice(zipped.byteOffset, zipped.byteOffset + zipped.byteLength) as ArrayBuffer;
   };
 
   it('accepts millimeters and the 3MF default when unit is omitted', () => {
