@@ -1,7 +1,6 @@
 /* Supporti intrappolati: sporgenze che hanno bisogno di supporti in una zona chiusa del modello
    (dentro un corpo o sotto un meccanismo), da cui a fine stampa non si possono togliere.
-   Da punti appena sotto ogni sporgenza si lanciano raggi in 17 direzioni distribuite sull'emisfero
-   inferiore e sul piano: se nessuno esce dal modello, quel supporto è intrappolato.
+   Da punti appena sotto ogni sporgenza si verificano linee di vista e corridoi di inserimento della pinza contro le mesh reali.
    Puro, su mesh di triangoli. */
 import type { RawMesh } from './evaluate';
 import { createMeshCollisionScene, type NeedleNoseTool } from '../kinematics/tool-access';
@@ -230,7 +229,7 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
     const gap = { t: Infinity };
     cast(soup, [o.c[0], o.c[1], o.c[2] - 0.05], [0, 0, -1], bedZ, gap);
     if (gap.t < TRAPPED.minGap) continue;
-    const start = [o.c[0], o.c[1], o.c[2] - TRAPPED.below];
+    const start: [number, number, number] = [o.c[0], o.c[1], o.c[2] - TRAPPED.below];
     const hits = new Map<number, number>();
     const exits: [number, number, number][] = [];
     for (const d of DIRS) {
@@ -257,7 +256,7 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
       for (const d of exits) {
         const result = meshScene.checkNeedleNoseAccess({
           target: start,
-          approach: [-d[0], -d[1], -d[2]],
+          approach: [-d[0], -d[1], -d[2]] as [number, number, number],
           tool: NEEDLE_NOSE,
           clearanceMm: 0.3,
           sampleStepMm: TRAPPED.toolSampleStep,
