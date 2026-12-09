@@ -4,7 +4,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
-- **Supporti in zone chiuse e rimozione con pinze a becco (09/12):**
+- **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato attuale e limiti tecnici sono dettagliati nelle sezioni [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12). I punti ancora aperti sono integrazione nel flusso di analisi, presa/estrazione fisica e fixture post-slicing reali. 
   - Non considerare un supporto estraibile solo perché un raggio geometrico trova un'apertura: deve poter passare una pinza a becco.
   - Modellare l'utensile come volume con profilo configurabile: spessore/larghezza dei becchi, apertura utile, larghezza del collo e lunghezza raggiungibile.
   - Verificare in sequenza ingresso, orientamento, apertura/chiusura dei becchi, presa sul supporto e traiettoria di estrazione, controllando le collisioni lungo tutto il movimento. È stato aggiunto `checkNeedleNoseGripFit` per il solo filtro dimensionale diametro/apertura; va collegato a misure reali del supporto e non equivale a una presa verificata.
