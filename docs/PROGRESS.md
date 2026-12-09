@@ -231,3 +231,12 @@ Il workflow `48305500502` sul commit `075ed17a7a33feb2a930cd7e7e2a1657fdd6ae97` 
 - Aggiunto `support-removal.ts`: applica la matrice 4x4 col-major di `SupportArtifact` nel frame del modello, rifiuta trasformazioni non affini/singolari e collega solo artefatti con ruolo esplicito `support` a `checkMeshSupportExtraction()`. Gli ostacoli devono essere già nello stesso frame.
 - Test su collisione, percorso libero, budget, input malformati, trasformazione e ruolo unknown. La CI `48307355241` sul commit `e54d16b89ec9d7270a047d82a57f0ea2cd01e2f4` è **verde**: 382/382 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
 - **Limite fondamentale:** `path-clear` certifica solo la traslazione della mesh già distaccata. Non verifica inserimento pinza, contatto/presa, forza, rotazione, flessione o rottura iniziale delle interfacce. La funzione non è ancora collegata a `trappedSupports` né a un flusso UI; non mostrare questo risultato come "supporto rimovibile".
+
+
+### Pre-screen combinato per candidato di rimozione con pinza (09/12)
+
+- Aggiunta `checkSupportArtifactRemovalCandidate()` in `support-removal.ts`: per artefatti con ruolo esplicito `support` combina accesso mesh della pinza, fit dimensionale dei becchi e pre-screen di traslazione mesh dopo il distacco.
+- Il diametro deve essere una misura locale attendibile al punto di presa (`grip.diameterMm`); il punto `target` deve ricadere sulla superficie mesh entro una tolleranza esplicita e un budget di triangoli. In assenza di misura o punto verificabile restituisce `not-verified`.
+- Prova per default due roll della pinza (0°/90°) e riusa il BVH degli ostacoli. Se accesso, fit dimensionale e traslazione passano, restituisce `candidate`, non `removable`.
+- Test aggiunti per target lontano, diametro mancante, fit incompatibile e percorso candidato. CI `48308099653` sul commit `5901769d406e98c54d23457a2cdd70186887718f` **verde**: 385/385 test in 44 file; build connettore MCP, build principale e fallback 404 superati.
+- Limite ancora sostanziale: non verifica contatto effettivo, chiusura dei becchi sul supporto, forza/attrito, rottura dell'interfaccia, rotazione/manovra del supporto durante l'estrazione. Non è ancora collegato a `trappedSupports` o alla UI; il risultato `candidate` è soltanto un pre-screen geometrico.
