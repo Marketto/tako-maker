@@ -365,3 +365,5 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Supporto e ostacoli vengono trasformati nel frame comune del modello prima del controllo. Le mesh `unknown` e `interface` non vengono promosse automaticamente a ostacoli; se non resta almeno un ostacolo esplicito, l'esito è `not-verified`.
 - Gestiti ID assenti/duplicati, ruoli errati e trasformazioni non valide con esito prudente. Aggiunti test d'integrazione con ostacoli lontani, mesh non classificate, interfacce e trasformazioni invalide.
 - Il bridge core è ora disponibile, ma non è ancora invocato dal pannello UI: mancano selezione del punto di presa, direzione e misura attendibile. Non è un test fisico né prova che il supporto sia rimovibile.
+
+- Verifica CI del branch sul commit `459630b`: workflow `48410363267` **verde**, 413/413 test in 45 file; build connettore MCP, build principale e fallback 404 superati. Deploy saltato perché la PR resta draft.
