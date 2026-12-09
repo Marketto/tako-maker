@@ -72,6 +72,7 @@ export function parseGcodeSupportPaths(
   let absoluteExtrusion = true;
   let unitScale = 1;
   let volumetricExtrusion = false;
+  let coordinateFrameKnown = true;
   let nextId = 1;
   let active: GcodeSupportPath | null = null;
   let supportMarkers = 0;
@@ -108,7 +109,7 @@ export function parseGcodeSupportPaths(
     const end = positionCopy(position);
     const moved = !!start && !!end && !samePoint(start, end);
 
-    if (!allowPath || !role || extrusionDelta <= EPSILON || !moved || !start || !end) {
+    if (!allowPath || !coordinateFrameKnown || !role || extrusionDelta <= EPSILON || !moved || !start || !end) {
       breakPath();
       return;
     }
@@ -196,6 +197,23 @@ export function parseGcodeSupportPaths(
         warnings.add('firmware-retract-not-tracked');
         breakPath();
         continue;
+      case 'G53':
+        coordinateFrameKnown = false;
+        position[0] = position[1] = position[2] = null;
+        warnings.add('machine-coordinate-move-not-tracked');
+        breakPath();
+        continue;
+      case 'G54':
+      case 'G55':
+      case 'G56':
+      case 'G57':
+      case 'G58':
+      case 'G59':
+        coordinateFrameKnown = false;
+        position[0] = position[1] = position[2] = null;
+        warnings.add('work-coordinate-offset-not-tracked');
+        breakPath();
+        continue;
       case 'G92': {
         const axes = ['X', 'Y', 'Z'] as const;
         for (let axis = 0; axis < 3; axis++) {
@@ -226,6 +244,10 @@ export function parseGcodeSupportPaths(
       case 'G2':
       case 'G3':
         if (role) warnings.add('arc-moves-not-expanded');
+        move(words, index + 1, false);
+        continue;
+      case 'G5':
+        if (role) warnings.add('curve-moves-not-expanded');
         move(words, index + 1, false);
         continue;
       default:
