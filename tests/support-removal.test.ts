@@ -213,6 +213,13 @@ describe('support artifact to mesh extraction', () => {
       approach: [1, 0, 0],
       extractionDistanceMm: 2,
     })).toMatchObject({ status: 'not-verified' });
+
+    expect(checkSupportArtifactExtraction({
+      support,
+      obstacles: undefined as unknown as TriangleMesh[],
+      approach: [1, 0, 0],
+      extractionDistanceMm: 2,
+    })).toMatchObject({ status: 'not-verified' });
   });
 
   it('does not analyze unknown or non-support artifacts as removable supports', () => {
