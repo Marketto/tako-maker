@@ -88,3 +88,11 @@ Aggiornata `src/core/analysis/trapped.ts`: l'interfaccia non dichiara più che i
 Anche il dettaglio della domanda e il prompt all'assistente sono stati resi coerenti. Le nuove chiavi sono in `src/i18n/source.json`; aggiunto il fallback inglese in `src/i18n/locales/en.json`, usato dalle altre lingue quando manca una traduzione specifica. CI sul commit `ffdb564` avviata; esito da verificare.
 
 **Limiti ancora aperti:** i supporti non sono entità geometriche modellate dal Design DSL: vengono suggeriti/attivati per lo slicer, quindi il diametro effettivo del supporto non è disponibile in modo affidabile. Non collegare `checkNeedleNoseGripFit` a una misura inventata. La simulazione corrente verifica il volume rigido della pinza in inserimento rettilineo, non la chiusura dei becchi, la presa o l'estrazione con rotazione. Il profilo pinza resta indicativo e non calibrato su un utensile reale.
+
+
+### Verifica CI e rifinitura avvisi (09/12)
+
+- Il run GitHub Actions `48274296044` sul commit `9ee71e7` è **verde**: 350/350 test in 40 file, build connettore MCP, build principale e fallback 404 superati.
+- Gli avvisi UI ora distinguono l'ostacolo del profilo di pinza testato dall'accesso non verificato; entrambi specificano che non provano l'impossibilità assoluta di rimozione. Il testo conserva il riferimento alla parte che contiene la zona.
+- Le due nuove frasi sono tradotte in inglese. Per le altre lingue si usa il fallback inglese previsto da `src/i18n/index.ts`; aggiungere le traduzioni locali è un'attività residua. Il test i18n codifica esplicitamente questa eccezione e verifica che le traduzioni inglesi esistano.
+- Durante la correzione sono stati eliminati dal catalogo sorgente i messaggi precedenti che affermavano erroneamente che i supporti non fossero rimovibili; il controllo `i18n:extract --check` passa nella CI verde.
