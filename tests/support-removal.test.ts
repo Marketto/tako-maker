@@ -92,7 +92,7 @@ describe('candidato di rimozione con pinza', () => {
 
   it('separa la direzione di inserimento pinza dalla direzione di estrazione', () => {
     const support = artifact();
-    support.grip = { diameterMm: 2 };
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
     const result = checkSupportArtifactRemovalCandidate({
       ...baseInput(support),
       obstacles: [boxMesh([-10, -10, 20], [10, 10, 21])],
