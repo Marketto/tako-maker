@@ -177,7 +177,7 @@ Verifica successiva dopo l'aggiornamento della descrizione PR e della documentaz
 
 ### Primo adapter G-code neutrale: percorsi supporto esplicitamente marcati (09/12)
 
-- Aggiunto `src/core/geometry/gcode.ts` con `parseGcodeSupportPaths()`: legge solo estrusioni accompagnate da marcatori espliciti, distinguendo supporto e interfaccia. Riconosce il formato `;TYPE:` (usato da PrusaSlicer/Slic3r) e `;FEATURE:` (famiglia Orca/Bambu), con varianti comuni di etichetta.
+- Aggiunto `src/core/geometry/gcode.ts` con `parseGcodeSupportPaths()`: legge solo estrusioni accompagnate da marcatori espliciti, distinguendo supporto e interfaccia. Riconosce `;TYPE:` (dialetto Slic3r/Prusa e varianti) e `; FEATURE:` (tag firmware compatibili Bambu). Il test upstream [OrcaSlicer test_gcodeprocessor.cpp](https://github.com/OrcaSlicer/OrcaSlicer/blob/0299b5c2d78bd87094430245e85ab8293f7b77a1/tests/fff_print/test_gcodeprocessor.cpp) include esplicitamente `; FEATURE: Support`; aggiunto un fixture corrispondente.
 - Il parser gestisce G20/G21, G90/G91, M82/M83, G92, G28, cambio utensile, retrazioni e reset E. Le unità coordinate/filamento vengono riportate a mm.
 - Il risultato è volutamente una polilinea di centrolinea con lunghezza di filamento estruso e riferimenti alle righe sorgenti; **non è una mesh**, non contiene larghezza/altezza del cordone e non permette ancora di calcolare diametro o presa. Le mosse ad arco G2/G3 sono segnalate come incomplete, non approssimate in segmenti rettilinei.
 - Se mancano marcatori di feature espliciti, il parser non classifica estrusioni come supporto e restituisce `complete: false`. Aggiunti test sintetici per marcatori Prusa/Orca, coordinate assolute/relative, unità in pollici, reset/retrazioni, cambio utensile e archi.
