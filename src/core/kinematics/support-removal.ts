@@ -98,6 +98,13 @@ export function checkSupportArtifactExtraction(
       testedTriangleQueries: 0,
     };
   }
+  if (options.obstacles.length === 0) {
+    return {
+      status: 'not-verified',
+      reason: 'Mesh del modello/ostacoli non disponibili: la traiettoria non può essere verificata',
+      testedTriangleQueries: 0,
+    };
+  }
 
   const transformed = transformSupportArtifactToModel(support);
   if (!transformed.ok) {
@@ -325,6 +332,14 @@ export function checkSupportArtifactRemovalCandidate(
   }
   if (!targetOnSupport) {
     return { status: 'not-verified', stage: 'grip', reason: 'Il punto di presa non coincide con la superficie della mesh del supporto' };
+  }
+
+  if (!Array.isArray(input.obstacles) || input.obstacles.length === 0) {
+    return {
+      status: 'not-verified',
+      stage: 'access',
+      reason: 'Mesh del modello/ostacoli non disponibili: l’accesso non può essere verificato',
+    };
   }
 
   const rolls = rollRadians ?? [0, Math.PI / 2];
