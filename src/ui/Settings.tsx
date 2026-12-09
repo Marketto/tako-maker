@@ -9,6 +9,8 @@ import { LanguagePicker } from './LanguagePicker';
 import { CloudSettings } from './CloudBackup';
 import { SeaButton, SeaIconButton, SeaSwitch } from './sea/controls';
 import { Icon } from './Icon';
+import type { NeedleNoseProfile } from '../core/types';
+import { DEFAULT_NEEDLE_NOSE_TOOL } from '../core/kinematics/tool-access';
 
 function useSpend() {
   const { settings } = useStore();
@@ -73,6 +75,59 @@ function ShapeSettings() {
       <SeaSwitch checked={!!style.round && !!style.smooth} disabled={!style.round} onChange={(e) => set({ smooth: e.target.checked })}>
         {t('Armonizza le forme (curve più ampie, forme morbide)')}
       </SeaSwitch>
+    </section>
+  );
+}
+
+/** Dimensioni della pinza reale: rendono il pre-screen geometrico configurabile e non legato a un solo utensile. */
+function NeedleNoseSettings() {
+  const { setup } = useStore();
+  if (!setup) return null;
+  const profile = setup.needleNoseTool ?? DEFAULT_NEEDLE_NOSE_TOOL;
+  const fields: { key: keyof NeedleNoseProfile; label: string }[] = [
+    { key: 'jawWidthMm', label: t('Larghezza ganasce (mm)') },
+    { key: 'jawThicknessMm', label: t('Spessore ganasce (mm)') },
+    { key: 'jawOpeningMm', label: t('Apertura massima ganasce (mm)') },
+    { key: 'neckWidthMm', label: t('Larghezza collo (mm)') },
+    { key: 'neckThicknessMm', label: t('Spessore collo (mm)') },
+    { key: 'jawLengthMm', label: t('Lunghezza ganasce (mm)') },
+    { key: 'neckLengthMm', label: t('Lunghezza collo (mm)') },
+    { key: 'insertionLengthMm', label: t('Profondità d’inserimento (mm)') },
+  ];
+  const update = (key: keyof NeedleNoseProfile, value: number) => {
+    if (!Number.isFinite(value) || value <= 0) return;
+    store.setSetup({ ...setup, needleNoseTool: { ...profile, [key]: value } });
+  };
+  return (
+    <section>
+      <h3>{t('Pinza a becco')}</h3>
+      <details className="material-note needle-nose-settings">
+        <summary><strong>{t('Dimensioni della pinza')}</strong></summary>
+        <p className="small muted">
+          {t('Inserisci le misure della tua pinza. Se non le configuri, viene usato un profilo generico indicativo.')}
+        </p>
+        <p className="small muted">
+          {t('Il controllo verifica gli ingombri geometrici, non la forza di serraggio, l’attrito o la tenuta della presa.')}
+        </p>
+        <div className="needle-nose-fields">
+          {fields.map(({ key, label }) => (
+            <label key={key} className="small">
+              {label}
+              <input
+                type="number"
+                min="0.1"
+                max="1000"
+                step="0.1"
+                value={profile[key]}
+                onChange={(event) => update(key, Number(event.currentTarget.value))}
+              />
+            </label>
+          ))}
+        </div>
+        <SeaButton variant="secondary" onClick={() => store.setSetup({ ...setup, needleNoseTool: undefined })}>
+          {t('Ripristina profilo generico')}
+        </SeaButton>
+      </details>
     </section>
   );
 }
@@ -156,6 +211,8 @@ export function SettingsDialog({ onClose, onEditSetup, onFilaments }: { onClose:
         <CloudSettings />
 
         <ShapeSettings />
+
+        <NeedleNoseSettings />
 
         <section>
           <h3>{t('Attrezzatura')}</h3>
