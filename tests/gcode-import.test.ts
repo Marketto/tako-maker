@@ -61,6 +61,20 @@ describe('G-code support path adapter', () => {
     expect(result.paths[1].filamentExtrusionMm).toBeCloseTo(0.5);
   });
 
+  it('keeps unhomed axes unknown when G28 homes only selected axes', () => {
+    const result = parseGcodeSupportPaths([
+      'G21',
+      'G90',
+      'M83',
+      'G28 X Y',
+      ';TYPE:Support material',
+      'G1 X0 Y0 Z1',
+      'G1 X10 E1',
+    ].join('\\n'));
+    expect(result.paths).toHaveLength(1);
+    expect(result.paths[0].points).toEqual([[0, 0, 1], [10, 0, 1]]);
+  });
+
   it('converts inch-mode coordinates and filament length to millimeters', () => {
     const gcode = [
       'G20',
