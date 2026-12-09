@@ -368,6 +368,7 @@
  "Il connettore per la chat non è configurato in questa versione dell’app.": "Il connettore per la chat non è configurato in questa versione dell’app.",
  "Il controllo dei movimenti non ha fatto in tempo a provare tutte le combinazioni: ricontrolla le parti mobili nell’anteprima animata.": "Il controllo dei movimenti non ha fatto in tempo a provare tutte le combinazioni: ricontrolla le parti mobili nell’anteprima animata.",
  "Il file 3MF non contiene mesh": "Il file 3MF non contiene mesh",
+ "Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore": "Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore",
  "Il file non è leggibile.": "Il file non è leggibile.",
  "Il file per lo slicer è già girato nella posizione scelta. Stime indicative.": "Il file per lo slicer è già girato nella posizione scelta. Stime indicative.",
  "Il modello deve stare in piedi da solo, appoggiato su un piano?": "Il modello deve stare in piedi da solo, appoggiato su un piano?",
@@ -811,6 +812,5 @@
  "Volume di stampa (mm)": "Volume di stampa (mm)",
  "Vuoi anche armonizzare le forme?": "Vuoi anche armonizzare le forme?",
  "Wow, sei proprio un maker!": "Wow, sei proprio un maker!",
- "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… faccio un pisolino, svegliami quando vuoi",
- "Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore": "Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore"
- }
+ "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… faccio un pisolino, svegliami quando vuoi"
+}
