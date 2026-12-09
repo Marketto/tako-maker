@@ -7,7 +7,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 - **Supporti in zone chiuse e rimozione con pinze a becco (09/12):**
   - Non considerare un supporto estraibile solo perché un raggio geometrico trova un'apertura: deve poter passare una pinza a becco.
   - Modellare l'utensile come volume con profilo configurabile: spessore/larghezza dei becchi, apertura utile, larghezza del collo e lunghezza raggiungibile.
-  - Verificare in sequenza ingresso, orientamento, apertura/chiusura dei becchi, presa sul supporto e traiettoria di estrazione, controllando le collisioni lungo tutto il movimento.
+  - Verificare in sequenza ingresso, orientamento, apertura/chiusura dei becchi, presa sul supporto e traiettoria di estrazione, controllando le collisioni lungo tutto il movimento. È stato aggiunto `checkNeedleNoseGripFit` per il solo filtro dimensionale diametro/apertura; va collegato a misure reali del supporto e non equivale a una presa verificata.
   - La verifica deve distinguere almeno: estraibile con pinza, accesso insufficiente/manovra impossibile, non estraibile e non verificato per limite di calcolo. Non dichiarare «estraibile» se è stata verificata soltanto la raggiungibilità.
   - Il profilo standard deve essere prudenziale e modificabile; non assumere che tutte le pinze a becco abbiano le stesse dimensioni.
   - Aggiungere casi sintetici con apertura inferiore, laterale e diagonale: una via d'uscita stretta per un raggio può comunque essere troppo piccola per la pinza; una cavità chiusa deve restare non estraibile.
