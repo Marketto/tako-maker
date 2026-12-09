@@ -207,6 +207,8 @@ export interface SupportArtifactRemovalCandidateInput extends SupportArtifactExt
   minJawOpeningMm?: number;
   accessSampleStepMm?: number;
   accessMaxSamples?: number;
+  /** Direzione opzionale di estrazione del supporto, verso l'esterno; se omessa è opposta all'avvicinamento pinza. */
+  extractionDirection?: Vec3;
   /** Orientamenti della pinza attorno all'asse di avvicinamento da provare. */
   rollRadians?: number[];
 }
@@ -240,6 +242,7 @@ export function checkSupportArtifactRemovalCandidate(
     target,
     targetToleranceMm,
     maxTargetTriangles: maxTargetTrianglesInput,
+    extractionDirection,
     tool,
     minJawOpeningMm,
     accessSampleStepMm,
@@ -340,8 +343,21 @@ export function checkSupportArtifactRemovalCandidate(
     return { status: 'not-verified', stage: 'grip', reason: grip.reason };
   }
 
+  let extractionApproach = input.approach;
+  if (extractionDirection !== undefined) {
+    const directionLength = Math.hypot(...extractionDirection);
+    if (!extractionDirection.every(Number.isFinite) || Math.abs(directionLength - 1) > 1e-3) {
+      return { status: 'not-verified', stage: 'extraction', reason: 'Direzione di estrazione non valida o non unitaria' };
+    }
+    extractionApproach = [
+      -extractionDirection[0],
+      -extractionDirection[1],
+      -extractionDirection[2],
+    ];
+  }
   const extraction = checkMeshSupportExtraction({
     ...extractionOptions,
+    approach: extractionApproach,
     support: transformed.mesh,
   });
   if (extraction.status === 'blocked') {
