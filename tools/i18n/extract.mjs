@@ -32,7 +32,14 @@ const target = join(root, 'src/i18n/source.json');
 if (process.argv.includes('--check')) {
   const cur = readFileSync(target, 'utf8');
   if (cur !== out) {
+    let current = {};
+    try { current = JSON.parse(cur); } catch { /* il JSON verrà rigenerato dal comando */ }
+    const generated = JSON.parse(out);
+    const missing = Object.keys(generated).filter((k) => !(k in current));
+    const obsolete = Object.keys(current).filter((k) => !(k in generated));
     console.error('src/i18n/source.json non è aggiornato: esegui npm run i18n:extract');
+    if (missing.length) console.error('Frasi mancanti:', missing);
+    if (obsolete.length) console.error('Frasi non più usate:', obsolete);
     process.exit(1);
   }
 } else {
