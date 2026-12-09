@@ -120,3 +120,17 @@ Verifica del flusso sorgente completata su `evaluate.ts`, `geometry/import.ts`, 
 **Conseguenza architetturale:** la simulazione presa/estrazione non può essere collegata correttamente al solo `Design` né al 3MF di progetto generato da Printopus. Serve un artefatto post-slicing fornito dallo slicer o esportato dall'utente, con geometria in coordinate coerenti con il pezzo. Il contratto d'ingresso dovrà mantenere separati almeno: mesh del modello/ostacoli, mesh del supporto da afferrare, provenienza e unità/trasformazione; diametro o asse di presa saranno opzionali e utilizzabili solo se misurati/forniti, mai dedotti da un valore standard. Se la sorgente non identifica supporti e ostacoli in modo affidabile, l'esito deve restare `not-verified`.
 
 **Non implementato in questa sottofase:** parser G-code, estrazione di mesh da pacchetti 3MF post-slicing o collegamento diretto a uno slicer. I formati/varianti e le semantiche dei dati di supporto non sono ancora verificati per Bambu/Orca, Prusa e gli altri slicer supportati. Prima di scegliere un parser o una dipendenza occorre un campione reale post-slicing per ciascun formato che si intende supportare.
+
+
+### Strategia indipendente dallo slicer per i supporti post-slicing (09/12)
+
+Indicazione di prodotto confermata: Anycubic è lo slicer usato per i test dell'utente, ma Printopus deve restare compatibile con slicer diversi. Non introdurre un flusso obbligatorio o un modello dati dipendente da Anycubic.
+
+Architettura da perseguire:
+- **Contratto interno neutrale** (`SupportArtifact`): geometria triangolare in millimetri, trasformazione esplicita verso il sistema di coordinate del modello/piatto, ruolo (supporto / interfaccia / ostacolo / sconosciuto), identificativo e provenienza. Diametro e asse di presa sono opzionali e non vanno inferiti da un preset.
+- **Import 3MF post-slicing**: trattare 3MF come pacchetto OPC/ZIP e leggere relazioni, modelli, componenti, istanze e trasformazioni; conservare mesh separate e coordinate mondo. Riconoscere supporti soltanto quando il pacchetto li identifica con evidenza verificabile. Il formato 3MF standard non garantisce da solo che ogni slicer esporti la geometria dei supporti come oggetti separati.
+- **Import G-code**: possibile percorso alternativo per ricostruire traiettorie depositate, ma i commenti/etichette di feature e i comandi variano tra slicer. Il parser base deve preservare i segmenti e i metadati disponibili; la classificazione dei supporti richiede adapter verificati. La ricostruzione delle traiettorie non equivale automaticamente a una mesh volumetrica accurata.
+- **Adapter opzionali**: normalizzare le differenze dei formati specifici (famiglia Bambu/Orca/Anycubic, PrusaSlicer e altri) dietro lo stesso contratto, senza far dipendere il core dal nome del produttore.
+- **Fallback sicuro**: se si ottiene soltanto la mesh del modello, o non è possibile distinguere i supporti, mostrare che l'analisi di presa/estrazione non è verificata; mai trattare tutto il modello come supporto.
+
+Anycubic Slicer Next è il primo campione pratico perché è disponibile all'utente ed è già usato per verificare l'export 3MF; la compatibilità universale sarà ottenuta per livelli e verificata con fixture reali, non dichiarata sulla sola base dell'estensione del file. La CI sul commit precedente `405ce16` è verde (run `48286075421`); questa nota non aggiunge ancora parser né dichiara supportati nuovi slicer.
