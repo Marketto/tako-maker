@@ -141,3 +141,13 @@ Anycubic Slicer Next è il primo campione pratico perché è disponibile all'ute
 Aggiunto `src/core/geometry/support-artifact.ts`: definisce `SupportArtifact` indipendente dallo slicer, con mesh triangolare, unità esplicita in mm, matrice 4×4 verso il frame del modello, ruolo/provenienza e dati di presa opzionali. `validateSupportArtifact()` controlla identificativo, ruolo, unità, sorgente, mesh, indici, trasformazione e misure opzionali; `isIdentifiedSupport()` ammette alla futura analisi soltanto gli artefatti classificati esplicitamente come `support`. Aggiunti test in `tests/support-artifact.test.ts` per mesh valide, ruolo sconosciuto, indici fuori intervallo, trasformazioni non finite e misure di presa non valide.
 
 Questo è il confine dati per i futuri adapter, non un parser 3MF/G-code e non prova ancora la presa/estrazione. Non classifica automaticamente mesh di file arbitrari. CI da verificare sul nuovo head.
+
+
+### Importazione 3MF multi-oggetto senza perdita di coordinate (09/12)
+
+- Aggiunta `collect3mfArtifacts()` e `import3mfArtifacts()` in `src/core/geometry/import.ts`. Il percorso usa `ThreeMFLoader`, mantiene ogni mesh separata, conserva la matrice mondo (inclusi i transform di parent e componenti) e crea `SupportArtifact` nel contratto neutrale.
+- Gli identificativi derivano dai nomi degli oggetti quando presenti e vengono resi univoci anche se lo slicer ripete i nomi.
+- Il ruolo viene sempre impostato a `unknown`: la presenza di una mesh in un 3MF post-slicing non prova che sia un supporto. Non viene eseguita normalizzazione all'origine in questo nuovo percorso.
+- Il vecchio `importModelFile()` resta invariato per la visualizzazione/import generica che richiede una mesh unica normalizzata; il nuovo percorso è separato per non rompere i flussi esistenti.
+- Aggiunti test per mesh separate, coordinate locali, trasformazioni mondo annidate, nomi duplicati e classificazione conservativa. Questo non è ancora un parser semantico dei metadati supporto specifici Bambu/Orca/Anycubic né dimostra che un file esportato da ciascuno slicer contenga i supporti.
+- CI sul nuovo HEAD da verificare.
