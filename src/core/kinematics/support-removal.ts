@@ -225,7 +225,7 @@ function transformGripAxisToModel(artifact: SupportArtifact): Vec3 | null {
   return [axis[0] / length, axis[1] / length, axis[2] / length];
 }
 
-function preferredGripRoll(approach: Vec3, supportAxis: Vec3): number | null {
+function preferredGripRoll(approach: readonly [number, number, number], supportAxis: Vec3): number | null {
   const approachLength = Math.hypot(...approach);
   if (!Number.isFinite(approachLength) || approachLength < 1e-9) return null;
   const z: Vec3 = [
