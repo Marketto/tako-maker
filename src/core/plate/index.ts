@@ -23,5 +23,6 @@ export function orientInputFor(design: Design, setup: UserSetup, printer: Printe
     bed: bedOf(setup, printer),
     overhangDeg: Object.fromEntries(design.parts.map((p) => [p.id, guideline(mat(p.filamentId)).overhangDeg])),
     bridgeMm: Object.fromEntries(design.parts.map((p) => [p.id, guideline(mat(p.filamentId)).bridgeMm])),
+    needleNoseTool: setup.needleNoseTool,
   };
 }
