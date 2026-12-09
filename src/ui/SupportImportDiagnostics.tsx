@@ -1,0 +1,136 @@
+import { useState } from 'react';
+import { import3mfArtifacts } from '../core/geometry/import';
+import { parseGcodeSupportPaths } from '../core/geometry/gcode';
+import { t } from '../i18n';
+
+type DiagnosticsResult =
+  | {
+      kind: '3mf';
+      fileName: string;
+      total: number;
+      supports: string[];
+      interfaces: number;
+      unknown: number;
+    }
+  | {
+      kind: 'gcode';
+      fileName: string;
+      supports: number;
+      interfaces: number;
+      warnings: string[];
+      complete: boolean;
+    };
+
+export function SupportImportDiagnostics() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<DiagnosticsResult | null>(null);
+
+  const readFile = async (file: File) => {
+    setBusy(true);
+    setError(null);
+    setResult(null);
+    try {
+      const name = file.name.toLowerCase();
+      if (name.endsWith('.3mf')) {
+        const artifacts = await import3mfArtifacts(file);
+        setResult({
+          kind: '3mf',
+          fileName: file.name,
+          total: artifacts.length,
+          supports: artifacts.filter((artifact) => artifact.role === 'support').map((artifact) => artifact.id),
+          interfaces: artifacts.filter((artifact) => artifact.role === 'interface').length,
+          unknown: artifacts.filter((artifact) => artifact.role === 'unknown').length,
+        });
+      } else if (/\.(gcode|gco|g)$/i.test(name)) {
+        const parsed = parseGcodeSupportPaths(await file.text());
+        setResult({
+          kind: 'gcode',
+          fileName: file.name,
+          supports: parsed.paths.filter((path) => path.role === 'support').length,
+          interfaces: parsed.paths.filter((path) => path.role === 'interface').length,
+          warnings: parsed.warnings,
+          complete: parsed.complete,
+        });
+      } else {
+        throw new Error(t('Formato non supportato: scegli un file 3MF o G-code.'));
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : t('Impossibile leggere il file.'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <details className="material-note support-import">
+      <summary><strong>{t('Analisi post-slicing')}</strong></summary>
+      <p className="small muted">
+        {t('Importa il 3MF o il G-code esportato dallo slicer per verificare quali dati sui supporti sono disponibili.')}
+      </p>
+      <label className="small">
+        {t('File 3MF o G-code')}
+        <input
+          type="file"
+          accept=".3mf,.gcode,.gco,.g"
+          disabled={busy}
+          onChange={(event) => {
+            const file = event.currentTarget.files?.[0];
+            event.currentTarget.value = '';
+            if (file) void readFile(file);
+          }}
+        />
+      </label>
+      {busy && <p className="small muted">{t('Analisi del file in corso…')}</p>}
+      {error && <p className="small warn">{error}</p>}
+      {result?.kind === '3mf' && (
+        <div className="support-import-result">
+          <p><strong>{t('3MF: {file}', { file: result.fileName })}</strong></p>
+          <p className="small">
+            {t('{total} mesh · {supports} supporti identificati · {interfaces} interfacce · {unknown} sconosciuti', {
+              total: result.total,
+              supports: result.supports.length,
+              interfaces: result.interfaces,
+              unknown: result.unknown,
+            })}
+          </p>
+          {result.supports.length > 0 && (
+            <ul className="small">
+              {result.supports.slice(0, 8).map((id) => <li key={id}>{id}</li>)}
+            </ul>
+          )}
+          {result.supports.length === 0 && (
+            <p className="small muted">{t('Nessun supporto identificato: senza metadati espliciti gli oggetti restano sconosciuti.')}</p>
+          )}
+        </div>
+      )}
+      {result?.kind === 'gcode' && (
+        <div className="support-import-result">
+          <p><strong>{t('G-code: {file}', { file: result.fileName })}</strong></p>
+          <p className="small">
+            {t('{supports} percorsi supporto · {interfaces} percorsi interfaccia', {
+              supports: result.supports,
+              interfaces: result.interfaces,
+            })}
+          </p>
+          <p className="small muted">
+            {t('Le coordinate sono nel frame macchina, non ancora trasformate nel frame del modello; i percorsi non sono mesh.')}
+          </p>
+          {!result.complete && (
+            <p className="small muted">{t('Analisi parziale: alcuni dati o comandi non sono supportati.')}</p>
+          )}
+          {result.warnings.length > 0 && (
+            <ul className="small">
+              {result.warnings.map((warning) => <li key={warning}>{warning}</li>)}
+            </ul>
+          )}
+        </div>
+      )}
+      {result && (
+        <p className="small muted">
+          {t('Questa diagnosi non verifica ancora presa, forza o rimovibilità dei supporti.')}
+        </p>
+      )}
+    </details>
+  );
+}
