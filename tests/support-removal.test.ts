@@ -72,7 +72,6 @@ describe('candidato di rimozione con pinza', () => {
     const missingDiameter = checkSupportArtifactRemovalCandidate(baseInput(support));
     expect(missingDiameter).toMatchObject({ status: 'not-verified', stage: 'grip' });
 
-    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
     support.grip = { diameterMm: 2, position: [4, 4, 4] };
     const farTarget = checkSupportArtifactRemovalCandidate(baseInput(support));
     expect(farTarget).toMatchObject({ status: 'not-verified', stage: 'grip' });
@@ -80,7 +79,7 @@ describe('candidato di rimozione con pinza', () => {
 
   it('restituisce candidate soltanto dopo accesso, fit dimensionale e pre-screen di estrazione', () => {
     const support = artifact();
-    support.grip = { diameterMm: 2 };
+    support.grip = { diameterMm: 2, position: [0, 0.5, 0.5] };
     const result = checkSupportArtifactRemovalCandidate(baseInput(support));
     expect(result.status).toBe('candidate');
     if (result.status === 'candidate') {
