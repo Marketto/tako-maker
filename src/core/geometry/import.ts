@@ -1,4 +1,5 @@
 import { BufferGeometry, Mesh, Matrix4, type Object3D } from 'three';
+import { strFromU8, unzipSync } from 'fflate';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
 import type { RawMesh } from './evaluate';
@@ -85,12 +86,35 @@ export function collect3mfArtifacts(
   return artifacts;
 }
 
+/**
+ * ThreeMFLoader r180 conserva le trasformazioni ma non converte le unità dichiarate
+ * nei singoli documenti .model. Accettiamo quindi solo millimetri (o unità omessa,
+ * che la specifica 3MF definisce come millimetri), evitando di etichettare come mm
+ * coordinate che in realtà sono pollici, centimetri o metri.
+ */
+export function validate3mfMillimeterUnits(data: ArrayBuffer): void {
+  const files = unzipSync(new Uint8Array(data));
+  const models = Object.entries(files).filter(([path]) =>
+    /^3D\\/(?:[^/]+\\.model|.+\\/.+\\.model)$/i.test(path),
+  );
+  for (const [path, bytes] of models) {
+    const xml = strFromU8(bytes);
+    const root = xml.match(/<model\\b([^>]*)>/i);
+    if (!root) continue;
+    const unit = root[1].match(/\\bunit\\s*=\\s*["']([^"']+)["']/i)?.[1] ?? 'millimeter';
+    if (unit.toLowerCase() !== 'millimeter') {
+      throw new Error(t('Il file 3MF usa unità diverse dai millimetri, non supportate da questo importatore'));
+    }
+  }
+}
+
 /** Importa un 3MF conservando mesh separate, ruoli prudenti e trasformazioni. */
 export async function import3mfArtifacts(
   file: File,
   source: { slicer?: string; version?: string } = {},
 ): Promise<SupportArtifact[]> {
   const buffer = await file.arrayBuffer();
+  validate3mfMillimeterUnits(buffer);
   const scene = new ThreeMFLoader().parse(buffer) as Object3D;
   const artifacts = collect3mfArtifacts(scene, source);
   if (!artifacts.length) throw new Error(t('Il file 3MF non contiene mesh'));
