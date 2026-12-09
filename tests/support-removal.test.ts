@@ -93,6 +93,19 @@ describe('candidato di rimozione con pinza', () => {
     }
   });
 
+  it('separa la direzione di inserimento pinza dalla direzione di estrazione', () => {
+    const support = artifact();
+    support.grip = { diameterMm: 2 };
+    const result = checkSupportArtifactRemovalCandidate({
+      ...baseInput(support),
+      obstacles: [boxMesh([-10, -10, 20], [10, 10, 21])],
+      extractionDirection: [0, 0, 1],
+      extractionDistanceMm: 25,
+      sampleStepMm: 5,
+    });
+    expect(result).toMatchObject({ status: 'blocked', stage: 'extraction' });
+  });
+
   it('rifiuta una presa dimensionalmente incompatibile senza chiamarla rimovibile', () => {
     const support = artifact();
     support.grip = { diameterMm: 9 };
