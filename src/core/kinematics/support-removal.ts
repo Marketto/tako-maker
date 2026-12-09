@@ -65,6 +65,7 @@ export function transformSupportArtifactToModel(
 
 export interface SupportArtifactExtractionInput extends Omit<MeshSupportExtractionInput, 'support'> {
   support: SupportArtifact;
+  /** Ostacoli nel frame modello; escludere la mesh del supporto analizzato. */
 }
 
 /**
@@ -282,7 +283,7 @@ export function checkSupportArtifactRemovalCandidate(
   }
 
   const rolls = rollRadians ?? [0, Math.PI / 2];
-  if (!Array.isArray(rolls) || !rolls.length || !rolls.every(Number.isFinite)) {
+  if (!Array.isArray(rolls) || !rolls.length || rolls.length > 16 || !rolls.every(Number.isFinite)) {
     return { status: 'not-verified', stage: 'access', reason: 'Orientamenti pinza non validi' };
   }
   const scene = createMeshCollisionScene(input.obstacles);
@@ -345,8 +346,11 @@ export function checkSupportArtifactRemovalCandidate(
 
   let extractionApproach = input.approach;
   if (extractionDirection !== undefined) {
+    if (!Array.isArray(extractionDirection) || extractionDirection.length !== 3 || !extractionDirection.every(Number.isFinite)) {
+      return { status: 'not-verified', stage: 'extraction', reason: 'Direzione di estrazione non valida o non unitaria' };
+    }
     const directionLength = Math.hypot(...extractionDirection);
-    if (!extractionDirection.every(Number.isFinite) || Math.abs(directionLength - 1) > 1e-3) {
+    if (Math.abs(directionLength - 1) > 1e-3) {
       return { status: 'not-verified', stage: 'extraction', reason: 'Direzione di estrazione non valida o non unitaria' };
     }
     extractionApproach = [
