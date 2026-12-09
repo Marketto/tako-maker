@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three';
 import { strToU8, zipSync } from 'fflate';
-import { collect3mfArtifacts, validate3mfMillimeterUnits } from '../src/core/geometry/import';
+import { collect3mfArtifacts, collect3mfSupportObjectNames, validate3mfMillimeterUnits } from '../src/core/geometry/import';
 import { isIdentifiedSupport, validateSupportArtifact } from '../src/core/geometry/support-artifact';
 
 describe('3MF declared units', () => {
@@ -26,6 +26,45 @@ describe('3MF declared units', () => {
 
   it('checks units in component model files as well as the root model', () => {
     expect(() => validate3mfMillimeterUnits(archive('millimeter', 'meter'))).toThrow();
+  });
+});
+
+describe('3MF explicit support object types', () => {
+  const archive = (objects: string[]) => {
+    const xml = `<?xml version="1.0"?><model><resources>${objects.join('')}</resources><build/></model>`;
+    const zipped = zipSync({ '3D/3dmodel.model': strToU8(xml) });
+    return zipped.buffer.slice(zipped.byteOffset, zipped.byteOffset + zipped.byteLength) as ArrayBuffer;
+  };
+
+  it('classifies only named direct-mesh support and solidsupport objects', () => {
+    const data = archive([
+      '<object id="1" type="support" name="Support Tower"><mesh/></object>',
+      '<object id="2" type="solidsupport" name="Solid Support"><mesh/></object>',
+      '<object id="3" type="model" name="Body"><mesh/></object>',
+      '<object id="4" type="surface" name="Surface"><mesh/></object>',
+      '<object id="5" type="support"><mesh/></object>',
+      '<object id="6" type="support" name="Composite"><components><component objectid="1"/></components></object>',
+    ]);
+    expect([...collect3mfSupportObjectNames(data)]).toEqual(['Support Tower', 'Solid Support']);
+  });
+
+  it('decodes XML entities and refuses ambiguous duplicate names', () => {
+    const data = archive([
+      '<object id="1" type="support" name="Support &amp; Base"><mesh/></object>',
+      '<object id="2" type="support" name="Shared"><mesh/></object>',
+      '<object id="3" type="model" name="Shared"><mesh/></object>',
+    ]);
+    expect([...collect3mfSupportObjectNames(data)]).toEqual(['Support & Base']);
+  });
+
+  it('marks a mesh as support only when its explicit 3MF object name is supplied', () => {
+    const root = new Group();
+    const mesh = new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial());
+    mesh.name = 'Support Tower';
+    root.add(mesh);
+    const [artifact] = collect3mfArtifacts(root, {}, new Set(['Support Tower']));
+    expect(artifact.role).toBe('support');
+    expect(isIdentifiedSupport(artifact)).toBe(true);
   });
 });
 
