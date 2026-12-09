@@ -74,3 +74,13 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 - [ ] Non riutilizzare `importModelFile()` come import diretto dei supporti: oggi unisce le mesh STL/3MF e le normalizza all'origine, perdendo identità e coordinate assolute necessarie alla collisione. Creare un percorso dedicato solo dopo aver verificato il formato sorgente scelto.
 - [ ] Collegare l'artefatto post-slicing alla simulazione di apertura/chiusura dei becchi e alla traiettoria mesh di estrazione. Se manca geometria identificabile o il budget è insufficiente, restituire `not-verified`; non dedurre che il supporto sia estraibile.
 - [ ] Prima di aggiungere parser o dipendenze, documentare i campioni reali, i limiti di versione e i test fixture. Evitare di legarsi a un solo slicer o a un formato non stabile.
+
+
+### Compatibilità multi-slicer per l'analisi dei supporti (09/12)
+
+- [ ] Mantenere il core indipendente dal produttore: contratto interno neutrale per mesh/percorsi, coordinate, unità, ruolo, provenienza e incertezza.
+- [ ] Implementare import 3MF post-slicing che preservi mesh distinte, relazioni, istanze e trasformazioni; non classificare una mesh come supporto se il file non lo dichiara o se la semantica non è verificata.
+- [ ] Valutare G-code come sorgente alternativa: parser dei movimenti/estrusioni separato dagli adapter che interpretano commenti e feature specifici dello slicer. La ricostruzione dei percorsi non deve essere spacciata per una mesh precisa.
+- [ ] Adapter verificati e fixture reali per Anycubic Slicer Next (primo caso di prova), Bambu Studio/OrcaSlicer, PrusaSlicer e altri slicer richiesti. Il test Anycubic non deve creare una dipendenza del prodotto da Anycubic.
+- [ ] Matrice di compatibilità con livelli espliciti: progetto pre-slicing; geometria post-slicing; supporti identificati; traiettorie ricostruite; simulazione di presa/estrazione. Non mostrare un generico bollino "compatibile" quando manca il livello necessario.
+- [ ] Fallback conservativo: se i supporti non sono identificabili, mantenere `not-verified` e chiedere un'esportazione alternativa, senza dedurre il diametro o la geometria.
