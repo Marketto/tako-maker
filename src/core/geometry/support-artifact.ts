@@ -62,15 +62,14 @@ export function validateSupportArtifact(value: SupportArtifact): SupportArtifact
   if (value.grip?.diameterMm !== undefined &&
       (!Number.isFinite(value.grip.diameterMm) || value.grip.diameterMm <= 0))
     return { ok: false, reason: 'invalid-grip-diameter' };
-  if (value.grip?.position) {
-    const [x, y, z] = value.grip.position;
-    if (![x, y, z].every(Number.isFinite)) return { ok: false, reason: 'invalid-grip-position' };
-  }
-  if (value.grip?.axis) {
-    const [x, y, z] = value.grip.axis;
-    if (![x, y, z].every(Number.isFinite) || Math.hypot(x, y, z) < 1e-9)
-      return { ok: false, reason: 'invalid-grip-axis' };
-  }
+  if (value.grip?.position &&
+      (!Array.isArray(value.grip.position) || value.grip.position.length !== 3 ||
+       !value.grip.position.every(Number.isFinite)))
+    return { ok: false, reason: 'invalid-grip-position' };
+  if (value.grip?.axis &&
+      (!Array.isArray(value.grip.axis) || value.grip.axis.length !== 3 ||
+       !value.grip.axis.every(Number.isFinite) || Math.hypot(...value.grip.axis) < 1e-9))
+    return { ok: false, reason: 'invalid-grip-axis' };
   return { ok: true, artifact: value };
 }
 
