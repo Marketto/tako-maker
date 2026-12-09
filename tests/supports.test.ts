@@ -4,6 +4,8 @@ import { bodyStats, evaluateDesign, overhangBeyond } from '../src/core/geometry/
 import { analyze } from '../src/core/analysis';
 import { build3MF } from '../src/core/export/threemf';
 import { supportInterfaceFor } from '../src/data/guidelines';
+import { orientInputFor } from '../src/core/plate';
+import { DEFAULT_NEEDLE_NOSE_TOOL } from '../src/core/kinematics/tool-access';
 import type { Design, Part, UserSetup } from '../src/core/types';
 import { manifold, printer, setup, toyLaptop } from './fixtures';
 
@@ -111,6 +113,18 @@ describe('supporti e adesione al piatto', () => {
     const prusa = strFromU8(unzipSync(build3MF(parts, { title: 'T', flavor: 'prusa', strategy: 'single', bed: [250, 210, 220] }))['Metadata/Slic3r_PE_model.config']);
     expect(prusa).toContain('key="support_material" value="1"');
     expect(prusa).toContain('key="support_material_interface_extruder" value="2"');
+  });
+});
+
+describe('profilo pinza configurabile', () => {
+  it('propaga le misure salvate dell’utente all’analisi geometrica', () => {
+    const profile = { ...DEFAULT_NEEDLE_NOSE_TOOL, jawOpeningMm: 11.5 };
+    const input = orientInputFor(
+      design([tee]),
+      { ...setup, needleNoseTool: profile },
+      printer('bambu-a1'),
+    );
+    expect(input.needleNoseTool).toEqual(profile);
   });
 });
 
