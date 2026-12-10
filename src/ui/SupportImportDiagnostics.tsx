@@ -275,6 +275,12 @@ export function SupportImportDiagnostics({ tool }: { tool: NeedleNoseTool }) {
                 setRemovalError(null);
               }}
             />
+            <div className="support-artifact-legend" aria-label={t('Ruoli delle mesh')}>
+              <span><i className="support-legend-dot support-legend-support" />{t('Supporto')}</span>
+              <span><i className="support-legend-dot support-legend-obstacle" />{t('Modello/ostacolo')}</span>
+              <span><i className="support-legend-dot support-legend-interface" />{t('Interfaccia')}</span>
+              <span><i className="support-legend-dot support-legend-unknown" />{t('Non classificato')}</span>
+            </div>
             <div className="support-import-artifact">
               <label className="small">{t('Punto di presa locale X (mm)')}<input type="number" step="any" value={gripX} onChange={(event) => setGripX(event.currentTarget.value)} /></label>
               <label className="small">{t('Punto di presa locale Y (mm)')}<input type="number" step="any" value={gripY} onChange={(event) => setGripY(event.currentTarget.value)} /></label>
