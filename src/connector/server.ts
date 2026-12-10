@@ -54,7 +54,7 @@ export const TOOLS = [
     title: 'Leggi modello e analisi',
     description: 'Solo modello attuale, analisi di stampa e domande aperte, senza regole. Usalo quando l’utente dice di aver cambiato qualcosa nell’app. Non serve dopo printopus_modifica, che restituisce già l’analisi.',
     inputSchema: { type: 'object', properties: codeProp, required: ['codice'] },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'printopus_modifica',
