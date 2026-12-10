@@ -6,7 +6,9 @@ function archive(application?: string, sliceInfo?: string): ArrayBuffer {
   const files: Record<string, Uint8Array> = {};
   if (application) {
     files['3D/3dmodel.model'] = strToU8(
-      \`<?xml version="1.0"?><model><metadata name="Application">\${application}</metadata></model>\`,
+      '<?xml version="1.0"?><model><metadata name="Application">' +
+      application +
+      '</metadata></model>',
     );
   }
   if (sliceInfo) files['Metadata/slice_info.config'] = strToU8(sliceInfo);
