@@ -34,6 +34,8 @@ describe('connettore MCP', () => {
     expect(await handleRpc({ jsonrpc: '2.0', method: 'notifications/initialized' }, deps)).toBeNull();
     const list = (await handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, deps)) as { result: { tools: { name: string }[] } };
     expect(list.result.tools.map((t) => t.name)).toEqual(['printopus_apri', 'printopus_stato', 'printopus_modifica', 'printopus_rispondi', 'printopus_mostra_risultati']);
+    expect(list.result.tools.filter((t) => t.name === 'printopus_apri' || t.name === 'printopus_stato').every((t) => t.annotations?.readOnlyHint === true && t.annotations?.destructiveHint === false)).toBe(true);
+    expect(list.result.tools.find((t) => t.name === 'printopus_modifica')?.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: true, idempotentHint: false });
     const bad = (await handleRpc({ jsonrpc: '2.0', id: 3, method: 'resources/list' }, deps)) as { error: { code: number } };
     expect(bad.error.code).toBe(-32601);
   });
