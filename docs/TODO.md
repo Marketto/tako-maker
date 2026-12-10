@@ -93,4 +93,4 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 - [x] Fallback conservativo: oggetti sconosciuti non inferiti; dati mancanti, unità non supportate, ostacoli assenti o budget insufficiente producono `unknown`/`not-verified` invece di un esito positivo.
 
 
-- **CI del pre-screen UI/worker (10/12):** il primo run `48463571576` sul commit `8bcb009` ha rilevato unicamente l'ordinamento non canonico di `src/i18n/source.json`. Corretto nel commit `d6c4e49` usando `localeCompare('it')`; in attesa di una nuova esecuzione completa prima di considerare verificata la modifica.
+- **CI del pre-screen UI/worker (10/12):** run `48463970239` sul commit `e1a4a50` **verde**: 413/413 test in 45 file, build MCP, build principale e fallback 404 superati. Deploy saltato perché la PR è draft. I due errori intermedi (fallback inglese mancante e tipo `Vec3` readonly) sono stati corretti.
