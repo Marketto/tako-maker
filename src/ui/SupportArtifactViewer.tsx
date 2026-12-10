@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { SupportArtifact } from '../core/geometry/support-artifact';
 import type { Vec3 } from '../core/types';
+import { t } from '../i18n';
 
 interface Props {
   artifacts: SupportArtifact[];
@@ -140,9 +141,5 @@ export function SupportArtifactViewer({ artifacts, supportId, onPick }: Props) {
     };
   }, [artifacts]);
 
-  useEffect(() => {
-    // Selection styling is read from the latest ref by the render loop.
-  }, [supportId]);
-
-  return <div ref={host} className="support-artifact-viewer" aria-label="Vista 3D degli artefatti post-slicing" />;
+  return <div ref={host} className="support-artifact-viewer" aria-label={t('Anteprima 3D: trascina per ruotare, pizzica o usa la rotellina per lo zoom')} />;
 }
