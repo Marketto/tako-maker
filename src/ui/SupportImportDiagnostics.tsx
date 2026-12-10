@@ -275,7 +275,7 @@ export function SupportImportDiagnostics({ tool }: { tool: NeedleNoseTool }) {
                 setRemovalError(null);
               }}
             />
-            <div className="support-artifact-legend" aria-label={t('Ruoli delle mesh')}>
+            <div className="support-artifact-legend" aria-label={t('Pre-screen geometrico con pinza a becco')}>
               <span><i className="support-legend-dot support-legend-support" />{t('Supporto')}</span>
               <span><i className="support-legend-dot support-legend-obstacle" />{t('Modello/ostacolo')}</span>
               <span><i className="support-legend-dot support-legend-interface" />{t('Interfaccia')}</span>
