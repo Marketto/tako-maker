@@ -1,8 +1,29 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three';
 import { strToU8, zipSync } from 'fflate';
 import { collect3mfArtifacts, collect3mfSupportObjectNames, validate3mfMillimeterUnits } from '../src/core/geometry/import';
 import { isIdentifiedSupport, validateSupportArtifact } from '../src/core/geometry/support-artifact';
+
+vi.mock('three/examples/jsm/loaders/3MFLoader.js', async () => {
+  const THREE = await import('three');
+  return {
+    ThreeMFLoader: class {
+      parse() {
+        const root = new THREE.Group();
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute(
+          'position',
+          new THREE.Float32BufferAttribute([0, 0, 0, 10, 0, 0, 0, 10, 0], 3),
+        );
+        geometry.setIndex([0, 1, 2]);
+        const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial());
+        mesh.name = 'Support mesh';
+        root.add(mesh);
+        return root;
+      }
+    },
+  };
+});
 
 describe('3MF declared units', () => {
   const archive = (rootUnit?: string, childUnit?: string) => {
