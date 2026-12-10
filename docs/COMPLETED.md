@@ -66,7 +66,7 @@ Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.
 - Aggiunta la funzione `checkImportedSupportArtifactRemovalCandidate()` per eseguire il pre-screen su artefatti 3MF importati e classificati manualmente.
 - La scena collisioni usa soltanto oggetti con ruolo esplicito `obstacle`; mesh sconosciute e interfacce non vengono trattate come modello. Tutte le geometrie sono portate nel frame del modello e le condizioni ambigue o incomplete restano `not-verified`.
 - Aggiunti test per selezione supporto, ostacoli espliciti, mesh unknown/interface, ID ambigui e trasformazioni invalide.
-- Il bridge è core-only: non è ancora collegato alla UI e non inventa punto grip, diametro o direzione. Il risultato `candidate` rimane un pre-screen geometrico, non una certificazione fisica.
+- Il bridge core è stato successivamente collegato al pannello Analisi post-slicing tramite Web Worker; la selezione del punto grip avviene sulla mesh 3D e il diametro resta una misura esplicita. Il risultato `candidate` rimane un pre-screen geometrico, non una certificazione fisica.
 
 
 ### 10/12 – Bridge post-slicing collegato alla UI e selezione grip 3D (PR #76)
