@@ -14,6 +14,7 @@ import { isDesignDown, supportGrams } from '../core/geometry/orient';
 import { material } from '../data/materials';
 import { PublishPanel } from './PublishPanel';
 import { SupportImportDiagnostics } from './SupportImportDiagnostics';
+import { DEFAULT_NEEDLE_NOSE_TOOL } from '../core/kinematics/tool-access';
 import { Icon } from './Icon';
 
 export function PrintPanel({ session, snap }: { session: ProjectSession; snap: Snapshot }) {
@@ -239,7 +240,7 @@ export function PrintPanel({ session, snap }: { session: ProjectSession; snap: S
         <button className="btn" disabled={!snap.parts.length} onClick={() => download(session.exportSTL())}>{t('STL per ogni parte (zip)')}</button>
       </div>
 
-      <SupportImportDiagnostics />
+      <SupportImportDiagnostics tool={setup?.needleNoseTool ?? DEFAULT_NEEDLE_NOSE_TOOL} />
 
       <PublishPanel key={printer.id} session={session} snap={snap} printer={printer} />
     </div>

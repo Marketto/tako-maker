@@ -3,6 +3,9 @@ import { import3mfArtifactsFromBuffer } from '../core/geometry/import';
 import { parseGcodeSupportPaths } from '../core/geometry/gcode';
 import { parseEmbeddedSlicerStatistics, parseSlicerStatistics, type EmbeddedSlicerStatistics, type SlicerStatisticsResult } from '../core/geometry/slicer-statistics';
 import type { SupportArtifact } from '../core/geometry/support-artifact';
+import { transformSupportArtifactToModel } from '../core/kinematics/support-removal';
+import type { NeedleNoseTool, Vec3 } from '../core/kinematics/tool-access';
+import { supportRemovalInWorker } from '../core/geometry/engine';
 import { t } from '../i18n';
 
 const GCODE_WARNING_LABELS: Record<string, () => string> = {
@@ -46,10 +49,25 @@ type DiagnosticsResult =
       complete: boolean;
     };
 
-export function SupportImportDiagnostics() {
+export function SupportImportDiagnostics({ tool }: { tool: NeedleNoseTool }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<DiagnosticsResult | null>(null);
+  const [supportId, setSupportId] = useState('');
+  const [gripX, setGripX] = useState('');
+  const [gripY, setGripY] = useState('');
+  const [gripZ, setGripZ] = useState('');
+  const [gripDiameter, setGripDiameter] = useState('');
+  const [approachX, setApproachX] = useState('');
+  const [approachY, setApproachY] = useState('');
+  const [approachZ, setApproachZ] = useState('');
+  const [extractX, setExtractX] = useState('');
+  const [extractY, setExtractY] = useState('');
+  const [extractZ, setExtractZ] = useState('');
+  const [extractDistance, setExtractDistance] = useState('');
+  const [removalBusy, setRemovalBusy] = useState(false);
+  const [removalResult, setRemovalResult] = useState<Awaited<ReturnType<typeof supportRemovalInWorker>> | null>(null);
+  const [removalError, setRemovalError] = useState<string | null>(null);
 
   const updateArtifactRole = (id: string, role: SupportArtifact['role']) => {
     setResult((current) => current?.kind === '3mf'
@@ -57,10 +75,81 @@ export function SupportImportDiagnostics() {
       : current);
   };
 
+
+  const runRemovalCheck = async () => {
+    if (result?.kind !== '3mf') return;
+    setRemovalBusy(true);
+    setRemovalError(null);
+    setRemovalResult(null);
+    try {
+      const support = result.artifacts.find((artifact) => artifact.id === supportId && artifact.role === 'support');
+      if (!support) throw new Error(t('Seleziona un supporto identificato.'));
+      const gripFields = [gripX, gripY, gripZ, gripDiameter];
+      if (gripFields.some((value) => value.trim() === '')) throw new Error(t('Inserisci coordinate locali e diametro misurato validi.'));
+      const localGrip = gripFields.map(Number);
+      if (localGrip.some((value, index) => !Number.isFinite(value) || (index === 3 && value <= 0))) {
+        throw new Error(t('Inserisci coordinate locali e diametro misurato validi.'));
+      }
+      const rawApproach = [approachX, approachY, approachZ].map(Number);
+      if ([approachX, approachY, approachZ].some((value) => value.trim() === '') || rawApproach.some((value) => !Number.isFinite(value))) {
+        throw new Error(t('Inserisci una direzione di avvicinamento misurata.'));
+      }
+      const approachLength = Math.hypot(...rawApproach);
+      if (approachLength < 1e-9) throw new Error(t('La direzione di avvicinamento non può essere nulla.'));
+      const approach: Vec3 = [rawApproach[0] / approachLength, rawApproach[1] / approachLength, rawApproach[2] / approachLength];
+      const distance = Number(extractDistance);
+      if (extractDistance.trim() === '' || !Number.isFinite(distance) || distance <= 0) throw new Error(t('Inserisci una distanza di estrazione valida.'));
+      const obstacleArtifacts = result.artifacts.filter((artifact) => artifact.role === 'obstacle');
+      if (!obstacleArtifacts.length) throw new Error(t('Classifica almeno una mesh del modello come ostacolo.'));
+      const obstacles = obstacleArtifacts.map((artifact) => {
+        const transformed = transformSupportArtifactToModel(artifact);
+        if (!transformed.ok) throw new Error(t('Una mesh ostacolo non può essere trasformata nel frame del modello.'));
+        return transformed.mesh;
+      });
+      const extractionValues = [extractX, extractY, extractZ];
+      const hasExtractionDirection = extractionValues.some((value) => value.trim() !== '');
+      let extractionDirection: Vec3 | undefined;
+      if (hasExtractionDirection) {
+        if (extractionValues.some((value) => value.trim() === '')) throw new Error(t('Completa tutte e tre le componenti della direzione di estrazione.'));
+        const raw = extractionValues.map(Number);
+        if (raw.some((value) => !Number.isFinite(value))) throw new Error(t('La direzione di estrazione non è valida.'));
+        const length = Math.hypot(...raw);
+        if (length < 1e-9) throw new Error(t('La direzione di estrazione non può essere nulla.'));
+        extractionDirection = [raw[0] / length, raw[1] / length, raw[2] / length];
+      }
+      const checkedSupport: SupportArtifact = {
+        ...support,
+        grip: { position: [localGrip[0], localGrip[1], localGrip[2]], diameterMm: localGrip[3] },
+      };
+      const checked = await supportRemovalInWorker({
+        support: checkedSupport,
+        obstacles,
+        approach,
+        extractionDistanceMm: distance,
+        extractionDirection,
+        targetToleranceMm: 0.25,
+        tool,
+        clearanceMm: 0.3,
+        maxSamples: 128,
+        accessMaxSamples: 128,
+        maxTargetTriangles: 200000,
+        maxTriangleQueries: 200000,
+      });
+      setRemovalResult(checked);
+    } catch (cause) {
+      setRemovalError(cause instanceof Error ? cause.message : t('Verifica di rimozione non riuscita.'));
+    } finally {
+      setRemovalBusy(false);
+    }
+  };
+
   const readFile = async (file: File) => {
     setBusy(true);
     setError(null);
     setResult(null);
+    setRemovalResult(null);
+    setRemovalError(null);
+    setSupportId('');
     try {
       const name = file.name.toLowerCase();
       if (name.endsWith('.3mf')) {
@@ -159,6 +248,52 @@ export function SupportImportDiagnostics() {
           {!result.artifacts.some((artifact) => artifact.role === 'support') && (
             <p className="small muted">{t('Nessun supporto identificato: assegna manualmente il ruolo solo agli oggetti che sai essere supporti.')}</p>
           )}
+
+          <div className="support-removal-check">
+            <strong className="small">{t('Pre-screen geometrico con pinza a becco')}</strong>
+            <p className="small muted">{t('Il controllo richiede dati misurati: punto e diametro locali sul supporto, direzione di accesso e distanza di estrazione. Non simula forza, attrito o distacco iniziale.')}</p>
+            <label className="small">
+              {t('Supporto da verificare')}
+              <select value={supportId} onChange={(event) => setSupportId(event.currentTarget.value)}>
+                <option value="">{t('Scegli un supporto')}</option>
+                {result.artifacts.filter((artifact) => artifact.role === 'support').map((artifact) => (
+                  <option key={artifact.id} value={artifact.id}>{artifact.id}</option>
+                ))}
+              </select>
+            </label>
+            <div className="support-import-artifact">
+              <label className="small">{t('Punto di presa locale X (mm)')}<input type="number" step="any" value={gripX} onChange={(event) => setGripX(event.currentTarget.value)} /></label>
+              <label className="small">{t('Punto di presa locale Y (mm)')}<input type="number" step="any" value={gripY} onChange={(event) => setGripY(event.currentTarget.value)} /></label>
+              <label className="small">{t('Punto di presa locale Z (mm)')}<input type="number" step="any" value={gripZ} onChange={(event) => setGripZ(event.currentTarget.value)} /></label>
+              <label className="small">{t('Diametro misurato al punto di presa (mm)')}<input type="number" min="0.01" step="any" value={gripDiameter} onChange={(event) => setGripDiameter(event.currentTarget.value)} /></label>
+            </div>
+            <p className="small">{t('Direzione di avvicinamento della pinza (componenti X, Y, Z)')}</p>
+            <div className="support-import-artifact">
+              <input aria-label={t('Avvicinamento X')} type="number" step="any" placeholder="X" value={approachX} onChange={(event) => setApproachX(event.currentTarget.value)} />
+              <input aria-label={t('Avvicinamento Y')} type="number" step="any" placeholder="Y" value={approachY} onChange={(event) => setApproachY(event.currentTarget.value)} />
+              <input aria-label={t('Avvicinamento Z')} type="number" step="any" placeholder="Z" value={approachZ} onChange={(event) => setApproachZ(event.currentTarget.value)} />
+            </div>
+            <label className="small">{t('Distanza di estrazione (mm)')}<input type="number" min="0.01" step="any" value={extractDistance} onChange={(event) => setExtractDistance(event.currentTarget.value)} /></label>
+            <p className="small">{t('Direzione di estrazione (opzionale: se vuota usa il verso opposto all’avvicinamento)')}</p>
+            <div className="support-import-artifact">
+              <input aria-label={t('Estrazione X')} type="number" step="any" placeholder="X" value={extractX} onChange={(event) => setExtractX(event.currentTarget.value)} />
+              <input aria-label={t('Estrazione Y')} type="number" step="any" placeholder="Y" value={extractY} onChange={(event) => setExtractY(event.currentTarget.value)} />
+              <input aria-label={t('Estrazione Z')} type="number" step="any" placeholder="Z" value={extractZ} onChange={(event) => setExtractZ(event.currentTarget.value)} />
+            </div>
+            <button className="btn" type="button" disabled={removalBusy || busy || !result.artifacts.some((artifact) => artifact.role === 'support')} onClick={() => void runRemovalCheck()}>
+              {removalBusy ? t('Verifica geometrica in corso…') : t('Verifica accesso e traiettoria')}
+            </button>
+            {removalError && <p className="small warn">{removalError}</p>}
+            {removalResult && (
+              <div className="support-import-result">
+                <p><strong>{t('Esito: {status}', { status: removalResult.status })}</strong></p>
+                {'reason' in removalResult && <p className="small">{removalResult.reason}</p>}
+                {'stage' in removalResult && <p className="small muted">{t('Fase: {stage}', { stage: removalResult.stage })}</p>}
+                {'note' in removalResult && <p className="small muted">{removalResult.note}</p>}
+                <p className="small muted">{t('Un candidato geometrico non certifica la rimovibilità fisica: presa, forza, attrito, rottura iniziale e manovre rotazionali restano da verificare.')}</p>
+              </div>
+            )}
+          </div>
           <div className="support-import-statistics">
             <strong className="small">{t('Statistiche incorporate nel 3MF')}</strong>
             {result.statistics.length === 0 && (

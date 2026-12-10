@@ -3,6 +3,7 @@ import Module, { type ManifoldToplevel } from 'manifold-3d';
 import wasmUrl from 'manifold-3d/manifold.wasm?url';
 import { evaluateDesign, type OrientInput, type RawMesh } from './evaluate';
 import { checkMotion } from '../kinematics/motion';
+import { checkSupportArtifactRemovalCandidate, type SupportArtifactRemovalCandidateInput } from '../kinematics/support-removal';
 import type { Design, Tolerances } from '../types';
 
 let ready: Promise<ManifoldToplevel> | null = null;
@@ -22,11 +23,21 @@ let last: { design: Design; parts: { id: string; mesh: RawMesh }[]; touching: [s
 
 type Req =
   | { id: number; kind?: 'evaluate'; design: Design; meshes: Record<string, RawMesh>; tol?: Record<string, Tolerances>; orient?: OrientInput }
-  | { id: number; kind: 'motion' };
+  | { id: number; kind: 'motion' }
+  | { id: number; kind: 'support-removal'; input: SupportArtifactRemovalCandidateInput };
 
 self.onmessage = async (ev: MessageEvent<Req>) => {
   const req = ev.data;
   const { id } = req;
+  if (req.kind === 'support-removal') {
+    try {
+      const removal = checkSupportArtifactRemovalCandidate(req.input);
+      (self as unknown as Worker).postMessage({ id, removal });
+    } catch (e) {
+      (self as unknown as Worker).postMessage({ id, error: (e as Error).message });
+    }
+    return;
+  }
   if (req.kind === 'motion') {
     try {
       const w = await load();
