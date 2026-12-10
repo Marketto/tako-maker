@@ -78,6 +78,24 @@ export function SupportImportDiagnostics({ tool }: { tool: NeedleNoseTool }) {
   };
 
 
+  const resetGripInputs = () => {
+    setGripX('');
+    setGripY('');
+    setGripZ('');
+    setGripDiameter('');
+  };
+
+  const resetRemovalInputs = () => {
+    resetGripInputs();
+    setApproachX('');
+    setApproachY('');
+    setApproachZ('');
+    setExtractX('');
+    setExtractY('');
+    setExtractZ('');
+    setExtractDistance('');
+  };
+
   const runRemovalCheck = async () => {
     if (result?.kind !== '3mf') return;
     setRemovalBusy(true);
@@ -152,6 +170,7 @@ export function SupportImportDiagnostics({ tool }: { tool: NeedleNoseTool }) {
     setRemovalResult(null);
     setRemovalError(null);
     setSupportId('');
+    resetRemovalInputs();
     try {
       const name = file.name.toLowerCase();
       if (name.endsWith('.3mf')) {
@@ -256,7 +275,7 @@ export function SupportImportDiagnostics({ tool }: { tool: NeedleNoseTool }) {
             <p className="small muted">{t('Il controllo richiede dati misurati: punto e diametro locali sul supporto, direzione di accesso e distanza di estrazione. Non simula forza, attrito o distacco iniziale.')}</p>
             <label className="small">
               {t('Supporto da verificare')}
-              <select value={supportId} onChange={(event) => { setSupportId(event.currentTarget.value); setRemovalResult(null); setRemovalError(null); }}>
+              <select value={supportId} onChange={(event) => { setSupportId(event.currentTarget.value); resetGripInputs(); setRemovalResult(null); setRemovalError(null); }}>
                 <option value="">{t('Scegli un supporto')}</option>
                 {result.artifacts.filter((artifact) => artifact.role === 'support').map((artifact) => (
                   <option key={artifact.id} value={artifact.id}>{artifact.id}</option>
