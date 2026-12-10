@@ -115,3 +115,51 @@ describe('3MF scene import', () => {
     expect(artifact.transformToModel.slice(12, 15)).toEqual([100, 20, 30]);
   });
 });
+
+
+describe('3MF slicer provenance integration', () => {
+  const slicedArchive = (application = 'BambuStudio-2.0.0.3', sliceInfo = '') => {
+    const model = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">',
+      '<metadata name="Application">', application, '</metadata>',
+      '<resources><object id="1" type="support" name="Support mesh">',
+      '<mesh><vertices>',
+      '<vertex x="0" y="0" z="0"/><vertex x="10" y="0" z="0"/><vertex x="0" y="10" z="0"/>',
+      '</vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>',
+      '</object></resources><build><item objectid="1"/></build></model>',
+    ].join('');
+    const files: Record<string, Uint8Array> = { '3D/3dmodel.model': strToU8(model) };
+    if (sliceInfo) files['Metadata/slice_info.config'] = strToU8(sliceInfo);
+    const zipped = zipSync(files);
+    return zipped.buffer.slice(zipped.byteOffset, zipped.byteOffset + zipped.byteLength) as ArrayBuffer;
+  };
+
+  it('associa slicer, versione e ruolo supporto durante l’importazione 3MF', async () => {
+    const { import3mfArtifactsFromBuffer } = await import('../src/core/geometry/import');
+    const artifacts = import3mfArtifactsFromBuffer(slicedArchive(
+      'BambuStudio-2.0.0.3',
+      'X-ACNext-Client-Type = slicer\nX-ACNext-Client-Version = 2.0.0.3',
+    ));
+    expect(artifacts).toHaveLength(1);
+    expect(artifacts[0].role).toBe('support');
+    expect(artifacts[0].source).toEqual({
+      format: '3mf',
+      slicer: 'Anycubic Slicer Next',
+      version: '2.0.0.3',
+    });
+  });
+
+  it('privilegia la provenienza esplicita fornita dall’adapter', async () => {
+    const { import3mfArtifactsFromBuffer } = await import('../src/core/geometry/import');
+    const artifacts = import3mfArtifactsFromBuffer(slicedArchive('OrcaSlicer-2.3.0'), {
+      slicer: 'Adapter custom',
+      version: 'custom-build',
+    });
+    expect(artifacts[0].source).toEqual({
+      format: '3mf',
+      slicer: 'Adapter custom',
+      version: 'custom-build',
+    });
+  });
+});
