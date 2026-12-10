@@ -102,3 +102,28 @@ Nei campioni di prova un ritaglio può lasciare un pezzo proprio sopra un altro:
 
 Oggi solo la Kobra X ha `slicerProfile` e `plateStride` misurati. Per le altre stampanti della famiglia il 3MF resta senza impostazioni di progetto. Se uno slicer sposta gli oggetti fuori dai piatti, si salva un progetto da quello slicer e si aggiungono i due valori come descritto sopra. Senza una prova nello slicer non si inventano i nomi dei profili: un nome sbagliato farebbe comparire avvisi di profilo mancante.
 
+
+
+## Matrice attuale dell'importazione post-slicing
+
+Questa tabella distingue ciò che il codice sa interpretare da ciò che è stato verificato con un file completo esportato da uno slicer. I test sintetici non sono fixture reali e non autorizzano a dichiarare compatibilità end-to-end.
+
+| Slicer / famiglia | Identificazione 3MF | G-code | Statistiche | Mesh supporto post-slicing reale |
+|---|---|---|---|---|
+| Anycubic Slicer Next | Metadati ACNext espliciti + Application BambuStudio | Marcatori TYPE/FEATURE comuni | Orca-compatible v1, se incorporato | **Non verificata** |
+| Bambu Studio | Application BambuStudio | FEATURE/TYPE comuni | Orca-compatible v1, se incorporato | **Non verificata** |
+| OrcaSlicer e derivati | Application OrcaSlicer; statistiche embedded v1 | FEATURE/TYPE comuni | Orca-compatible v1 | **Non verificata** |
+| PrusaSlicer | Application PrusaSlicer | TYPE: Support material / interface | Nessun adapter specifico | **Non verificata** |
+| Cura / Creality Print | Application, se presente e riconoscibile | Marcatori TYPE/FEATURE comuni | Nessun adapter specifico | **Non verificata** |
+| Exporter sconosciuto | Conserva Application originale, se presente | Solo marcatori espliciti riconosciuti | Solo schema v1 compatibile | **Non verificata** |
+
+### Livelli di supporto da non confondere
+
+1. **Progetto pre-slicing:** Printopus genera progetti 3MF nei formati documentati sopra. Questo non significa che il progetto contenga la geometria dei supporti che verranno generati dallo slicer.
+2. **Import geometrico post-slicing:** il loader conserva le mesh distinte e le trasformazioni. Le unità non convertite vengono rifiutate.
+3. **Classificazione supporti:** automatica soltanto con dichiarazioni 3MF Core esplicite e non ambigue; altrimenti l'utente classifica manualmente. Nomi come `support`, colori e forma della mesh non sono prove sufficienti.
+4. **Percorsi G-code:** vengono estratte centrolinee soltanto dai marcatori espliciti; non si ricostruiscono volume, diametro o mesh.
+5. **Statistiche:** quantità aggregate o per oggetto non forniscono la posizione dei supporti.
+6. **Presa ed estrazione:** il pre-screen geometrico richiede supporto e ostacoli correttamente classificati, misure attendibili e non simula ancora il distacco fisico, l'attrito o la manovra rotazionale.
+
+Per passare un livello servono fixture reali salvate/esportate dalle versioni dichiarate, test di regressione e confronto con la scena mostrata dallo slicer. In particolare, per Anycubic Slicer Next il prossimo campione utile è un 3MF dopo slicing che contenga almeno un supporto generato e il modello ostacolo; è utile anche il G-code corrispondente.
