@@ -377,3 +377,13 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - L'esito resta un pre-screen geometrico: non simula contatto/chiusura effettiva dei becchi, forza, attrito, rottura iniziale o rotazioni/manovre del supporto. Il punto grip è attualmente inserito manualmente in coordinate locali; manca una selezione interattiva direttamente sulla mesh.
 - I workflow `48463571576` e `48463711999` hanno rilevato che le nuove frasi mancavano dalla whitelist di fallback inglese per le altre lingue. Aggiunti i 33 fallback in `tests/i18n.test.ts` e le traduzioni inglesi in `src/i18n/locales/en.json`. Il run `48463838763` ha poi superato 413 test e build MCP, ma ha rilevato un tipo `Vec3` readonly incompatibile con il tuple mutabile richiesto dal core; corretto in `e1a4a50`.
 - CI `48463970239` sul commit `e1a4a50` **verde**: 413/413 test in 45 file, build connettore MCP, build principale e fallback 404 superati. Deploy saltato perché la PR resta draft. Nessun test fisico né fixture reale post-slicing Anycubic/Bambu/Orca/Prusa è stato eseguito in questa sottofase.
+
+
+### Selezione interattiva del punto grip sulla mesh 3D (10/12)
+
+- Aggiunto `SupportArtifactViewer`, visualizzatore Three.js dedicato agli artefatti post-slicing importati dal 3MF: supporti, interfacce, ostacoli e oggetti non classificati hanno colori distinti.
+- La scena applica le trasformazioni originali `transformToModel`; il tocco/click su un supporto selezionato usa il raycasting Three.js e converte il punto d'intersezione dal frame modello alle coordinate locali dell'artefatto con `worldToLocal`.
+- Le tre coordinate grip vengono compilate dalla selezione e restano modificabili manualmente. Il diametro continua a richiedere una misura attendibile: non viene dedotto dalla mesh.
+- Rotazione/zoom tramite OrbitControls; selezione solo sul supporto esplicitamente selezionato, così un tap su un ostacolo non può impostare accidentalmente il grip.
+- CI workflow `48469403732` sul commit `a98142f` **verde**: test, build connettore MCP, build principale e fallback 404 superati. Deploy saltato perché la PR è draft.
+- Limiti: il viewer mostra la geometria importata, non la mesh generata dei supporti se lo slicer non la esporta separatamente; non simula contatto, forza, attrito, rottura o rotazioni di estrazione.
