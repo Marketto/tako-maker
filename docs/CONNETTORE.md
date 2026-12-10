@@ -7,7 +7,7 @@ primo avvio):
 |---|---|---|
 | **Chiave AI** | gratis con Gemini (piano gratuito di Google AI Studio, con limiti giornalieri), oppure a consumo con Claude, GPT o Gemini | tutto automatico nell'app (vedi docs/AGENTI.md) |
 | **Copia e incolla** | gratis | l'app prepara la richiesta, l'utente la incolla nella chat che preferisce e incolla qui la risposta |
-| **Connettore per Claude** | incluso nell'account Claude dell'utente (anche gratuito) | la conversazione avviene in Claude, che usa gli strumenti di Printopus tramite MCP |
+| **Connettore MCP** | dipende dal piano e dalle funzioni MCP disponibili nell'assistente | la conversazione avviene nell'assistente esterno, che usa gli strumenti di Printopus tramite MCP (Claude e ChatGPT sui piani compatibili) |
 
 ## Chiave Gemini gratuita
 
@@ -35,6 +35,14 @@ Un Cloudflare Worker (`connector/`) espone:
   - `printopus_mostra_risultati`: modelli trovati con la ricerca web della chat.
 - `POST /sessione`, `GET` e `PUT /sessione/<codice>`: la PWA crea la sessione condivisa e la sincronizza ogni 2,5 secondi mentre è aperta e in primo piano.
 - `POST /sessione/<codice>/analisi`: la PWA rimanda l'analisi del modello che ha calcolato.
+
+### ChatGPT
+
+Il Worker espone già un endpoint MCP remoto HTTPS (`/mcp`) con `initialize`, `ping`, `tools/list` e `tools/call`: non serve un secondo server specifico per ChatGPT. L'endpoint usa codici di abbinamento come credenziali-capability del singolo progetto; non riceve chiavi API di ChatGPT e non esegue geometria sul server.
+
+Per collegarlo, da ChatGPT **web** si aggiunge un server MCP personalizzato usando l'URL pubblico del Worker e si esaminano gli strumenti rilevati. La disponibilità dipende dal piano e dalle autorizzazioni dell'account: secondo la documentazione OpenAI attuale, le azioni MCP complete (incluse scrittura e modifica) sono disponibili per Business ed Enterprise/Edu; Pro può usare server MCP personalizzati in modalità di sola lettura/recupero. Free e Plus non sono indicati tra i piani con supporto completo. La configurazione e la prova non sono disponibili dall'app mobile.
+
+Il server Printopus espone anche strumenti di scrittura (`printopus_modifica`, `printopus_rispondi`): su un piano che consente solo lettura non potranno essere usati per modificare il progetto. Per ogni connessione, controlla i permessi e approva solo le azioni desiderate. I codici vanno richiesti all'utente nella conversazione corrente e non recuperati dalla memoria o da altre chat.
 
 ### Consumo di token nella chat
 
