@@ -390,3 +390,12 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 
 
 - **Legenda del visualizzatore 3D (10/12):** aggiunta legenda colori per supporto, modello/ostacolo, interfaccia e mesh non classificata. L'etichetta accessibile riutilizza una chiave i18n esistente. CI finale del codice `48469676780` sul commit `147e910` **verde**: test, build MCP, build principale e fallback 404 superati.
+
+
+### Metadati di provenienza 3MF (10/12)
+
+- Aggiunto il rilevamento conservativo dello slicer dai metadati espliciti del pacchetto: Anycubic Slicer Next (chiave client ACNext), Bambu Studio, OrcaSlicer, PrusaSlicer, Cura e Creality Print; per gli altri valori Application non vuoti viene conservata la stringa originale.
+- La versione viene registrata solo quando dichiarata; il dato rilevato viene associato agli artefatti importati e può essere sovrascritto da una provenienza esplicita fornita dall'adapter.
+- Test sintetici per i formati di metadati riconosciuti, metadati assenti, exporter sconosciuto e archivio non valido.
+- CI workflow `48502971808` sul commit `2c532ed` **verde**: test, build connettore, build principale e fallback 404 superati. Il deploy resta saltato perché la PR è draft.
+- Questi test verificano il parsing dei metadati, non costituiscono fixture reali post-slicing né certificano l'estrazione delle mesh supporto dai singoli slicer.
