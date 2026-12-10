@@ -72,8 +72,9 @@ function expectFreeAndHeld(w: ManifoldToplevel, r: EvalResult, a: string, b: str
   expect(A.intersect(B).volume()).toBeLessThan(seated);
   // Spinto di 0,2 mm verso A non tocca: c'è gioco anche sulle facce, non si saldano.
   expect(A.intersect(B.translate([0, 0, -0.2])).volume()).toBeLessThan(seated);
-  // Tirato via di 1 mm urta il fermo del perno.
+  // Tirato via di 1 mm in entrambe le direzioni deve urtare i due fermi: il mozzo non deve sfilarsi da nessun lato.
   expect(A.intersect(B.translate([0, 0, 1])).volume()).toBeGreaterThan(1);
+  expect(A.intersect(B.translate([0, 0, -1])).volume()).toBeGreaterThan(1);
 }
 
 describe('perno rotante', () => {
