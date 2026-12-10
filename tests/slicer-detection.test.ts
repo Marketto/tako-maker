@@ -6,7 +6,7 @@ function archive(application?: string, sliceInfo?: string): ArrayBuffer {
   const files: Record<string, Uint8Array> = {};
   if (application) {
     files['3D/3dmodel.model'] = strToU8(
-      `<?xml version="1.0"?><model><metadata name="Application">${application}</metadata></model>`,
+      \`<?xml version="1.0"?><model><metadata name="Application">\${application}</metadata></model>\`,
     );
   }
   if (sliceInfo) files['Metadata/slice_info.config'] = strToU8(sliceInfo);
@@ -18,8 +18,8 @@ describe('identificazione slicer dai metadati 3MF', () => {
   it('identifica Anycubic Slicer Next dalla versione client esplicita', () => {
     expect(detect3mfSlicerSource(archive(
       'BambuStudio-2.0.0.3',
-      'X-ACNext-Client-Type = slicer\\nX-ACNext-Client-Version = 2.0.0.3',
-    )).toEqual({ slicer: 'Anycubic Slicer Next', version: '2.0.0.3' });
+      'X-ACNext-Client-Type = slicer\nX-ACNext-Client-Version = 2.0.0.3',
+    ))).toEqual({ slicer: 'Anycubic Slicer Next', version: '2.0.0.3' });
   });
 
   it.each([
