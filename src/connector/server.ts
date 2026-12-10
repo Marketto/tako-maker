@@ -47,7 +47,7 @@ export const TOOLS = [
     title: 'Apri il progetto Printopus',
     description: 'Collega la chat al progetto aperto nell’app Printopus. Restituisce le regole da seguire, stampante e filamenti dell’utente, il modello attuale (Design DSL), l’analisi di stampa e gli ultimi messaggi. Chiamalo una sola volta, all’inizio della conversazione: è lungo.',
     inputSchema: { type: 'object', properties: codeProp, required: ['codice'] },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'printopus_stato',
@@ -60,6 +60,7 @@ export const TOOLS = [
     name: 'printopus_modifica',
     title: 'Modifica il modello',
     description: 'Applica una lista di operazioni del Design DSL al modello (in modo atomico) e restituisce ingombri, analisi di stampa e domande aperte per l’utente. L’anteprima 3D si aggiorna nell’app Printopus.',
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     inputSchema: {
       type: 'object',
       properties: {
@@ -75,6 +76,7 @@ export const TOOLS = [
     name: 'printopus_rispondi',
     title: 'Rispondi a una domanda dell’app',
     description: 'Registra la scelta dell’utente per una domanda automatica dell’app (strategia di stampa, colori, scatti, pulsanti, elementi da acquistare…) e applica le modifiche collegate. Fai prima la domanda all’utente in chat con le stesse opzioni.',
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     inputSchema: {
       type: 'object',
       properties: {
@@ -89,6 +91,7 @@ export const TOOLS = [
     name: 'printopus_mostra_risultati',
     title: 'Mostra modelli trovati',
     description: 'Mostra nell’app i modelli 3D gratuiti trovati con la tua ricerca web (massimo 6), come schede che l’utente può aprire o usare come ispirazione.',
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     inputSchema: {
       type: 'object',
       properties: {
