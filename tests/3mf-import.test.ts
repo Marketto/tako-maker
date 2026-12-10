@@ -129,7 +129,16 @@ describe('3MF slicer provenance integration', () => {
       '</vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>',
       '</object></resources><build><item objectid="1"/></build></model>',
     ].join('');
-    const files: Record<string, Uint8Array> = { '3D/3dmodel.model': strToU8(model) };
+    const files: Record<string, Uint8Array> = {
+      '3D/3dmodel.model': strToU8(model),
+      '_rels/.rels': strToU8(
+        '<?xml version="1.0" encoding="UTF-8"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Target="/3D/3dmodel.model" Id="rel0" ' +
+        'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>' +
+        '</Relationships>',
+      ),
+    };
     if (sliceInfo) files['Metadata/slice_info.config'] = strToU8(sliceInfo);
     const zipped = zipSync(files);
     return zipped.buffer.slice(zipped.byteOffset, zipped.byteOffset + zipped.byteLength) as ArrayBuffer;
