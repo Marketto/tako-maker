@@ -33,7 +33,7 @@ Modifiche già committate:
 
 CI:
 - run #466 sul commit `811c1bb`: **423 test superati in 46 file**, build del connettore e build PWA completate con successo; deploy saltato correttamente perché la PR è draft;
-- anche il run documentale #? sul commit `fb34d1b` è terminato con successo;
+- anche il run #463 sul commit `fb34d1b` è terminato con successo;
 - Non è stato eseguito alcun test fisico; le conclusioni restano geometriche.
 
 ## Stato PR #76
