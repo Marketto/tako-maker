@@ -4,6 +4,7 @@ import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
 import type { RawMesh } from './evaluate';
 import type { SupportArtifact, SupportArtifactRole } from './support-artifact';
+import { detect3mfSlicerSource } from './slicer-detection';
 import { t } from '../../i18n';
 
 /* Importa STL o 3MF scaricati dall'utente come RawMesh per la visualizzazione. */
@@ -192,8 +193,9 @@ export function import3mfArtifactsFromBuffer(
   source: { slicer?: string; version?: string } = {},
 ): SupportArtifact[] {
   const supportObjectNames = inspect3mfArchive(buffer);
+  const detectedSource = detect3mfSlicerSource(buffer);
   const scene = new ThreeMFLoader().parse(buffer) as Object3D;
-  const artifacts = collect3mfArtifacts(scene, source, supportObjectNames);
+  const artifacts = collect3mfArtifacts(scene, { ...detectedSource, ...source }, supportObjectNames);
   if (!artifacts.length) throw new Error(t('Il file 3MF non contiene mesh'));
   return artifacts;
 }
