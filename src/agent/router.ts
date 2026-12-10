@@ -37,7 +37,7 @@ export function routeByRules(text: string, design: Design | null, opts: { search
   if (RX.search.test(text)) return pick('cerca-modelli');
   if (RX.trouble.test(text)) return pick('consiglia-stampa');
   if (!hasModel) {
-    if (RX.question.test(text) && !RX.create.test(text)) return pick('spiega', 'low');
+    if (RX.question.test(text) && !RX.create.test(text)) return pick('spiega');
     // "Prima cerca" vale solo per la prima richiesta: dopo i risultati, o se chiede di crearlo, si progetta.
     return pick(opts.searchFirst && !opts.searched && !RX.create.test(text) ? 'cerca-modelli' : 'crea-modello');
   }
