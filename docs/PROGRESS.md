@@ -367,3 +367,13 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Il bridge core è ora disponibile, ma non è ancora invocato dal pannello UI: mancano selezione del punto di presa, direzione e misura attendibile. Non è un test fisico né prova che il supporto sia rimovibile.
 
 - Verifica CI del branch sul commit `459630b`: workflow `48410363267` **verde**, 413/413 test in 45 file; build connettore MCP, build principale e fallback 404 superati. Deploy saltato perché la PR resta draft.
+
+
+### Pre-screen di rimozione collegato alla UI e al Web Worker (10/12)
+
+- Il pannello **Analisi post-slicing** invoca ora `checkSupportArtifactRemovalCandidate()` tramite `supportRemovalInWorker()`: la verifica di collisione non viene eseguita sul thread dell'interfaccia e non carica il motore CSG.
+- L'utente seleziona un artefatto classificato esplicitamente come supporto e classifica separatamente le mesh del modello come ostacoli. Inserisce coordinate locali del punto di presa, diametro misurato, direzione di avvicinamento nel frame modello e distanza di estrazione; la direzione di estrazione è opzionale e, se omessa, usa il verso opposto all'avvicinamento.
+- Il controllo usa il profilo pinza configurato nelle Impostazioni (fallback generico solo se non configurato). Le mesh ostacolo vengono trasformate nel frame del modello; input mancanti o trasformazioni non valide non vengono sostituiti con valori inventati.
+- L'esito resta un pre-screen geometrico: non simula contatto/chiusura effettiva dei becchi, forza, attrito, rottura iniziale o rotazioni/manovre del supporto. Il punto grip è attualmente inserito manualmente in coordinate locali; manca una selezione interattiva direttamente sulla mesh.
+- Il primo workflow sul commit `8bcb009` (`48463571576`) ha fallito in `tests/i18n.test.ts`: il catalogo `source.json` era stato ordinato con la locale predefinita invece che con `localeCompare('it')`. Il catalogo è stato rigenerato con l'ordinamento esatto richiesto dallo script nel commit `d6c4e49`; la canonicalità del file e la presenza delle nuove chiavi inglesi sono state ricontrollate via API. Il nuovo head deve ancora ricevere una CI completa.
+- Nessun test fisico né fixture reale post-slicing Anycubic/Bambu/Orca/Prusa è stato eseguito in questa sottofase.

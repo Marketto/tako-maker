@@ -75,7 +75,8 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 - [x] Definire `SupportArtifact`: mesh, coordinate/trasformazione, unità, ruolo, provenienza e misure grip opzionali; validazione conservativa.
 - [x] Import 3MF non distruttivo (`collect3mfArtifacts` / `import3mfArtifacts`): conserva mesh separate e matrici mondo; i ruoli non espliciti restano `unknown` e sono assegnabili manualmente.
 - [x] Non riutilizzare `importModelFile()` per i supporti: il percorso dedicato preserva identità e trasformazioni.
-- [ ] Integrare gli artefatti classificati nel flusso di analisi e nella simulazione di rimozione; se manca geometria identificabile o il budget è insufficiente, restituire `not-verified`.
+- [x] Integrare gli artefatti classificati nel pannello e nel Web Worker; se mancano geometria identificabile, dati di presa o budget sufficiente, restituire `not-verified`.
+- [ ] Migliorare l'inserimento manuale delle coordinate grip con selezione diretta sulla mesh.
 - [x] Pre-screen `checkMeshSupportExtraction` e bridge `checkSupportArtifactExtraction`: traslazione rigida di una mesh già staccata contro mesh ostacolo; se la geometria ostacolo manca o è vuota, restituisce `not-verified`.
 - [x] `checkSupportArtifactRemovalCandidate`: accesso pinza, punto/diametro grip misurati, asse longitudinale per orientare il roll e pre-screen di traslazione; trasformazioni non uniformi/shear restano `not-verified`.
 - [ ] Simulare chiusura/contatto dei becchi, forza/attrito, rottura iniziale, rotazione/manovra del supporto e traiettoria combinata di utensile e supporto. `candidate` non equivale a supporto estraibile.
@@ -90,3 +91,6 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 - [ ] Adapter verificati e fixture reali per Anycubic Slicer Next, Bambu Studio/OrcaSlicer, PrusaSlicer e altri; non dichiarare compatibilità senza fixture/versioni.
 - [ ] Matrice di compatibilità con livelli espliciti: progetto pre-slicing; geometria post-slicing; supporti identificati; traiettorie ricostruite; simulazione di presa/estrazione.
 - [x] Fallback conservativo: oggetti sconosciuti non inferiti; dati mancanti, unità non supportate, ostacoli assenti o budget insufficiente producono `unknown`/`not-verified` invece di un esito positivo.
+
+
+- **CI del pre-screen UI/worker (10/12):** il primo run `48463571576` sul commit `8bcb009` ha rilevato unicamente l'ordinamento non canonico di `src/i18n/source.json`. Corretto nel commit `d6c4e49` usando `localeCompare('it')`; in attesa di una nuova esecuzione completa prima di considerare verificata la modifica.
