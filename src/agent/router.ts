@@ -22,7 +22,7 @@ const RX = {
   search: words('cerca|trova|cercami|trovami|altri modelli|alternativ\\p{L}*|qualcosa di gi[aà] fatto|online'),
   create: words('crea|creami|fai|fammi|disegna\\p{L}*|progetta\\p{L}*|realizza\\p{L}*|costruisci\\p{L}*|modella\\p{L}*|nuovo modello|da zero|su misura'),
   advice: words('colori?|filament[oi]|material[ei]|pla|petg|tpu|abs|multicolor[ei]?|ams|mmu|quanto tempo|quanti grammi|consum[oi]|stampar(?:e|lo|la) (?:separat\\p{L}*|insieme)|strategia|slicer'),
-  question: /^(come|perch[eé]|cosa|che cos\p{L}*|quale|quali|quando|dove|posso|si pu[oò]|è possibile)(?!\p{L}).*\?\s*$/iu,
+  question: /^(come|perch[eé]|cosa|che cos\p{L}*|quale|quali|quando|dove|posso|si pu[oò]|è possibile)(?!\p{L}).*\??\s*$/iu,
   edit: words('rendi|rendil[oa]|aumenta|diminuisci|allarga|stringi|allunga|accorcia|sposta|aggiungi|togli|rimuovi|cambia|metti|sostituisci|arrotonda|ingrandisci|rimpicciolisci|ruota|più|meno'),
   trouble: /(venut[ao] (male|storta)|non (è venut|esce bene|si attacca|aderisce)|si (è )?(stacc|sollev|alz|spacc|rompe|delamin|deform|imbarc)\p{L}*|imbarcat\p{L}*|warping|stringing|filamenti|ragnatel\p{L}*|crepat\p{L}*|spaccat\p{L}*|fragile|delaminat\p{L}*)/iu,
   children: words('bambin[aoie]|bimb[aoie]|figli[aoe]?|nipot[ei]|neonat\\p{L}*|asilo|kids?|toddler'),
@@ -37,7 +37,7 @@ export function routeByRules(text: string, design: Design | null, opts: { search
   if (RX.search.test(text)) return pick('cerca-modelli');
   if (RX.trouble.test(text)) return pick('consiglia-stampa');
   if (!hasModel) {
-    if (RX.question.test(text) && !RX.create.test(text)) return pick('spiega', 'low');
+    if (RX.question.test(text) && !RX.create.test(text)) return pick('spiega');
     // "Prima cerca" vale solo per la prima richiesta: dopo i risultati, o se chiede di crearlo, si progetta.
     return pick(opts.searchFirst && !opts.searched && !RX.create.test(text) ? 'cerca-modelli' : 'crea-modello');
   }

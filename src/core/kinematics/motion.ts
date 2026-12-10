@@ -275,7 +275,10 @@ export function checkMotion(w: ManifoldToplevel, d: Design, meshes: { id: string
     for (const m of report.joints) {
       const j = d.joints.find((x) => x.id === m.id)!;
       if (report.loose.some((l) => l.joint === j.id)) continue;
-      const poses = [0, ...(m.full ? [90, 180] : [m.range[0], m.range[1]])].filter((v, i, a) => a.indexOf(v) === i);
+      // La ritenuta va verificata anche durante la corsa: un fermo può funzionare agli estremi
+      // ma perdere presa in una posa intermedia. Per un giro completo campioniamo ogni quadrante.
+      const poses = (m.full ? [0, 90, 180, 270] : [0, m.range[0], (m.range[0] + m.range[1]) / 2, m.range[1]])
+        .filter((v, i, a) => a.findIndex((x) => Math.abs(x - v) < 1e-6) === i);
       for (const v of poses) {
         if (timeUp(c)) break;
         const values = { [j.id]: v };

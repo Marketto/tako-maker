@@ -2,6 +2,8 @@
 
 Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md](COMPLETED.md) con la data.
 
+> **Ambito corrente (10/12/2026):** rimandare per richiesta dell'utente tutte le verifiche legate a file 3MF/G-code, slicer e stampanti, incluse fixture reali e compatibilità multi-slicer. Non riprenderle finché l'utente non lo richiede. Proseguire con affidabilità generale dei modelli, meccanismi, ritenuta dei giunti e integrazione MCP.
+
 ## Da verificare
 
 - **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato e limiti dettagliati in [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12).

@@ -7,7 +7,7 @@ primo avvio):
 |---|---|---|
 | **Chiave AI** | gratis con Gemini (piano gratuito di Google AI Studio, con limiti giornalieri), oppure a consumo con Claude, GPT o Gemini | tutto automatico nell'app (vedi docs/AGENTI.md) |
 | **Copia e incolla** | gratis | l'app prepara la richiesta, l'utente la incolla nella chat che preferisce e incolla qui la risposta |
-| **Connettore per Claude** | incluso nell'account Claude dell'utente (anche gratuito) | la conversazione avviene in Claude, che usa gli strumenti di Printopus tramite MCP |
+| **Connettore MCP** | dipende dal piano e dalle funzioni MCP disponibili nell'assistente | la conversazione avviene nell'assistente esterno, che usa gli strumenti di Printopus tramite MCP (Claude e ChatGPT sui piani compatibili) |
 
 ## Chiave Gemini gratuita
 
@@ -82,17 +82,11 @@ Le istruzioni del server e la descrizione del campo `codice` dicono di usare sol
 conversazione. Ogni risposta che salva qualcosa inizia con «Progetto «nome» (codice …)», così in chat si vede
 subito su quale progetto si è scritto.
 
-Il server MCP usa un protocollo standard e può essere riutilizzato da altri client compatibili. Per ChatGPT,
-la configurazione dei server MCP personalizzati si effettua dal web in modalità sviluppatore: le azioni di
-scrittura sono disponibili per Business, Enterprise ed Edu; Pro consente soltanto lettura/ricerca. Il piano
-Free non abilita il collegamento a server MCP personalizzati e l'app mobile non consente di configurarlo.
-La disponibilità va verificata sul piano effettivamente usato prima di proporre il collegamento.
+Il Worker espone già un endpoint MCP remoto HTTPS (`/mcp`) con `initialize`, `ping`, `tools/list` e `tools/call`: non serve un secondo server specifico per ChatGPT. L'endpoint usa il codice di abbinamento come credenziale-capability del singolo progetto; non riceve chiavi API di ChatGPT e non esegue geometria sul server.
 
-L'adattatore GPT già presente nell'app usa la Responses API e le funzioni interne di Printopus, ma non inoltra
-ancora server MCP remoti. Questa integrazione è distinta dal connettore MCP pubblico: per usare un server MCP
-remoto tramite API occorre aggiungere il relativo tipo di strumento `mcp` alla richiesta Responses e gestire
-le eventuali approvazioni. L'uso dell'API OpenAI è fatturato separatamente dall'abbonamento ChatGPT e non è
-una modalità gratuita implicita.
+Per collegarlo, da ChatGPT **web** si aggiunge un server MCP personalizzato usando l'URL pubblico del Worker e si esaminano gli strumenti rilevati. Secondo la documentazione OpenAI attuale, le azioni MCP complete (incluse scrittura e modifica) sono disponibili per Business ed Enterprise/Edu; Pro può usare server MCP personalizzati in modalità di sola lettura/recupero. Free e Plus non sono indicati tra i piani compatibili. La configurazione e la prova non sono disponibili dall'app mobile. Il server Printopus espone strumenti di scrittura (`printopus_modifica`, `printopus_rispondi`): su un piano che consente solo lettura non potranno modificare il progetto. Controlla sempre i permessi della connessione e approva solo le azioni desiderate.
+
+L'adattatore GPT dell'app usa già la Responses API e le funzioni interne di Printopus. È un percorso distinto dal connettore MCP remoto: l'uso dell'API OpenAI è fatturato separatamente dall'abbonamento ChatGPT e non equivale a collegare il server MCP al tuo account ChatGPT.
 
 ### Pubblicazione
 

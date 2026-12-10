@@ -1,59 +1,73 @@
-# Passaggio di consegne — PR #76
+# Passaggio di consegne — PR #77
 
-Ultimo aggiornamento: 2026-12-09 (ora italiana).
+Ultimo aggiornamento: 2026-12-10 (ora italiana).
 
 ## Repository e regole operative
 
 - Repository: `Marketto/tako-maker`.
-- Pull request: [#76](https://github.com/Marketto/tako-maker/pull/76).
-- Branch di lavoro: `improve-mechanical-models`.
-- Base: `main`.
-- La PR deve restare aperta e in bozza; **non fare merge** senza regressione completa e verifiche funzionali. Non modificare direttamente `main`.
-- L'utente chiede di proseguire autonomamente e di aggiornare sempre questa documentazione, così una nuova sessione può riprendere senza ricostruire la storia.
-- Rispondere in italiano e distinguere sempre tra test locali, CI e verifiche fisiche di stampa.
+- PR corrente: [#77](https://github.com/Marketto/tako-maker/pull/77), draft, base `main`.
+- Branch: `improve-general-reliability-ai-bridge`.
+- La PR resta in bozza finché le verifiche non sono concluse; non fare merge senza richiesta dell'utente.
+- Commit progressivi sul branch dedicato; non modificare direttamente `main`.
+- L'utente ha chiesto di rimandare tutta la parte relativa a 3MF, G-code, slicer e stampanti. Non lavorarci in questa fase.
+- Rispondere in italiano e distinguere test CI, analisi geometriche e verifiche fisiche.
+
+## Ambito corrente
+
+Completare ciò che è implementabile senza fixture di stampanti:
+- migliorare la ritenuta dei perni e degli snodi in entrambe le direzioni;
+- verificare la ritenuta anche nelle pose intermedie dei meccanismi;
+- mantenere controlli generali su collegamenti, giochi, interferenze e supporti intrappolati senza riferimenti a modelli specifici;
+- rendere chiara nell'interfaccia la modalità connettore MCP multi-assistente;
+- distinguere i limiti reali di disponibilità ChatGPT in base al piano.
+
+## Stato PR #77
+
+Modifiche già committate:
+- test dei perni rotanti: ora controlla che il mozzo sia trattenuto sia verso la testa del perno sia verso il lato opposto;
+- controllo cinematico: campiona la ritenuta anche al punto medio della corsa e, per i giunti a giro completo, a 0°, 90°, 180° e 270°;
+- strumenti MCP: annotazioni standard per distinguere strumenti read-only da strumenti che modificano il progetto;
+- UI: etichetta «Connettore MCP» e istruzioni non più limitate a Claude;
+- documentazione: chiarito che il server MCP remoto esiste già e che ChatGPT richiede un piano compatibile e configurazione da web;
+- i18n: nuove frasi registrate in `source.json`, con fallback inglese dichiarato nei test.
+
+CI:
+- run #466 sul commit `811c1bb`: **423 test superati in 46 file**, build del connettore e build PWA completate con successo; deploy saltato correttamente perché la PR è draft;
+- anche il run #463 sul commit `fb34d1b` è terminato con successo;
+- Non è stato eseguito alcun test fisico; le conclusioni restano geometriche.
+
+## Stato PR #76
+
+La PR [#76](https://github.com/Marketto/tako-maker/pull/76) è stata unita a `main` il 10/12/2026. Commit di merge: `4b4b32297b95381e77d2ae53eed642ed52696f5f`. Il deploy Pages e la pubblicazione del Worker sono stati verificati con esito positivo. La parte relativa a importazione post-slicing, 3MF/G-code e multi-slicer è ora esplicitamente fuori ambito fino a nuova richiesta.
 
 ## Obiettivo di prodotto
 
-Migliorare in modo generale il sistema di progettazione, non creare una correzione specifica per un solo giocattolo:
+Migliorare in modo generale il sistema di progettazione, non creare correzioni specifiche per un singolo giocattolo:
 - conservare i modelli statici già riusciti (portaoggetti per testiera letto, supporto telecamera Xiaomi, mascherina scheda madre/case ATX, mascherina protezione tasto accensione);
 - rendere più affidabili modelli con parti mobili, meccanismi, snodi e incastri;
 - evitare supporti intrappolati e giunti che si sganciano;
-- per rimuovere un supporto deve poter entrare una pinza a becco: valutare dimensioni utensile, spazio di inserimento, apertura dei becchi, presa e traiettoria di estrazione, non solo un raggio geometrico;
-- in seguito integrare ChatGPT via server MCP nel prodotto e ridurre la dipendenza dai servizi AI senza sacrificare qualità/elasticità.
+- per rimuovere un supporto deve poter entrare una pinza a becco: valutare dimensioni utensile, spazio di inserimento, apertura dei becchi, presa e traiettoria, distinguendo sempre pre-screen geometrico e prova fisica;
+- ridurre la dipendenza dai servizi AI per operazioni deterministiche, senza sacrificare qualità e flessibilità.
 
-## Stato della PR al momento dell'aggiornamento
+## Storico tecnico PR #76
 
-La PR è aperta, draft, base `main`. Head iniziale delle correzioni: `246ca4699a7a910ba3b5cd17b815e629f2f403b7`. Commit successivi rilevanti:
-- `9aab045`: attraversamento DDA su spigoli/vertici;
-- `6f56889`: primo aggiornamento i18n, non corretto;
-- `026d465`: ripristino delle frasi originali;
-- `a21bc1c`: ripristino catalogo, ancora con una chiave obsoleta;
-- `e18e23e`: dettaglio tradotto ripristinato;
-- `47f4f8e`: test che verifica la presenza della pinza nel prompt AI;
-- `6622c9b`: origine dei raggi portata da 0,6 a 1,5 mm;
-- `3266b79`: diagnostica del controllo i18n;
-- `19b24a4`: rimozione della chiave i18n obsoleta;
-- `6ce8139`: aggiunto anello di raggi a 15° sotto l'orizzontale.
-
-Head del controllo dimensionale presa: `1dd7c29f979f75bf469214b71f91fa0d76c0f1e3`. Workflow #48272304202: **350/350 test superati** (40 file), build del connettore MCP superata, typecheck (`tsc --noEmit`) e build principale superati. Il deploy è stato saltato perché la PR è draft. La PR è ancora aperta e non è stata unita.
-
-### Diagnosi dei workflow recenti
+### Diagnosi dei workflow recenti (storico PR #76)
 
 1. `tests/i18n.test.ts`: il workflow #48266519953 ha mostrato una sola chiave obsoleta: `Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.`. Rimossa in `19b24a4`. Lo script di estrazione ora segnala separatamente chiavi mancanti e obsolete.
 2. `tests/trapped.test.ts`: con `below=1.5` il caso `housing('side')` passa; prima falliva perché l'origine del raggio era troppo vicina alla superficie triangolata.
 3. `tests/trapped.test.ts`: la diagnostica temporanea del workflow #48266960212 ha mostrato 82 campioni nel caso angolare: 81 avevano almeno una via rettilinea libera, uno (circa `[21, 28.36, 21.5]`) era ostruito dal componente che contiene guscio e ruota in tutte le 49 direzioni. Quindi l'aspettativa originaria `housing('corner') => []` era troppo forte: un'apertura sullo spigolo non garantisce che un meccanismo interno non blocchi la linea di accesso. I test ora separano cavità angolare libera senza ruota (nessun supporto intrappolato) e cavità con meccanismo (può restare una zona occlusa). La diagnostica è stata rimossa nel commit `08d5c13`.
 
-### Correzione DDA appena committata — da verificare
+### Correzione DDA committata in PR #76 — verificata dalla CI
 
 Nel metodo `cast()` di `src/core/geometry/trapped.ts`, il vecchio attraversamento Amanatides–Woo sceglieva un solo asse alla volta anche quando due o tre valori `tMax` coincidevano. Sui bordi/vertici della griglia questo poteva visitare celle che il raggio tocca solo in un punto/una linea e trattare triangoli tangenti come ostacoli, generando falsi positivi sulle aperture laterali/diagonali.
 
 Il commit `9aab045` avanza ora tutti gli assi il cui `tMax` coincide con il minimo entro una tolleranza relativa `1e-10 * max(1, abs(exitT))`. È un'ipotesi tecnica motivata dal codice e dai casi falliti, **non sufficiente da sola**: il test laterale ha poi richiesto anche l'offset di 1,5 mm e il test sullo spigolo richiede un raggio più radente. Se i test restano rossi, non allargare le tolleranze alla cieca e non indebolire i test: aggiungere test unitari del traversal con raggi su faccia, spigolo e vertice; verificare anche raggi quasi paralleli e celle di bordo.
 
-### Catalogo i18n
+### Catalogo i18n (storico PR #76)
 
 Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extract.mjs --check`). L'ambiente di questa sessione non ha eseguito il repository localmente; il commit `6f56889` ricostruisce le chiavi interessate in base allo script e al codice. Verificare in CI. Non modificare il catalogo a mano per supposizione se il controllo continua a fallire: leggere il log completo e replicare esattamente il generatore.
 
-## Architettura e limiti attuali
+## Architettura e limiti attuali del pre-screen supporti (storico PR #76)
 
 - `src/core/geometry/trapped.ts`: costruisce una griglia spaziale di triangoli e lancia raggi da punti sotto le sporgenze. `TRAPPED` definisce `minArea=15`, `maxSamples=600`, `below=1.5`, `minGap=2`, `cell=3`, più un budget separato per i campioni pinza.
 - Le direzioni correnti sono 49 (16 orizzontali, 16 a 35,3°, 16 a 15° e una verso il basso). L'origine dei raggi è a 1,5 mm sotto la sporgenza; il varco verticale minimo viene comunque verificato prima con `minGap=2 mm`. Non sono una prova fisica di estrazione.
@@ -64,7 +78,7 @@ Lo script da rispettare è `npm run i18n:extract` (check: `node tools/i18n/extra
 - `src/core/analysis/trapped.ts`: mostra avvisi che dichiarano esplicitamente che l'analisi dei raggi non simula ingresso e manovra della pinza; offre separazione parti o richiesta all'assistente.
 - `tests/trapped.test.ts`: test guscio chiuso, apertura inferiore, laterale, angolo e parte cava chiusa. Non cambiare aspettative per far passare il CI senza una motivazione geometrica.
 
-## Cosa fare subito nella prossima sessione
+## Attività differite — supporti post-slicing e verifiche fisiche
 
 1. Collegare `checkNeedleNoseGripFit` alla geometria effettiva dei supporti quando è disponibile un diametro/ingombro affidabile; non inventare una misura standard. Poi simulare apertura/chiusura dei becchi contro mesh e supporto, contatto e presa.
 2. Aggiungere traiettorie mesh di estrazione con traslazione e rotazione, includendo il supporto come corpo mobile e verificando collisioni contro tutte le altre parti; mantenere gli stati `blocked` e `not-verified`.
