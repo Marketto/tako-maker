@@ -43,6 +43,9 @@ describe('router a regole', () => {
     expect(routeByRules('quanto tempo ci vuole a stamparlo?', d, o).skill).toBe('consiglia-stampa');
     expect(routeByRules('cerca altri modelli simili', d, o).skill).toBe('cerca-modelli');
     expect(routeByRules('che cos’è il PETG?', d, o).skill).toBe('consiglia-stampa');
+    expect(routeByRules('che cos’è il PETG', d, o).skill).toBe('consiglia-stampa');
+    expect(routeByRules('come si usa questo modello', d, o)).toMatchObject({ skill: 'spiega', confidence: 'high', via: 'rules' });
+    expect(routeByRules('come si usa Printopus', null, o)).toMatchObject({ skill: 'spiega', confidence: 'high', via: 'rules' });
   });
 });
 
