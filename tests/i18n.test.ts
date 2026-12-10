@@ -113,6 +113,7 @@ describe('traduzioni', () => {
         "Verifica accesso e traiettoria",
         "Verifica di rimozione non riuscita.",
         "Verifica geometrica in corso…",
+        "Tocca la superficie del supporto nella vista 3D per impostare il punto di presa; puoi ancora correggere le coordinate qui sotto.",
       ];
       const missing = Object.keys(source).filter((k) => !dict[k]?.trim() && !englishFallbackKeys.includes(k));
       for (const k of englishFallbackKeys) expect(source[k]).toBeTruthy();
