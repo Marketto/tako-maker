@@ -387,3 +387,6 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Rotazione/zoom tramite OrbitControls; selezione solo sul supporto esplicitamente selezionato, così un tap su un ostacolo non può impostare accidentalmente il grip.
 - CI workflow `48469403732` sul commit `a98142f` **verde**: test, build connettore MCP, build principale e fallback 404 superati. Deploy saltato perché la PR è draft.
 - Limiti: il viewer mostra la geometria importata, non la mesh generata dei supporti se lo slicer non la esporta separatamente; non simula contatto, forza, attrito, rottura o rotazioni di estrazione.
+
+
+- **Legenda del visualizzatore 3D (10/12):** aggiunta legenda colori per supporto, modello/ostacolo, interfaccia e mesh non classificata. L'etichetta accessibile riutilizza una chiave i18n esistente. CI finale del codice `48469676780` sul commit `147e910` **verde**: test, build MCP, build principale e fallback 404 superati.
