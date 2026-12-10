@@ -43,3 +43,34 @@ Attività concluse, le più recenti in alto. Quelle ancora aperte sono in [TODO.
   - I generatori delle forme sono in `tools/mockup/` e sono portati in TypeScript in `src/ui/sea/shapes.ts`.
   - Lo stile vale dentro ogni elemento con la classe `sea` e si ferma con «riduci movimento».
 - **8/11 – Connettore Cloudflare attivo.** Si ripubblica da solo a ogni push su `main` ([CONNETTORE.md](CONNETTORE.md)).
+
+
+## 09/12 – Sottoattività meccaniche e analisi supporti (PR #76)
+
+- Profilo pinza a becco centralizzato con fallback generico e dimensioni configurabili dall'utente in Impostazioni; propagazione al pre-screen di supporti e aggiornamento delle sessioni aperte al salvataggio.
+- Orientamento roll della pinza derivato dall'asse longitudinale del supporto quando disponibile; input paralleli all'avvicinamento restano `not-verified`.
+- Pre-screen di estrazione supporto che rifiuta l'assenza di mesh ostacolo; input runtime malformati non generano eccezioni.
+- Parser G-code con modalità volumetrica, firmware retract, frame/offset non supportati, spline/archi e override M221 gestiti in modo conservativo; warning tradotti nell'interfaccia.
+- Diagnostica post-slicing 3MF/G-code in PrintPanel, con ruoli espliciti, mesh sconosciute non inferite e limiti dichiarati.
+- CI verificata sul commit `8a5b4b9`: 401/401 test in 44 file, build connettore MCP, build principale e fallback 404 superati. Il pannello diagnostico indica anche la disponibilità delle misure di presa nei supporti 3MF. La PR #76 resta draft e non è stata unita.
+
+
+- Classificazione manuale e non euristica delle mesh 3MF sconosciute nel pannello post-slicing; ruoli supporto/interfaccia/ostacolo e conteggi aggiornati in memoria. CI workflow `48361642169`: 401/401 test, build connettore, build principale e fallback 404 superati.
+
+
+- Parser delle statistiche OrcaSlicer-compatible v1, incluso `Metadata/plate_N.statistics.json` nei 3MF sliced: unità verificate, volumi/pesi supporti aggregati e per oggetto, valori mancanti conservati come non disponibili. Il pannello mostra anche i rapporti incorporati. CI workflow `48364552768`: 409/409 test, build connettore, build principale e fallback 404 superati.
+
+
+### Bridge core per gli artefatti post-slicing (09/12)
+
+- Aggiunta la funzione `checkImportedSupportArtifactRemovalCandidate()` per eseguire il pre-screen su artefatti 3MF importati e classificati manualmente.
+- La scena collisioni usa soltanto oggetti con ruolo esplicito `obstacle`; mesh sconosciute e interfacce non vengono trattate come modello. Tutte le geometrie sono portate nel frame del modello e le condizioni ambigue o incomplete restano `not-verified`.
+- Aggiunti test per selezione supporto, ostacoli espliciti, mesh unknown/interface, ID ambigui e trasformazioni invalide.
+- Il bridge core è stato successivamente collegato al pannello Analisi post-slicing tramite Web Worker; la selezione del punto grip avviene sulla mesh 3D e il diametro resta una misura esplicita. Il risultato `candidate` rimane un pre-screen geometrico, non una certificazione fisica.
+
+
+### 10/12 – Bridge post-slicing collegato alla UI e selezione grip 3D (PR #76)
+
+- Il pannello Analisi post-slicing invoca il pre-screen tramite Web Worker. L'utente classifica esplicitamente supporto e ostacoli, seleziona il punto grip sulla mesh 3D (coordinate locali modificabili), inserisce il diametro misurato, la direzione di avvicinamento, la distanza e, se necessario, una direzione di estrazione distinta.
+- Il profilo della pinza a becco configurato nelle Impostazioni viene passato al controllo. Il risultato è soltanto geometrico: non simula chiusura/contatto dei becchi, forza, attrito, distacco iniziale o manovre rotazionali.
+- Verificati test automatici e build sul branch dedicato; restano da raccogliere fixture post-slicing reali multi-slicer e da validare fisicamente la presa. La PR #76 resta draft.

@@ -1,8 +1,9 @@
 /* Supporti intrappolati: sporgenze che hanno bisogno di supporti in una zona chiusa del modello
-   (dentro un corpo, sotto un meccanismo), da cui a fine stampa non si possono togliere.
-   Da punti appena sotto ogni sporgenza si lanciano raggi in 13 direzioni (non verso l'alto):
-   se nessuno esce dal modello, quel supporto è intrappolato. Puro, su mesh di triangoli. */
+   (dentro un corpo o sotto un meccanismo), da cui a fine stampa non si possono togliere.
+   Da punti appena sotto ogni sporgenza si verificano linee di vista e corridoi di inserimento della pinza contro le mesh reali.
+   Puro, su mesh di triangoli. */
 import type { RawMesh } from './evaluate';
+import { createMeshCollisionScene, DEFAULT_NEEDLE_NOSE_TOOL, type NeedleNoseTool } from '../kinematics/tool-access';
 
 export interface TrappedSupport {
   /** Parti del blocco che ha la sporgenza. */
@@ -11,6 +12,8 @@ export interface TrappedSupport {
   area: number;
   /** Parti del blocco che le chiude (il più colpito dai raggi). */
   enclosedBy: string[];
+  /** Esito conservativo del corridoio d'inserimento della pinza contro le mesh. */
+  toolAccess: { status: 'blocked' | 'not-verified'; testedSamples: number; clearSamples: number; note: string };
 }
 
 export const TRAPPED = {
@@ -18,24 +21,52 @@ export const TRAPPED = {
   minArea: 15,
   /** Punti di prova al massimo per tutto il modello. */
   maxSamples: 600,
-  /** Distanza sotto la sporgenza da cui partono i raggi (mm). */
-  below: 0.6,
+  /** Distanza sotto la sporgenza da cui partono i raggi (mm). Deve superare le tolleranze delle facce triangolate, restando nel varco minimo verificato da minGap. */
+  below: 1.5,
   /** Sotto questa luce libera (mm) non si mettono supporti: giochi dei giunti, fori dei perni. */
   minGap: 2,
   /** Lato delle celle della griglia di accelerazione (mm). */
   cell: 3,
+  /** Campioni mesh massimi per il controllo utensile; oltre il budget l'esito resta non verificato. */
+  toolSamples: 120,
+  /** Direzioni di accesso rettilineo da provare con la pinza per ogni campione. */
+  toolDirections: 4,
+  /** Due orientamenti distinti per la simmetria della pinza: 0° e 90°. */
+  toolRollRadians: [0, Math.PI / 2],
+  toolSampleStep: 2,
+  /** Profilo generico usato solo se l'utente non ha configurato la propria pinza. */
+  needleNose: DEFAULT_NEEDLE_NOSE_TOOL,
 };
 
-// 13 direzioni: le 8 orizzontali, le 4 diagonali verso il basso e il basso (verso l'alto c'è la sporgenza stessa).
+// 49 direzioni: 16 orizzontali, 16 a 35,3°, 16 a 15° e il basso.
+// I componenti quasi nulli vengono azzerati: i cardinali devono restare esattamente
+// cardinali, altrimenti il DDA può attraversare celle laterali per errore numerico.
+// La griglia angolare più fitta riduce i falsi positivi vicino ad aperture strette.
 const DIRS: [number, number, number][] = (() => {
   const out: [number, number, number][] = [];
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4;
-    out.push([Math.cos(a), Math.sin(a), 0]);
+  const clean = (v: number) => Math.abs(v) < 1e-12 ? 0 : v;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    out.push([clean(Math.cos(a)), clean(Math.sin(a)), 0]);
   }
-  for (let k = 0; k < 4; k++) {
-    const a = (k * Math.PI) / 2 + Math.PI / 4;
-    out.push([Math.cos(a) * Math.SQRT1_2, Math.sin(a) * Math.SQRT1_2, -Math.SQRT1_2]);
+  // Raggi a 35,3° sotto l'orizzontale (anello già presente).
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    const x = Math.cos(a), y = Math.sin(a);
+    const len = Math.hypot(x, y, 1);
+    out.push([clean(x / len), clean(y / len), clean(-1 / len)]);
+  }
+  // Un anello più radente (15°) intercetta aperture che arrivano fino a uno spigolo:
+  // una traiettoria più inclinata potrebbe raggiungere il piatto prima di uscire lateralmente.
+  const elevation = (15 * Math.PI) / 180;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    const horizontal = Math.cos(elevation);
+    out.push([
+      clean(Math.cos(a) * horizontal),
+      clean(Math.sin(a) * horizontal),
+      clean(-Math.sin(elevation)),
+    ]);
   }
   out.push([0, 0, -1]);
   return out;
@@ -139,15 +170,23 @@ function cast(s: Soup, o: number[], d: number[], bedZ: number, dist?: { t: numbe
       if (dist) dist.t = floorT;
       return -1;
     }
-    const k = tMax[0] < tMax[1] ? (tMax[0] < tMax[2] ? 0 : 2) : tMax[1] < tMax[2] ? 1 : 2;
-    cell[k] += step[k];
-    if (cell[k] < 0 || cell[k] >= s.dims[k]) return -1;
-    tMax[k] += tDelta[k];
+    // Quando il raggio attraversa uno spigolo o un vertice della griglia, due o tre
+    // tMax coincidono. Avanzare un solo asse visita celle che il raggio tocca soltanto
+    // in un punto/una linea: i triangoli lì presenti diventano falsi ostacoli (soprattutto
+    // per aperture diagonali). Avanziamo tutti gli assi simultanei entro una tolleranza
+    // relativa, senza saltare celle attraversate per un intervallo positivo.
+    const tieEpsilon = 1e-10 * Math.max(1, Math.abs(exitT));
+    for (let k = 0; k < 3; k++) {
+      if (tMax[k] > exitT + tieEpsilon) continue;
+      cell[k] += step[k];
+      if (cell[k] < 0 || cell[k] >= s.dims[k]) return -1;
+      tMax[k] += tDelta[k];
+    }
   }
 }
 
 /** `blocks`: i blocchi stampati insieme, già nella posizione di stampa. `overhangDeg`: oltre questo angolo dalla verticale serve il supporto. */
-export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], bedZ: number, overhangDeg = 45): TrappedSupport[] {
+export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], bedZ: number, overhangDeg = 45, needleNose: NeedleNoseTool = TRAPPED.needleNose): TrappedSupport[] {
   if (!blocks.length) return [];
   const soup = buildSoup(blocks.map((b) => b.mesh));
   const limit = Math.cos((overhangDeg * Math.PI) / 180); // -nz oltre questo valore: serve il supporto
@@ -170,8 +209,10 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
   // Campioni pesati per area: i triangoli più grandi contano di più, senza superare maxSamples.
   const total = over.reduce((s, o) => s + o.area, 0);
   const per = total / TRAPPED.maxSamples;
-  const byBlock = new Map<number, { area: number; hits: Map<number, number> }>();
-  let acc = 0;
+  const byBlock = new Map<number, { area: number; unknownArea: number; hits: Map<number, number>; tested: number; clear: number }>();
+  const meshScene = createMeshCollisionScene(blocks.map((b) => b.mesh));
+  const stride = Math.max(1, Math.ceil(Math.min(TRAPPED.maxSamples, over.length) / TRAPPED.toolSamples));
+  let acc = 0, sampleIndex = 0;
   for (const o of over) {
     acc += o.area;
     if (acc < per && over.length > TRAPPED.maxSamples) continue;
@@ -181,31 +222,79 @@ export function trappedSupports(blocks: { partIds: string[]; mesh: RawMesh }[], 
     const gap = { t: Infinity };
     cast(soup, [o.c[0], o.c[1], o.c[2] - 0.05], [0, 0, -1], bedZ, gap);
     if (gap.t < TRAPPED.minGap) continue;
-    const start = [o.c[0], o.c[1], o.c[2] - TRAPPED.below];
+    const start: [number, number, number] = [o.c[0], o.c[1], o.c[2] - TRAPPED.below];
     const hits = new Map<number, number>();
-    let escaped = false;
+    const exits: [number, number, number][] = [];
     for (const d of DIRS) {
       const who = cast(soup, start, d, bedZ);
       if (who < 0) {
-        escaped = true;
-        break;
+        if (exits.length < TRAPPED.toolDirections) exits.push(d);
+      } else {
+        hits.set(who, (hits.get(who) ?? 0) + 1);
       }
-      hits.set(who, (hits.get(who) ?? 0) + 1);
     }
-    if (escaped) continue;
     const blk = soup.owner[o.i];
-    const rec = byBlock.get(blk) ?? { area: 0, hits: new Map() };
-    rec.area += weight;
+    const rec = byBlock.get(blk) ?? { area: 0, unknownArea: 0, hits: new Map(), tested: 0, clear: 0 };
+    sampleIndex++;
+    let status: 'clear' | 'blocked' | 'not-verified';
+    if (!exits.length) {
+      // Nessuna linea di accesso: la pinza rigida non può essere inserita con un avvicinamento rettilineo.
+      status = 'blocked';
+    } else if (sampleIndex % stride !== 0 || !meshScene) {
+      status = 'not-verified';
+    } else {
+      status = 'blocked';
+      let unknown = false;
+      rec.tested++;
+      for (const d of exits) {
+        for (const rollRadians of TRAPPED.toolRollRadians) {
+          const result = meshScene.checkNeedleNoseAccess({
+            target: start,
+            approach: [-d[0], -d[1], -d[2]] as [number, number, number],
+            rollRadians,
+            tool: needleNose,
+            clearanceMm: 0.3,
+            sampleStepMm: TRAPPED.toolSampleStep,
+            maxSamples: 128,
+          });
+          if (result.status === 'reach-clear') {
+            status = 'clear';
+            rec.clear++;
+            break;
+          }
+          if (result.status === 'not-verified' || result.status === 'invalid') unknown = true;
+          if (result.status === 'blocked') hits.set(result.obstacleIndex, (hits.get(result.obstacleIndex) ?? 0) + 1);
+        }
+        if (status === 'clear') break;
+      }
+      if (status !== 'clear' && unknown) status = 'not-verified';
+    }
+    if (status === 'blocked') rec.area += weight;
+    else if (status === 'not-verified') rec.unknownArea += weight;
     for (const [k, v] of hits) rec.hits.set(k, (rec.hits.get(k) ?? 0) + v);
     byBlock.set(blk, rec);
   }
   const out: TrappedSupport[] = [];
   for (const [blk, rec] of byBlock) {
-    if (rec.area < TRAPPED.minArea) continue;
+    const area = rec.area + rec.unknownArea;
+    if (area < TRAPPED.minArea) continue;
     // Chi la chiude: il blocco più colpito tra gli altri; se i raggi colpiscono solo lei stessa, è chiusa al suo interno.
     const others = [...rec.hits.entries()].filter(([k]) => k !== blk).sort((a, b) => b[1] - a[1]);
     const enc = others[0]?.[0] ?? blk;
-    out.push({ partIds: blocks[blk].partIds, area: Math.round(rec.area), enclosedBy: blocks[enc].partIds });
+    const status = rec.area >= TRAPPED.minArea ? 'blocked' : 'not-verified';
+    out.push({
+      partIds: blocks[blk].partIds,
+      area: Math.round(area),
+      enclosedBy: blocks[enc].partIds,
+      toolAccess: {
+        status,
+        testedSamples: rec.tested,
+        clearSamples: rec.clear,
+        note: status === 'blocked'
+          ? 'Collisione rilevata o nessuna traiettoria rettilinea per il volume dei becchi e del collo.'
+          : 'Campionamento insufficiente per verificare tutto l’accesso della pinza.',
+      },
+    });
   }
   return out;
 }

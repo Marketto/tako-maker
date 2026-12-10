@@ -1,6 +1,7 @@
 import type { Design, Tolerances } from '../types';
 import type { EvalResult, OrientInput, RawMesh } from './evaluate';
 import type { MotionReport } from '../kinematics/motion';
+import type { SupportArtifactRemovalCandidateInput, SupportArtifactRemovalCandidateResult } from '../kinematics/support-removal';
 
 /* Interfaccia del thread principale verso il Web Worker della geometria. */
 
@@ -29,12 +30,12 @@ function fail(detail: string) {
 function getWorker(): Worker {
   if (!worker) {
     worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-    worker.onmessage = (ev: MessageEvent<{ id: number; result?: EvalResult; motion?: MotionReport | null; error?: string }>) => {
+    worker.onmessage = (ev: MessageEvent<{ id: number; result?: EvalResult; motion?: MotionReport | null; removal?: SupportArtifactRemovalCandidateResult; error?: string }>) => {
       const p = pending.get(ev.data.id);
       if (!p) return;
       pending.delete(ev.data.id);
       if (ev.data.error) p.reject(new Error(ev.data.error));
-      else p.resolve('motion' in ev.data ? ev.data.motion : ev.data.result!);
+      else p.resolve('motion' in ev.data ? ev.data.motion : 'removal' in ev.data ? ev.data.removal! : ev.data.result!);
     };
     // Senza questi, un worker che non si carica lascia le richieste in attesa per sempre.
     worker.onerror = (ev) => {
@@ -61,5 +62,15 @@ export function motionInWorker(): Promise<MotionReport | null> {
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject });
     getWorker().postMessage({ id, kind: 'motion' });
+  });
+}
+
+/** Analizza l'accesso e la traiettoria di un supporto importato senza bloccare l'interfaccia. */
+export function supportRemovalInWorker(input: SupportArtifactRemovalCandidateInput): Promise<SupportArtifactRemovalCandidateResult> {
+  const id = ++seq;
+  return new Promise((resolve, reject) => {
+    pending.set(id, { resolve, reject });
+    // Le mesh vengono strutturate-copiate: l'analisi non modifica gli artefatti mostrati nella UI.
+    getWorker().postMessage({ id, kind: 'support-removal', input });
   });
 }

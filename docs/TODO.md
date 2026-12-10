@@ -4,24 +4,29 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
-- **Supporti in zone chiuse (08/12):**
-  - Sulla seppia a spinta devono comparire gli avvisi «zona chiusa» per il corpo, per le braccia e per le camme.
-  - Su un guscio con una ruota dentro deve comparire la proposta di stampare le parti separate.
-  - Una cavità aperta verso il piatto non deve dare avvisi.
-  - Il calcolo in più deve restare sotto il secondo anche sul telefono.
+- **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato e limiti dettagliati in [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12).
+  - [x] Verifica dell'accesso rettilineo con due becchi, collo, collisioni mesh e roll alternativi; avvisi distinti tra ostacolo del profilo provato e accesso non verificato.
+  - [x] Profilo pinza a becco configurabile in Impostazioni con dimensioni reali; profilo generico solo come fallback. Le modifiche salvate aggiornano le analisi dei progetti aperti.
+  - [x] Pre-screen di estrazione mesh già staccata e candidato di rimozione che combina accesso, punto/diametro grip misurati, orientamento rispetto all'asse locale e traslazione; geometria ostacolo mancante restituisce `not-verified`.
+  - [x] Aggiunto il flusso diagnostico 3MF con classificazione manuale esplicita di mesh sconosciute (`support`, `interface`, `obstacle`, `unknown`), senza euristiche e senza modificare il file.
+- [x] Aggiunto parser `statistics.json` v1 OrcaSlicer-compatible, sia come file autonomo sia incorporato in `Metadata/plate_N.statistics.json` nel 3MF sliced; legge volumi/pesi aggregati e per oggetto, senza dedurre geometria.
+- [x] Collegato il bridge al pannello UI tramite Web Worker: selezione esplicita del supporto e degli ostacoli, punto grip selezionabile sulla mesh 3D e coordinate locali modificabili, diametro misurato, direzione di accesso/estrazione e distanza. Il profilo pinza configurato viene riutilizzato. Il controllo resta un pre-screen geometrico.
+- [ ] Validare il formato statistics.json e i marcatori G-code su fixture reali di Anycubic Slicer Next, Bambu Studio/OrcaSlicer e PrusaSlicer; non dichiarare compatibilità senza fixture/versioni verificate.
+  - [ ] Simulare chiusura/contatto dei becchi, forza/attrito, distacco iniziale e manovre/rotazioni durante l'estrazione. Il risultato `candidate` resta un pre-screen geometrico, non una certificazione di rimovibilità.
+  - [ ] Calibrare e validare il profilo con una pinza reale; misurare prestazioni su modelli densi e telefono.
 - **Takotta e icone (08/12):** su un telefono vero controllare che Takotta segua il dito con lo sguardo, che trascinando sopra arrivino la carezza (occhi a cuore, bolle) e tenendo premuto l'abbraccio, senza far scorrere la pagina; che dopo 2 minuti fermi si addormenti e si svegli al tocco. Installare l'app e controllare la nuova icona su Android (anche rotonda) e iPhone, e la favicon nella scheda del browser.
 
 - **Movimenti, animazioni e colori (08/12):**
-  - Con un modello con parti mobili (coperchio, ruota, seppia snodata), dopo l'anteprima arrivano gli avvisi «urta», «si sfila» e «non riesce a muoversi». Controllare che siano sensati e che l'assistente li corregga.
+  - Con un modello con parti mobili (coperchio, ruota, cerniere o leve), dopo l'anteprima arrivano gli avvisi «urta», «si sfila» e «non riesce a muoversi». Controllare che siano sensati e che l'assistente li corregga.
   - «Muovi» anima le parti mobili.
   - Il file del pulsante «3D» (.glb) va aperto nel Visualizzatore 3D di Windows, in Anteprima di macOS e su https://gltf-viewer.donmccurdy.com: deve contenere le animazioni «Tutti i movimenti» e una per parte.
   - Il controllo deve restare sotto i 2,5 s.
   - Nella scelta del colore: la casella «Cambia anche le altre parti in…» e l'avviso quando il piatto supera i colori della stampante, per esempio una A1 senza AMS con 2 colori.
 - **Corpo flessibile e colori delle parti (08/12):**
-  - Chiedere una seppia o un pesce «flexi». L'assistente deve impostare `toy` e proporre `suggest_flexi`; l'app deve chiedere conferma prima di snodare il corpo (mai su oggetti che non sono giocattoli o modellini).
+  - Chiedere un animale o un giocattolo «flexi». L'assistente deve impostare `toy` e proporre `suggest_flexi`; l'app deve chiedere conferma prima di snodare il corpo (mai su oggetti che non sono giocattoli o modellini).
   - Stampare un corpo da 4 segmenti in PLA: gli snodi devono staccarsi con una piccola torsione e piegarsi di circa ±15° senza saldarsi. Se si saldano, aumentare `FLEXI.gap` o il gioco delle cerniere.
   - Toccando il nome di una parte in basso sul modello (in alto sul telefono) si apre la scelta del colore. Controllare che i materiali incompatibili (es. PETG su occhi incassati in un corpo PLA) siano spenti e che il motivo sia leggibile a 390 px.
-- **Giocattoli con parti mobili (07/12):** rifare la seppia kawaii e un altro giocattolo snodato. Controllare che:
+- **Giocattoli con parti mobili (07/12):** provare un giocattolo snodato e un secondo modello con cinematica diversa. Controllare che:
   - l'assistente legga la voce `giocattoli` e parta dal gioco (2–3 parti che si muovono in modo sensato, giunti nascosti nel corpo);
   - le forme siano volumi tondi (ellissoidi con `scale`, `tube` per arti e tentacoli) e non lastre estruse;
   - gli occhi siano scuri con riflesso;
@@ -52,7 +57,47 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da fare
 
+- **Verifica reale della rimozione dei supporti:** stato e attività residue sono mantenuti nella sezione [Integrazione dei supporti reali dello slicer](#integrazione-dei-supporti-reali-dello-slicer-09-12) per evitare duplicazioni. Il profilo pinza è configurabile; restano calibrazione fisica, presa/forza e traiettorie con rotazioni.
+
 - **Disposizione sul piatto in diagonale.**
   - Per la stampa del supporto Nordli lo slicer ha messo gli oggetti in diagonale: un pezzo era stretto e lungo quasi quanto la larghezza del piatto.
   - Idea: in `core`, provare la diagonale quando un pezzo lungo non entra dritto o lascia poco spazio.
 - **Tema marino.** Il kelp è disegnato solo nei generatori dei mockup (`tools/mockup/`): manca in `src/ui/sea/shapes.ts`.
+
+
+## Integrazione dei supporti reali dello slicer (09/12)
+
+- [ ] **Ottenere geometria post-slicing identificabile.** Printopus genera progetti 3MF/STL e imposta l'uso dei supporti, ma non esegue lo slicing: `trappedSupports()` analizza le mesh del modello, non le mesh auto-generate dallo slicer.
+- [x] Pannello in PrintPanel per importare 3MF/G-code/JSON statistiche; mostra mesh, percorsi, warning, ruoli e disponibilità di misure grip.
+- [x] Classificazione manuale di mesh 3MF senza metadati come `support`, `interface`, `obstacle` o `unknown`, senza euristiche e senza modificare il file.
+- [x] Parser statistiche OrcaSlicer-compatible v1, autonomo o incorporato in `Metadata/plate_N.statistics.json`: unità validate, volume/peso aggregati e per oggetto. Dati quantitativi, non geometria. Riferimento: [OrcaSlicer Import/Export](https://github.com/OrcaSlicer/OrcaSlicer/wiki/import_export).
+- [ ] Raccogliere fixture reali post-slicing per Anycubic Slicer Next, Bambu Studio/OrcaSlicer, PrusaSlicer e altri; verificare versioni, ruoli, coordinate, unità e statistiche realmente esportate.
+- [x] Definire `SupportArtifact`: mesh, coordinate/trasformazione, unità, ruolo, provenienza e misure grip opzionali; validazione conservativa.
+- [x] Import 3MF non distruttivo (`collect3mfArtifacts` / `import3mfArtifacts`): conserva mesh separate e matrici mondo; i ruoli non espliciti restano `unknown` e sono assegnabili manualmente.
+- [x] Non riutilizzare `importModelFile()` per i supporti: il percorso dedicato preserva identità e trasformazioni.
+- [x] Integrare gli artefatti classificati nel pannello e nel Web Worker; se mancano geometria identificabile, dati di presa o budget sufficiente, restituire `not-verified`.
+- [x] Selezionare direttamente sulla mesh 3D il punto grip del supporto attivo; il viewer converte il punto in coordinate locali e compila i campi X/Y/Z. Diametro e direzioni restano misure/immissioni esplicite.
+- [x] Pre-screen `checkMeshSupportExtraction` e bridge `checkSupportArtifactExtraction`: traslazione rigida di una mesh già staccata contro mesh ostacolo; se la geometria ostacolo manca o è vuota, restituisce `not-verified`.
+- [x] `checkSupportArtifactRemovalCandidate`: accesso pinza, punto/diametro grip misurati, asse longitudinale per orientare il roll e pre-screen di traslazione; trasformazioni non uniformi/shear restano `not-verified`.
+- [ ] Simulare chiusura/contatto dei becchi, forza/attrito, rottura iniziale, rotazione/manovra del supporto e traiettoria combinata di utensile e supporto. `candidate` non equivale a supporto estraibile.
+- [ ] Calibrare il profilo con una pinza reale e misurare prestazioni su modelli densi e telefoni.
+
+### Compatibilità multi-slicer per l'analisi dei supporti (09/12)
+
+- [x] Contratto core neutrale (`SupportArtifact`) e validazione.
+- [x] Import 3MF non distruttivo con ruoli espliciti `support`/`solidsupport`; ruoli ambigui o assenti restano `unknown`.
+- [x] Parser G-code per `;TYPE:` / `;FEATURE:`: centrolinee nel frame macchina, E in mm quando noto, M200 volumetrico `null`, M221 per estrusore, G10/G11, G53/G54–G59, archi G2/G3 e spline G5 gestiti conservativamente. Non ricostruisce ancora mesh né larghezza/altezza.
+- [x] Parser `statistics.json` v1 OrcaSlicer-compatible, incluso nei 3MF sliced in `Metadata/plate_N.statistics.json`; i dati sono volumi/pesi e non posizione o geometria.
+- [ ] Adapter verificati e fixture reali per Anycubic Slicer Next, Bambu Studio/OrcaSlicer, PrusaSlicer e altri; non dichiarare compatibilità senza fixture/versioni.
+- [ ] Matrice di compatibilità con livelli espliciti: progetto pre-slicing; geometria post-slicing; supporti identificati; traiettorie ricostruite; simulazione di presa/estrazione.
+- [x] Fallback conservativo: oggetti sconosciuti non inferiti; dati mancanti, unità non supportate, ostacoli assenti o budget insufficiente producono `unknown`/`not-verified` invece di un esito positivo.
+
+
+- **CI del pre-screen UI/worker (10/12):** run `48463970239` sul commit `e1a4a50` **verde**: 413/413 test in 45 file, build MCP, build principale e fallback 404 superati. Deploy saltato perché la PR è draft. I due errori intermedi (fallback inglese mancante e tipo `Vec3` readonly) sono stati corretti.
+- **Selezione grip su mesh 3D (10/12):** run `48469676780` sul commit `147e910` **verde**: test, build MCP, build principale e fallback 404 superati. Il viewer Three.js restituisce il punto selezionato nel frame locale dell'artefatto e mostra una legenda dei ruoli.
+
+
+- **Provenienza 3MF (10/12):** [x] rilevamento slicer/versione dai metadati espliciti e associazione agli artefatti; test sintetici e CI `48502971808` verdi. [ ] Verifica con progetti reali esportati dalle versioni indicate; non equivale ancora a compatibilità post-slicing end-to-end.
+
+
+- **Test d'integrazione provenienza 3MF (10/12):** [x] verificata l'associazione dei metadati al contratto degli artefatti e la precedenza della provenienza esplicita dell'adapter tramite test del percorso di importazione con `ThreeMFLoader` mockato. CI `48506146553`: 423/423 test in 46 file, build MCP, build principale e fallback 404 superati. Il parsing Three.js di un file reale resta da verificare in browser con fixture reali.

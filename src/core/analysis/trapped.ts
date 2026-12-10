@@ -12,16 +12,15 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
   for (const tr of trapped ?? []) {
     const self = tr.enclosedBy.every((id) => tr.partIds.includes(id));
     const area = fmtNum(tr.area, 0);
-    const one = tr.partIds.length === 1;
     const parts = name(tr.partIds);
-    const inside = name(tr.enclosedBy);
-    const text = self
-      ? one
-        ? t('{parts} ha bisogno di supporti in una zona chiusa al suo interno: a fine stampa non si possono togliere.', { parts })
-        : t('{parts} hanno bisogno di supporti in una zona chiusa al loro interno: a fine stampa non si possono togliere.', { parts })
-      : one
-        ? t('{parts} ha bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.', { parts, inside })
-        : t('{parts} hanno bisogno di supporti in una zona chiusa dentro {inside}: a fine stampa non si possono togliere.', { parts, inside });
+    const inside = self ? parts : name(tr.enclosedBy);
+    // blocked riguarda soltanto il profilo e le traiettorie rettilinee provate:
+    // non dimostra l'impossibilità assoluta di rimuovere il supporto.
+    const blocked = tr.toolAccess.status === 'blocked';
+    const vars = { parts, area, inside };
+    const text = blocked
+      ? t('{parts}: il profilo di pinza provato incontra ostacoli lungo le traiettorie rettilinee campionate per circa {area} mm² di supporti in una zona interna a {inside}. La rimozione non è dimostrata impossibile.', vars)
+      : t('{parts}: l’accesso della pinza a circa {area} mm² di supporti in una zona interna a {inside} non è stato verificato completamente. Non è possibile concludere se siano rimovibili.', vars);
     warnings.push(text);
     const key = `trapped:${d.printPlan.strategy}:${[...tr.partIds].sort().join(',')}`;
     if (answered.has(key)) continue;
@@ -38,13 +37,16 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
       options.push({ id: 'separate', label: t('Sì, stampa le parti separate e montale'), hint: t('i perni diventano a scatto, da montare a mano'), ops });
     }
     const pairs = [...new Set(links.map((j) => pairKey(j.partA, j.partB)))].length;
+    const accessNote = blocked
+      ? ' Il profilo di pinza e le traiettorie rettilinee campionate incontrano ostacoli; questo non esclude manovre alternative o un utensile diverso.'
+      : ' L’accesso non è stato verificato completamente: non considerarlo libero né impossibile.';
     options.push({
       id: 'split',
       label: t('Chiedi all’assistente come dividere il modello'),
       action: 'ask_ai',
       prompt: self
-        ? `${name(tr.partIds)} ha supporti intrappolati in una zona chiusa al suo interno (circa ${area} mm²). Dividilo in parti da stampare separate e da montare (perni o incastri), così ogni pezzo si stampa con le zone interne accessibili e senza supporti da togliere.`
-        : `${name(tr.partIds)} ha supporti intrappolati dentro ${name(tr.enclosedBy)} (circa ${area} mm²${pairs ? ', con parti mobili che li uniscono' : ''}). Dividi il modello in parti da stampare separate e da montare (perni a scatto, incastri o un guscio in due metà), così nessun supporto resta chiuso dentro.`,
+        ? `${name(tr.partIds)} ha supporti potenzialmente difficili da rimuovere in una zona interna alla parte stessa (circa ${area} mm²).${accessNote} Prima verifica se una pinza a becco può entrare, aprirsi, afferrare il supporto e sfilarlo; se non è possibile, dividilo in parti da stampare separate e da montare (perni o incastri), così ogni pezzo si stampa con le zone interne accessibili e senza supporti da togliere.`
+        : `${name(tr.partIds)} ha supporti potenzialmente difficili da rimuovere dentro ${name(tr.enclosedBy)} (circa ${area} mm²${pairs ? ', con parti mobili che li uniscono' : ''}).${accessNote} Prima verifica l’accesso con una pinza a becco, compresi inserimento, apertura dei becchi, presa e traiettoria di estrazione; se non è praticabile, dividi il modello in parti da stampare separate e da montare (perni a scatto, incastri o un guscio in due metà), così nessun supporto resta chiuso dentro.`,
     });
     options.push({ id: 'keep', label: t('No, lascia così') });
     questions.push({
@@ -52,9 +54,7 @@ export function trappedAdvice(d: Design, trapped: TrappedSupport[] | undefined, 
       key,
       source: 'analysis',
       text,
-      detail: self
-        ? t('Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.', { area })
-        : t('Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.', { area }),
+      detail: text,
       options,
     });
   }
