@@ -4,7 +4,8 @@ import { parseGcodeSupportPaths } from '../core/geometry/gcode';
 import { parseEmbeddedSlicerStatistics, parseSlicerStatistics, type EmbeddedSlicerStatistics, type SlicerStatisticsResult } from '../core/geometry/slicer-statistics';
 import type { SupportArtifact } from '../core/geometry/support-artifact';
 import { transformSupportArtifactToModel } from '../core/kinematics/support-removal';
-import type { NeedleNoseTool, Vec3 } from '../core/kinematics/tool-access';
+import type { NeedleNoseTool } from '../core/kinematics/tool-access';
+import type { Vec3 } from '../core/types';
 import { supportRemovalInWorker } from '../core/geometry/engine';
 import { t } from '../i18n';
 
