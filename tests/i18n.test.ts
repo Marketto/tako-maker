@@ -114,6 +114,10 @@ describe('traduzioni', () => {
         "Verifica di rimozione non riuscita.",
         "Verifica geometrica in corso…",
         "Tocca la superficie del supporto nella vista 3D per impostare il punto di presa; puoi ancora correggere le coordinate qui sotto.",
+        "Connettore MCP",
+        "Parli con Claude o con un assistente compatibile MCP; per ChatGPT servono un piano e permessi che consentano le modifiche. L’app riceve le modifiche e mostra anteprima e domande.",
+        "In un progetto premi «Collega alla chat»: l’app ti mostra l’indirizzo da aggiungere nell’assistente compatibile (una volta sola) e il codice da scrivere in chat.",
+        "Indirizzo MCP da aggiungere nell’assistente: {url}",
       ];
       const missing = Object.keys(source).filter((k) => !dict[k]?.trim() && !englishFallbackKeys.includes(k));
       for (const k of englishFallbackKeys) expect(source[k]).toBeTruthy();
