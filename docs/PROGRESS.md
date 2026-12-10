@@ -399,3 +399,10 @@ Il workflow `48311576660` sul commit `47a0de364cdfdf1e7566c70be5fb3f3706d6b1f6` 
 - Test sintetici per i formati di metadati riconosciuti, metadati assenti, exporter sconosciuto e archivio non valido.
 - CI workflow `48502971808` sul commit `2c532ed` **verde**: test, build connettore, build principale e fallback 404 superati. Il deploy resta saltato perché la PR è draft.
 - Questi test verificano il parsing dei metadati, non costituiscono fixture reali post-slicing né certificano l'estrazione delle mesh supporto dai singoli slicer.
+
+
+### Test d'integrazione provenienza 3MF (10/12)
+
+- Aggiunti test del percorso `import3mfArtifactsFromBuffer()`: il pacchetto viene ispezionato per unità, dichiarazione del ruolo e metadati di provenienza; viene verificata l'associazione di slicer/versione agli artefatti e la precedenza della provenienza esplicita dell'adapter.
+- Nei test Node il parser `ThreeMFLoader` è sostituito da una scena mesh controllata: il loader Three.js richiede `DOMParser`, disponibile nel browser ma non nell'ambiente Vitest Node. Questi test quindi verificano il bridge e i metadati, non il parsing completo del modello da parte di Three.js.
+- CI workflow `48506146553` sul commit `e9a9d81` **verde**: 423/423 test in 46 file, build connettore MCP, build principale e fallback 404 superati. Deploy saltato perché la PR resta draft.
