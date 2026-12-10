@@ -8,6 +8,7 @@ import type { NeedleNoseTool } from '../core/kinematics/tool-access';
 import type { Vec3 } from '../core/types';
 import { supportRemovalInWorker } from '../core/geometry/engine';
 import { t } from '../i18n';
+import { SupportArtifactViewer } from './SupportArtifactViewer';
 
 const GCODE_WARNING_LABELS: Record<string, () => string> = {
   'no-feature-tags': () => t('Il G-code non contiene marcatori di tipo o funzione.'),
@@ -255,13 +256,25 @@ export function SupportImportDiagnostics({ tool }: { tool: NeedleNoseTool }) {
             <p className="small muted">{t('Il controllo richiede dati misurati: punto e diametro locali sul supporto, direzione di accesso e distanza di estrazione. Non simula forza, attrito o distacco iniziale.')}</p>
             <label className="small">
               {t('Supporto da verificare')}
-              <select value={supportId} onChange={(event) => setSupportId(event.currentTarget.value)}>
+              <select value={supportId} onChange={(event) => { setSupportId(event.currentTarget.value); setRemovalResult(null); setRemovalError(null); }}>
                 <option value="">{t('Scegli un supporto')}</option>
                 {result.artifacts.filter((artifact) => artifact.role === 'support').map((artifact) => (
                   <option key={artifact.id} value={artifact.id}>{artifact.id}</option>
                 ))}
               </select>
             </label>
+            <p className="small muted">{t('Tocca la superficie del supporto nella vista 3D per impostare il punto di presa; puoi ancora correggere le coordinate qui sotto.')}</p>
+            <SupportArtifactViewer
+              artifacts={result.artifacts}
+              supportId={supportId}
+              onPick={(point) => {
+                setGripX(point[0].toFixed(3));
+                setGripY(point[1].toFixed(3));
+                setGripZ(point[2].toFixed(3));
+                setRemovalResult(null);
+                setRemovalError(null);
+              }}
+            />
             <div className="support-import-artifact">
               <label className="small">{t('Punto di presa locale X (mm)')}<input type="number" step="any" value={gripX} onChange={(event) => setGripX(event.currentTarget.value)} /></label>
               <label className="small">{t('Punto di presa locale Y (mm)')}<input type="number" step="any" value={gripY} onChange={(event) => setGripY(event.currentTarget.value)} /></label>
