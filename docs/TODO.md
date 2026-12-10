@@ -76,7 +76,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 - [x] Import 3MF non distruttivo (`collect3mfArtifacts` / `import3mfArtifacts`): conserva mesh separate e matrici mondo; i ruoli non espliciti restano `unknown` e sono assegnabili manualmente.
 - [x] Non riutilizzare `importModelFile()` per i supporti: il percorso dedicato preserva identità e trasformazioni.
 - [x] Integrare gli artefatti classificati nel pannello e nel Web Worker; se mancano geometria identificabile, dati di presa o budget sufficiente, restituire `not-verified`.
-- [ ] Migliorare l'inserimento manuale delle coordinate grip con selezione diretta sulla mesh.
+- [x] Selezionare direttamente sulla mesh 3D il punto grip del supporto attivo; il viewer converte il punto in coordinate locali e compila i campi X/Y/Z. Diametro e direzioni restano misure/immissioni esplicite.
 - [x] Pre-screen `checkMeshSupportExtraction` e bridge `checkSupportArtifactExtraction`: traslazione rigida di una mesh già staccata contro mesh ostacolo; se la geometria ostacolo manca o è vuota, restituisce `not-verified`.
 - [x] `checkSupportArtifactRemovalCandidate`: accesso pinza, punto/diametro grip misurati, asse longitudinale per orientare il roll e pre-screen di traslazione; trasformazioni non uniformi/shear restano `not-verified`.
 - [ ] Simulare chiusura/contatto dei becchi, forza/attrito, rottura iniziale, rotazione/manovra del supporto e traiettoria combinata di utensile e supporto. `candidate` non equivale a supporto estraibile.
@@ -94,3 +94,4 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 
 - **CI del pre-screen UI/worker (10/12):** run `48463970239` sul commit `e1a4a50` **verde**: 413/413 test in 45 file, build MCP, build principale e fallback 404 superati. Deploy saltato perché la PR è draft. I due errori intermedi (fallback inglese mancante e tipo `Vec3` readonly) sono stati corretti.
+- **Selezione grip su mesh 3D (10/12):** run `48469403732` sul commit `a98142f` **verde**: test, build MCP, build principale e fallback 404 superati. Il viewer Three.js restituisce il punto selezionato nel frame locale dell'artefatto.
