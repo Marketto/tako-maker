@@ -95,3 +95,6 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 - **CI del pre-screen UI/worker (10/12):** run `48463970239` sul commit `e1a4a50` **verde**: 413/413 test in 45 file, build MCP, build principale e fallback 404 superati. Deploy saltato perché la PR è draft. I due errori intermedi (fallback inglese mancante e tipo `Vec3` readonly) sono stati corretti.
 - **Selezione grip su mesh 3D (10/12):** run `48469676780` sul commit `147e910` **verde**: test, build MCP, build principale e fallback 404 superati. Il viewer Three.js restituisce il punto selezionato nel frame locale dell'artefatto e mostra una legenda dei ruoli.
+
+
+- **Provenienza 3MF (10/12):** [x] rilevamento slicer/versione dai metadati espliciti e associazione agli artefatti; test sintetici e CI `48502971808` verdi. [ ] Verifica con progetti reali esportati dalle versioni indicate; non equivale ancora a compatibilità post-slicing end-to-end.
