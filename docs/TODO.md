@@ -98,3 +98,6 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 
 - **Provenienza 3MF (10/12):** [x] rilevamento slicer/versione dai metadati espliciti e associazione agli artefatti; test sintetici e CI `48502971808` verdi. [ ] Verifica con progetti reali esportati dalle versioni indicate; non equivale ancora a compatibilità post-slicing end-to-end.
+
+
+- **Test d'integrazione provenienza 3MF (10/12):** [x] verificata l'associazione dei metadati al contratto degli artefatti e la precedenza della provenienza esplicita dell'adapter tramite test del percorso di importazione con `ThreeMFLoader` mockato. CI `48506146553`: 423/423 test in 46 file, build MCP, build principale e fallback 404 superati. Il parsing Three.js di un file reale resta da verificare in browser con fixture reali.
