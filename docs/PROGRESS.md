@@ -32,8 +32,8 @@ Modifiche già committate:
 - i18n: nuove frasi registrate in `source.json`, con fallback inglese dichiarato nei test.
 
 CI:
-- run #457 sul commit `6eb1b3b`: suite test, build connettore e build PWA completate con successo;
-- run sul commit documentale `eace191`: da verificare prima di considerare conclusa la PR.
+- run #466 sul commit `811c1bb`: **423 test superati in 46 file**, build del connettore e build PWA completate con successo; deploy saltato correttamente perché la PR è draft;
+- anche il run documentale #? sul commit `fb34d1b` è terminato con successo;
 - Non è stato eseguito alcun test fisico; le conclusioni restano geometriche.
 
 ## Stato PR #76
