@@ -10,6 +10,19 @@ Istruzioni per sviluppare questo progetto con Claude Code.
 
 Esegui sempre `npm test && npm run build` prima di proporre un commit.
 
+## Router
+
+| Se la richiesta parla di… | Dove | Agente | Come si verifica |
+|---|---|---|---|
+| geometria, analisi, nuove funzioni di calcolo | `src/core/` (puro, testabile in Node) | — | `npm test` |
+| DSL: nodi e operazioni | `core/types.ts`, `core/design/ops.ts`, `core/geometry/evaluate.ts`, `agent/prompts/dsl.md`, `docs/DESIGN-DSL.md` | — | `npm test` |
+| agente, skill dell'AI, provider, prezzi | `src/agent/` (`config.ts`, `providers/`, `skills/`) | — | `npm test` (API simulata) |
+| interfaccia, accessibilità, Takotta | `src/ui/` (frasi in `ui/mascot/phrases.ts`, disegno da `tools/mascot/takotta.py`) | `Explore` per trovare | `npm test && npm run build`, layout a 390 px |
+| testi e lingue | `src/i18n/` | — | `npm run i18n:extract && npm run i18n:check-locales` |
+| materiali, tolleranze, regole di stampa | `src/data/guidelines.ts`, `src/data/catalog.ts` | — | `npm run catalogo:doc`, `npm test` |
+
+Cerca con `grep -n` e leggi solo le righe utili (file grandi come `src/styles.css` a pezzi).
+
 ## Regole del progetto
 
 - **Lingua**: UI, prompt, documentazione e messaggi in italiano semplice; identificatori del codice in inglese.
