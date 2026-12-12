@@ -815,5 +815,6 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "约 {area} mm² 的悬垂。建议把模型拆成分开打印再组装的部件：每个部件打印时内部区域都够得着。",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "约 {area} mm² 的悬垂。建议把部件分开打印再组装：每个部件打印时内部区域都够得着。",
  "i perni diventano a scatto, da montare a mano": "销钉改为卡扣式，手动组装",
- "Sì, stampa le parti separate e montale": "是的，分开打印部件再组装"
+ "Sì, stampa le parti separate e montale": "是的，分开打印部件再组装",
+ "Elimina": "删除"
 }

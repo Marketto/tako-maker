@@ -815,5 +815,6 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Apie {area} mm² iškyšų. Geriau padalyti modelį į atskiras dalis, kurias atspausdinsi atskirai ir surinksi: kiekviena dalis spausdinama su pasiekiamomis vidinėmis zonomis.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Apie {area} mm² iškyšų. Geriau atspausdinti dalis atskirai ir jas surinkti: kiekviena dalis spausdinama su pasiekiamomis vidinėmis zonomis.",
  "i perni diventano a scatto, da montare a mano": "kaiščiai tampa užsifiksuojantys, surenkami rankomis",
- "Sì, stampa le parti separate e montale": "Taip, atspausdink dalis atskirai ir surink jas"
+ "Sì, stampa le parti separate e montale": "Taip, atspausdink dalis atskirai ir surink jas",
+ "Elimina": "Ištrinti"
 }

@@ -7,6 +7,7 @@ import { Workspace } from './ui/Workspace';
 import { SettingsDialog } from './ui/Settings';
 import { FilamentsDialog } from './ui/FilamentsEditor';
 import { ConnectRoute } from './ui/ConnectRoute';
+import { SeaConfirm } from './ui/sea/SeaConfirm';
 import { SeaTransitionLayer } from './ui/sea/SeaTransitionLayer';
 import { seaGo } from './ui/sea/transition';
 
@@ -29,6 +30,7 @@ export function LocaleRoot() {
     <>
       <App key={code} />
       <SeaTransitionLayer />
+      <SeaConfirm />
     </>
   );
 }

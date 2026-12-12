@@ -815,5 +815,6 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Περίπου {area} mm² προεξοχών. Καλύτερα να χωρίσεις το μοντέλο σε χωριστά κομμάτια για εκτύπωση και συναρμολόγηση: κάθε κομμάτι τυπώνεται με προσβάσιμες εσωτερικές ζώνες.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Περίπου {area} mm² προεξοχών. Καλύτερα να τυπώσεις τα κομμάτια χωριστά και να τα συναρμολογήσεις: κάθε κομμάτι τυπώνεται με προσβάσιμες εσωτερικές ζώνες.",
  "i perni diventano a scatto, da montare a mano": "οι πείροι γίνονται κουμπωτοί και συναρμολογούνται με το χέρι",
- "Sì, stampa le parti separate e montale": "Ναι, τύπωσε τα κομμάτια χωριστά και συναρμολόγησέ τα"
+ "Sì, stampa le parti separate e montale": "Ναι, τύπωσε τα κομμάτια χωριστά και συναρμολόγησέ τα",
+ "Elimina": "Διαγραφή"
 }

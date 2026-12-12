@@ -815,5 +815,6 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "오버행이 약 {area} mm² 있어요. 모델을 따로 출력해서 조립할 부품으로 나누는 게 좋아요. 각 부품은 안쪽에 손이 닿는 상태로 출력돼요.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "오버행이 약 {area} mm² 있어요. 부품을 따로 출력해서 조립하는 게 좋아요. 각 부품은 안쪽에 손이 닿는 상태로 출력돼요.",
  "i perni diventano a scatto, da montare a mano": "핀은 끼워 맞추는 방식이 되고, 손으로 조립해요",
- "Sì, stampa le parti separate e montale": "네, 부품을 따로 출력해서 조립해요"
+ "Sì, stampa le parti separate e montale": "네, 부품을 따로 출력해서 조립해요",
+ "Elimina": "삭제"
 }

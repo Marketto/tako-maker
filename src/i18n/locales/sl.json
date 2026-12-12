@@ -815,5 +815,6 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Približno {area} mm² previsov. Bolje je razdeliti model na ločene dele za tisk in sestavljanje: vsak kos se natisne z dostopnimi notranjimi območji.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Približno {area} mm² previsov. Bolje je natisniti dele ločeno in jih sestaviti: vsak kos se natisne z dostopnimi notranjimi območji.",
  "i perni diventano a scatto, da montare a mano": "zatiči postanejo zaskočni, sestaviš jih ročno",
- "Sì, stampa le parti separate e montale": "Da, natisni dele ločeno in jih sestavi"
+ "Sì, stampa le parti separate e montale": "Da, natisni dele ločeno in jih sestavi",
+ "Elimina": "Izbriši"
 }

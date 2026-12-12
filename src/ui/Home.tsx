@@ -10,6 +10,7 @@ import { CloudHomeNotice } from './CloudBackup';
 import { cloud, CLOUD_NAME, useCloud } from '../app/cloud';
 import { SeaBackdrop, SeaButton, SeaChoice, SeaDelete, SeaIconButton, SeaNotice, SeaSlab } from './sea/controls';
 import { Icon } from './Icon';
+import { askConfirm } from './confirm';
 
 export function Home({ onOpen, onSettings, onFilaments }: { onOpen: (id: string) => void; onSettings: () => void; onFilaments: () => void }) {
   const { setup, keys } = useStore();
@@ -91,7 +92,7 @@ export function Home({ onOpen, onSettings, onFilaments }: { onOpen: (id: string)
                   aria-label={t('Elimina {name}', { name: p.name })}
                   onClick={async () => {
                     const ask = c.kind ? t('Eliminare "{name}"? Verrà tolto anche da {provider}.', { name: p.name, provider: CLOUD_NAME[c.kind] }) : t('Eliminare "{name}"?', { name: p.name });
-                    if (!confirm(ask)) return;
+                    if (!(await askConfirm({ title: ask, yes: t('Elimina'), danger: true }))) return;
                     await deleteProject(p);
                     setProjects(await listProjects());
                   }}

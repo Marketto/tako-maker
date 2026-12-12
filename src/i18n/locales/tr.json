@@ -815,5 +815,6 @@
  "Circa {area} mm² di sporgenze. Conviene dividere il modello in parti da stampare separate e montare: ogni pezzo si stampa con le zone interne raggiungibili.": "Yaklaşık {area} mm² çıkıntı var. Modeli ayrı basılıp monte edilecek parçalara bölmek daha iyi: her parça iç bölgelerine erişilebilir şekilde basılır.",
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Yaklaşık {area} mm² çıkıntı var. Parçaları ayrı basıp monte etmek daha iyi: her parça iç bölgelerine erişilebilir şekilde basılır.",
  "i perni diventano a scatto, da montare a mano": "pimler geçmeli olur, elle takılır",
- "Sì, stampa le parti separate e montale": "Evet, parçaları ayrı bas ve monte et"
+ "Sì, stampa le parti separate e montale": "Evet, parçaları ayrı bas ve monte et",
+ "Elimina": "Sil"
 }

@@ -4,6 +4,7 @@ import { downloadBlob } from '../app/download';
 import { locale, t } from '../i18n';
 import { SeaButton, SeaNotice } from './sea/controls';
 import { Icon } from './Icon';
+import { askConfirm } from './confirm';
 
 /* Backup dei progetti: cloud facoltativo (Dropbox, Google Drive) e file da scaricare. */
 
@@ -84,8 +85,8 @@ export function CloudSettings() {
             )}
             <button
               className="link small"
-              onClick={() => {
-                if (confirm(t('Scollegare {provider}? I file già salvati restano lì.', { provider: CLOUD_NAME[c.kind!] }))) cloud.disconnect();
+              onClick={async () => {
+                if (await askConfirm({ title: t('Scollegare {provider}? I file già salvati restano lì.', { provider: CLOUD_NAME[c.kind!] }), yes: t('Scollega') })) cloud.disconnect();
               }}
             >
               {t('Scollega')}
