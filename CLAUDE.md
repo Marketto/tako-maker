@@ -38,6 +38,7 @@ Cerca con `grep -n` e leggi solo le righe utili (file grandi come `src/styles.cs
 - **Licenze**: non aggiungere al repository modelli 3D di terzi. Il modello d’esempio è originale.
 - **Takotta**: non modificare a mano `src/ui/mascot/sprites.ts` né le icone; cambia `tools/mascot/takotta.py` e rigenera con `python3 tools/mascot/takotta.py` (poi riconverti le PNG delle icone). Frasi nuove in `ui/mascot/phrases.ts`, brevi e gentili.
 - **Accessibilità e mobile**: bersagli tattili ≥ 40 px, etichette `aria-label` sui pulsanti a icona, layout verificato a 390 px di larghezza.
+- **Pulizia**: file temporanei, report, schermate e copie di prova li cancella a fine attività chi li ha creati (agente, skill, strumento, test), quando non servono più; restano solo gli archivi voluti (es. `docs/proposte/`).
 
 ## Lavoro in sospeso
 
