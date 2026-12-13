@@ -133,7 +133,7 @@ export type ShapeNode =
   | (NodeBase & { op: 'mesh'; ref: string })
   /** Tubo morbido che passa per i punti (arti, tentacoli, code, manici): inviluppi di sfere consecutive. `r` uno per tutti o uno per punto (rastremato). */
   | (NodeBase & { op: 'tube'; points: Vec3[]; r: number | number[] })
-  | (NodeBase & { op: 'union' | 'difference' | 'intersection' | 'hull'; children: ShapeNode[] });
+  | (NodeBase & { op: 'union' | 'difference' | 'intersection' | 'hull'; children: ShapeNode[]; /** Solo `union`: raccordo morbido (mm) dove le forme si incontrano. */ blend?: number });
 
 /** Pulsante stampato già montato nel suo guscio: la meccanica la genera l'app. */
 export interface ButtonSpec {
@@ -193,6 +193,10 @@ export interface Joint {
   print?: RotaryPrint | 'loose';
   /** Solo `hinge`: lunghezza e quota dell'origine lungo l'asse si adattano allo spessore delle due parti (snodi dei corpi flexi). */
   fit?: boolean;
+  /** Solo `rotary`: giuntura a sfera di questo raggio (mm) attorno all'origine. A e B si disegnano come un volume
+      unico che si compenetra; l'app ritaglia la sfera da A e la dà a B, così la sagoma resta continua e si vede
+      solo una linea sottile (snodi di giocattoli e figure). */
+  ball?: number;
   /** Movimento previsto di B: [min, max] in gradi (cerniere e perni) o mm (cursori), 0 = posizione disegnata.
       Se manca, l'app trova da sola fin dove si muove senza urti. */
   range?: [number, number];

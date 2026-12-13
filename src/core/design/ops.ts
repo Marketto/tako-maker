@@ -59,6 +59,9 @@ export function validateShape(node: ShapeNode, depth = 0): number {
   if (!SHAPE_OPS.has(node.op)) throw new DesignError(`Operazione forma sconosciuta: ${String((node as { op: unknown }).op)}`);
   if (node.at !== undefined && !isVec3(node.at)) throw new DesignError('"at" deve essere [x,y,z]');
   if (node.rot !== undefined && !isVec3(node.rot)) throw new DesignError('"rot" deve essere [x,y,z]');
+  const blend = (node as { blend?: unknown }).blend;
+  if (blend !== undefined && (node.op !== 'union' || !(typeof blend === 'number' && blend >= 0.5 && blend <= 20)))
+    throw new DesignError('"blend" (raccordo morbido, 0,5–20 mm) vale solo per "union"');
   if (node.scale !== undefined) {
     const s = typeof node.scale === 'number' ? [node.scale] : isVec3(node.scale) ? node.scale : null;
     if (!s || s.some((k) => !(k >= 0.05 && k <= 20))) throw new DesignError('"scale" deve essere un numero o [x,y,z] tra 0,05 e 20');
@@ -122,6 +125,8 @@ export function validateDesign(d: Design, filamentIds?: Set<string>): void {
       if (!Array.isArray(r) || r.length !== 2 || !r.every((v) => typeof v === 'number' && Math.abs(v) <= lim) || !(r[0] <= 0 && r[1] >= 0 && r[1] > r[0]))
         throw new DesignError(`Il giunto "${j.id}": "range" è [min, max] con min ≤ 0 ≤ max (${j.type === 'slider' ? 'mm' : 'gradi'}; 0 = posizione disegnata)`);
     }
+    if (j.ball !== undefined && (j.type !== 'rotary' || !(typeof j.ball === 'number' && j.ball >= 3 && j.ball <= 80)))
+      throw new DesignError(`Il giunto "${j.id}": "ball" (raggio della giuntura a sfera, 3–80 mm) vale solo per i perni rotanti (rotary)`);
     if (j.fit !== undefined && (j.type !== 'hinge' || typeof j.fit !== 'boolean')) throw new DesignError(`Il giunto "${j.id}": "fit" vale solo per le cerniere (hinge)`);
     if (j.print !== undefined && (j.type !== 'rotary' || !['in-place', 'snap'].includes(j.print))) throw new DesignError(`Il giunto "${j.id}": "print" vale solo per i giunti rotary ("in-place" o "snap")`);
   }
