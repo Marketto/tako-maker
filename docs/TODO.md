@@ -6,6 +6,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
+- **Correzioni con un tocco (13/12):** con un coperchio che urta nel movimento previsto, un perno corto che si sfila, un occhio in PETG su un corpo in PLA e un modello con più colori di quelli della stampante, controllare che arrivino le domande con la correzione, che toccandola il problema sparisca dopo il ricalcolo e che «Lascia così» non la riproponga. Controllare a 390 px che le etichette lunghe delle opzioni (es. «“Occhio” in PLA Giallo», l'elenco dei colori uniti) si leggano.
 - **Misure dell'oggetto finito (08/12):** in alto a destra sull'anteprima c'è la pastiglia «L × P × A mm». Toccandola compaiono sul modello 3D la scatola tratteggiata e le tre quote. Controllare a 390 px che non copra i pulsanti «Muovi» e «3D», che sul telefono ora sono sotto.
 - **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato e limiti dettagliati in [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12).
   - [x] Verifica dell'accesso rettilineo con due becchi, collo, collisioni mesh e roll alternativi; avvisi distinti tra ostacolo del profilo provato e accesso non verificato.

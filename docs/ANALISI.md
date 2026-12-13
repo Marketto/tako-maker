@@ -32,6 +32,21 @@ Punteggio = ore + grammi di scarto / 20 + penalità (montaggio, attenzione richi
 | Modello instabile appoggiato (`rests` non scelto) | “Il modello deve stare in piedi da solo, appoggiato su un piano?”: sì chiede all'assistente di renderlo stabile | `set_meta.rests` |
 | Oggetto per bambini con spigoli vivi, se l'utente non arrotonda già tutto | “Arrotondo gli spigoli esterni (2 mm)?” | `radius` su box e cilindri non sottrattivi |
 
+## Correzioni con un tocco (`analysis/fixes.ts`)
+
+Quando un problema ha una soluzione certa, l'avviso arriva con una domanda e le operazioni già pronte (zero token).
+Ogni domanda ha «Lascia così»; dove la soluzione non è certa c'è «Chiedi all'assistente» con una richiesta precisa.
+
+| Problema | Correzione | Chiave |
+|---|---|---|
+| Urto dentro il movimento previsto (`range`), un giunto da solo | «Limita il movimento da … a …»: `update_joint.range` = parte libera trovata dal controllo (non se il controllo è parziale) | `fix-range:giunto:previsto:libero` |
+| Perno già montato che si sfila lungo l'asse | «Sì, perno a scatto»: `print: "snap"` e, se serve, `set_plan.strategy: separate` (solo se le parti separate sono possibili) | `fix-loose:giunto:direzione:tipo:modo` |
+| Altre parti che si sfilano (cursori, cerniere) o bloccate | solo richiesta all'assistente: battuta, nocche chiuse, spazio per il movimento | `fix-loose:…`, `fix-blocked:…` |
+| Materiali che non si attaccano (PLA/PETG…) a contatto | una delle due parti prende il materiale della vicina, nel colore più simile tra i filamenti dell'utente (solo se va bene anche con le altre parti che tocca); oppure parti separate, se possibili e non unite da un giunto stampato montato | `bond:coppia:colori` |
+| Più colori di quelli che la stampante stampa insieme | «Unisci i colori simili» (solo colori dello stesso materiale, i più vicini per primi, finché bastano); parti separate o cambio a quota se possibili e non già proposti dalla domanda sulla strategia | `colors:strategia:max:colori` |
+
+Non automatizzati: urti che compaiono solo combinando più giunti, elementi sottili, scatti deboli (servono forme nuove).
+
 ## Avvisi
 
 - parti piccole (prova del cilindro “small parts”, Ø 31,7 mm) staccabili, per bambini sotto i 3 anni;
