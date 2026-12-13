@@ -950,3 +950,19 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .support-legend-obstacle { background: #477fba; }
 .support-legend-interface { background: #8c73ad; }
 .support-legend-unknown { background: #8b969c; }
+
+/* Modelli pronti: elenco nella Home e modulo delle misure in chat */
+.template-intro { margin: -0.6rem 0 0; }
+.template-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; }
+.template-list .sea-choice { width: 100%; min-height: 56px; padding: 0.55rem 1rem 0.9rem; text-align: start; }
+.template-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem 0.8rem; }
+.template-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.template-field.wide { grid-column: 1 / -1; }
+.template-field .segmented { margin: 0; }
+.template-label { font-weight: 600; font-size: 0.9rem; }
+.template-input { display: flex; align-items: center; gap: 0.4rem; }
+.template-input input { flex: 1; min-width: 0; min-height: 44px; }
+.template-unit { flex: none; min-width: 1.6em; color: var(--sea-muted, var(--muted)); }
+.template-bad { color: var(--danger); font-weight: 600; }
+.sea .template-bad { color: #ff9db4; }
+.template-card .row .btn { flex: 1 1 auto; }

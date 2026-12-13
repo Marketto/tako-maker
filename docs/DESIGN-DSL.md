@@ -20,6 +20,9 @@ Il modello è un documento JSON (`Design` in `src/core/types.ts`). La specifica 
 }
 ```
 
+I **modelli pronti** (`src/core/templates/`) sono Design generati dal codice con poche misure e validati con le stesse
+regole delle operazioni: vedi [MODELLI-PRONTI.md](MODELLI-PRONTI.md).
+
 ## Convenzioni
 
 - Millimetri, Z verso l’alto, piatto di stampa a z = 0.

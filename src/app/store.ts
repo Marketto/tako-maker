@@ -5,6 +5,7 @@ import type { RawMesh } from '../core/geometry/evaluate';
 import { DEFAULT_SETTINGS } from '../agent/config';
 import type { KeyEntry } from '../agent/providers/types';
 import type { ChatTurn } from '../agent/runner';
+import type { TemplateValues } from '../core/templates';
 import type { SearchResult } from '../agent/tools';
 import type { TokenTally } from '../agent/budget';
 
@@ -115,6 +116,8 @@ export interface ChatItem extends ChatTurn {
   tokens?: { input: number; output: number; estimated?: boolean };
   results?: SearchResult[];
   skill?: string;
+  /** Modulo di un modello pronto (core/templates): `text` richiesta originale, `values` misure usate, `done` modello creato. */
+  template?: { id: string; text?: string; values?: TemplateValues; done?: boolean };
 }
 
 export interface Project {
