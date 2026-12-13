@@ -575,7 +575,10 @@ export function rotaryGeometry(ctx: Ctx, j: Joint, A: Manifold, B: Manifold, mod
   const aMid = aSpan ? (aSpan[0] + aSpan[1]) / 2 : o;
   const dir = (hub[0] + hub[1]) / 2 >= aMid ? 1 : -1;
   const loc = (v: number) => (v - o) * dir;
-  const [hn, hf] = [loc(hub[0]), loc(hub[1])].sort((a, b) => a - b);
+  const [hn, hfOuter] = [loc(hub[0]), loc(hub[1])].sort((a, b) => a - b);
+  // Giuntura a sfera: il perno finisce dentro B (dentino o testa in una camera chiusa), così da fuori non si vede.
+  const hiddenRoom = (snap ? ROTARY_SNAP.axialPlayMm + 4 : 1) + ROTARY_SNAP.hiddenSkinMm;
+  const hf = j.ball && hfOuter - hiddenRoom - hn >= ROTARY_SNAP.minHiddenHubMm ? hfOuter - hiddenRoom : hfOuter;
   const aNear = aSpan ? Math.min(loc(aSpan[0]), loc(aSpan[1])) : hn - 6;
   const start = hn - Math.min(6, Math.max(1, hn - aNear));
   const cyl = (z0: number, z1: number, r1: number, r2 = r1) => ctx.keep(ctx.keep(Manifold.cylinder(z1 - z0, r1, r2, SEG)).translate([0, 0, z0]));

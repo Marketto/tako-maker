@@ -30,7 +30,9 @@ export const ARCH_SAG_MM = 0.25;
 
 /** Perno rotante da montare a scatto (parti stampate separate): dentino che supera il foro,
     gioco lungo l'asse perché giri libero, raggio minimo del perno spaccato. */
-export const ROTARY_SNAP = { lipMm: 0.7, axialPlayMm: 0.3, minPinR: 3 };
+/** `hiddenSkinMm`/`minHiddenHubMm`: con la giuntura a sfera il dentino scatta in una camera chiusa dentro il pezzo mobile,
+    sotto questa pelle, se resta almeno questo tratto di mozzo. */
+export const ROTARY_SNAP = { lipMm: 0.7, axialPlayMm: 0.3, minPinR: 3, hiddenSkinMm: 1.6, minHiddenHubMm: 5 };
 /** Un perno rotante si stampa in due pezzi a scatto se già montato richiede almeno questi grammi di supporti in più. */
 export const ROTARY_SNAP_EXTRA_SUPPORT_G = 1;
 /** Giocattoli snodati (giocattolo, per bambini o con giunture a sfera; almeno 2 perni rotanti, modello grande almeno così): pezzi separati a scatto di default.
