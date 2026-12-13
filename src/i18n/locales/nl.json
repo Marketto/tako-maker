@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometrische controle bezig…",
  "versione {version}": "versie {version}",
  "Versione del rapporto statistiche non supportata.": "Versie van het statistiekrapport niet ondersteund.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Supportvolume: {volume} mm³ · gewicht: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Supportvolume: {volume} mm³ · gewicht: {weight} g",
+ "Fatto dall’app, senza AI": "Gedaan door de app, zonder AI",
+ "Fatto: «{part}» ora è {color}.": "Klaar: „{part}” is nu {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Klaar: „{part}” heet nu „{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Klaar: ik heb de laatste wijziging ongedaan gemaakt.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Klaar: ik heb „{part}” {deg}° gedraaid.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Klaar: ik heb „{part}” {mm} mm verplaatst.",
+ "Fatto: ho tolto «{part}».": "Klaar: ik heb „{part}” verwijderd.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Klaar: het model is nu {pct}% van de vorige grootte.",
+ "Fatto: il modello ora si chiama «{name}».": "Klaar: het model heet nu „{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Klaar: het hele model is nu {color}.",
+ "Non c’è niente da annullare.": "Er is niets om ongedaan te maken.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "De kleur „{color}” zit niet bij je filamenten. Voeg hem toe in de instellingen, of tik op de naam van het onderdeel op het model en kies uit je eigen kleuren."
 }

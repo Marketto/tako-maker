@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "기하학적 검사 중…",
  "versione {version}": "버전 {version}",
  "Versione del rapporto statistiche non supportata.": "통계 보고서 버전을 지원하지 않아요.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "서포트 부피: {volume} mm³ · 무게: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "서포트 부피: {volume} mm³ · 무게: {weight} g",
+ "Fatto dall’app, senza AI": "앱이 처리함, AI 없이",
+ "Fatto: «{part}» ora è {color}.": "완료: “{part}”이(가) 이제 {color}예요.",
+ "Fatto: «{part}» ora si chiama «{name}».": "완료: “{part}”의 이름이 이제 “{name}”이에요.",
+ "Fatto: ho annullato l’ultima modifica.": "완료: 마지막 변경을 취소했어요.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "완료: “{part}”을(를) {deg}° 회전했어요.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "완료: “{part}”을(를) {mm} mm 옮겼어요.",
+ "Fatto: ho tolto «{part}».": "완료: “{part}”을(를) 없앴어요.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "완료: 모델이 이제 이전 크기의 {pct}%예요.",
+ "Fatto: il modello ora si chiama «{name}».": "완료: 모델 이름이 이제 “{name}”이에요.",
+ "Fatto: tutto il modello ora è {color}.": "완료: 모델 전체가 이제 {color}예요.",
+ "Non c’è niente da annullare.": "취소할 것이 없어요.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "가지고 있는 필라멘트 중에 “{color}” 색이 없어요. 설정에서 추가하거나, 모델에서 부품 이름을 눌러 가진 색 중에서 골라 주세요."
 }

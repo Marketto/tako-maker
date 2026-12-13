@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Trwa kontrola geometryczna…",
  "versione {version}": "wersja {version}",
  "Versione del rapporto statistiche non supportata.": "Nieobsługiwana wersja raportu statystyk.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Objętość podpór: {volume} mm³ · waga: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Objętość podpór: {volume} mm³ · waga: {weight} g",
+ "Fatto dall’app, senza AI": "Zrobione przez aplikację, bez AI",
+ "Fatto: «{part}» ora è {color}.": "Gotowe: „{part}” jest teraz {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Gotowe: „{part}” nazywa się teraz „{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Gotowe: cofnąłem ostatnią zmianę.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Gotowe: obróciłem „{part}” o {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Gotowe: przesunąłem „{part}” o {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Gotowe: usunąłem „{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Gotowe: model ma teraz {pct}% poprzedniego rozmiaru.",
+ "Fatto: il modello ora si chiama «{name}».": "Gotowe: model nazywa się teraz „{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Gotowe: cały model jest teraz {color}.",
+ "Non c’è niente da annullare.": "Nie ma czego cofnąć.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Wśród twoich filamentów nie ma koloru „{color}”. Dodaj go w ustawieniach albo dotknij nazwy części na modelu i wybierz spośród swoich kolorów."
 }

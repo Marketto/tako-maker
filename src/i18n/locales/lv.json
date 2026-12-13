@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Notiek ģeometriskā pārbaude…",
  "versione {version}": "versija {version}",
  "Versione del rapporto statistiche non supportata.": "Statistikas pārskata versija netiek atbalstīta.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Balstu tilpums: {volume} mm³ · svars: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Balstu tilpums: {volume} mm³ · svars: {weight} g",
+ "Fatto dall’app, senza AI": "Paveica lietotne, bez MI",
+ "Fatto: «{part}» ora è {color}.": "Gatavs: “{part}” tagad ir {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Gatavs: “{part}” tagad sauc “{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Gatavs: atsaucu pēdējo izmaiņu.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Gatavs: pagriezu “{part}” par {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Gatavs: pārvietoju “{part}” par {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Gatavs: noņēmu “{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Gatavs: modelis tagad ir {pct}% no iepriekšējā izmēra.",
+ "Fatto: il modello ora si chiama «{name}».": "Gatavs: modeli tagad sauc “{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Gatavs: viss modelis tagad ir {color}.",
+ "Non c’è niente da annullare.": "Nav ko atsaukt.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Tavu filamentu vidū nav krāsas “{color}”. Pievieno to iestatījumos vai pieskaries detaļas nosaukumam modelī un izvēlies no savām krāsām."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Verificare geometrică în curs…",
  "versione {version}": "versiunea {version}",
  "Versione del rapporto statistiche non supportata.": "Versiunea raportului de statistici nu este acceptată.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Volum suporturi: {volume} mm³ · greutate: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Volum suporturi: {volume} mm³ · greutate: {weight} g",
+ "Fatto dall’app, senza AI": "Făcut de aplicație, fără AI",
+ "Fatto: «{part}» ora è {color}.": "Gata: „{part}” este acum {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Gata: „{part}” se numește acum „{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Gata: am anulat ultima modificare.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Gata: am rotit „{part}” cu {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Gata: am mutat „{part}” cu {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Gata: am scos „{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Gata: modelul are acum {pct}% din mărimea de dinainte.",
+ "Fatto: il modello ora si chiama «{name}».": "Gata: modelul se numește acum „{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Gata: tot modelul este acum {color}.",
+ "Non c’è niente da annullare.": "Nu e nimic de anulat.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Printre filamentele tale nu există culoarea „{color}”. Adaug-o în setări sau atinge numele piesei pe model și alege dintre culorile pe care le ai."
 }

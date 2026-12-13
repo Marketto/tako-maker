@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Comprovació geomètrica en curs…",
  "versione {version}": "versió {version}",
  "Versione del rapporto statistiche non supportata.": "Versió de l’informe d’estadístiques no compatible.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Volum de suports: {volume} mm³ · pes: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Volum de suports: {volume} mm³ · pes: {weight} g",
+ "Fatto dall’app, senza AI": "Fet per l’app, sense IA",
+ "Fatto: «{part}» ora è {color}.": "Fet: «{part}» ara és {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Fet: «{part}» ara es diu «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Fet: he desfet l’últim canvi.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Fet: he girat «{part}» {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Fet: he mogut «{part}» {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Fet: he tret «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Fet: el model ara fa el {pct} % de la mida d’abans.",
+ "Fatto: il modello ora si chiama «{name}».": "Fet: el model ara es diu «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Fet: tot el model ara és {color}.",
+ "Non c’è niente da annullare.": "No hi ha res per desfer.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Entre els teus filaments no hi ha el color «{color}». Afegeix-lo a la configuració, o toca el nom de la peça al model i tria entre els colors que tens."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Γεωμετρικός έλεγχος σε εξέλιξη…",
  "versione {version}": "έκδοση {version}",
  "Versione del rapporto statistiche non supportata.": "Η έκδοση της αναφοράς στατιστικών δεν υποστηρίζεται.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Όγκος στηριγμάτων: {volume} mm³ · βάρος: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Όγκος στηριγμάτων: {volume} mm³ · βάρος: {weight} g",
+ "Fatto dall’app, senza AI": "Το έκανε η εφαρμογή, χωρίς ΤΝ",
+ "Fatto: «{part}» ora è {color}.": "Έγινε: το «{part}» είναι τώρα {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Έγινε: το «{part}» λέγεται τώρα «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Έγινε: αναίρεσα την τελευταία αλλαγή.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Έγινε: περιέστρεψα το «{part}» κατά {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Έγινε: μετακίνησα το «{part}» κατά {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Έγινε: αφαίρεσα το «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Έγινε: το μοντέλο είναι τώρα στο {pct}% του προηγούμενου μεγέθους.",
+ "Fatto: il modello ora si chiama «{name}».": "Έγινε: το μοντέλο λέγεται τώρα «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Έγινε: όλο το μοντέλο είναι τώρα {color}.",
+ "Non c’è niente da annullare.": "Δεν υπάρχει κάτι για αναίρεση.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Στα νήματά σου δεν υπάρχει το χρώμα «{color}». Πρόσθεσέ το στις ρυθμίσεις ή πάτησε το όνομα του κομματιού στο μοντέλο και διάλεξε από τα χρώματα που έχεις."
 }

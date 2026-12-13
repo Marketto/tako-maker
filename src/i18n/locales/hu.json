@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometriai ellenőrzés folyamatban…",
  "versione {version}": "verzió: {version}",
  "Versione del rapporto statistiche non supportata.": "A statisztikai jelentés verziója nem támogatott.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Támaszok térfogata: {volume} mm³ · tömeg: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Támaszok térfogata: {volume} mm³ · tömeg: {weight} g",
+ "Fatto dall’app, senza AI": "Az app csinálta, MI nélkül",
+ "Fatto: «{part}» ora è {color}.": "Kész: „{part}” most már {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Kész: „{part}” új neve „{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Kész: visszavontam az utolsó módosítást.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Kész: elforgattam „{part}” részt {deg}°-kal.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Kész: elmozdítottam „{part}” részt {mm} mm-rel.",
+ "Fatto: ho tolto «{part}».": "Kész: eltávolítottam „{part}” részt.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Kész: a modell most az előző méret {pct}%-a.",
+ "Fatto: il modello ora si chiama «{name}».": "Kész: a modell új neve „{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Kész: az egész modell most már {color}.",
+ "Non c’è niente da annullare.": "Nincs mit visszavonni.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "A filamentjeid között nincs „{color}” szín. Add hozzá a beállításokban, vagy koppints a rész nevére a modellen, és válassz a meglévő színeid közül."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Gwiriad geometrig ar y gweill…",
  "versione {version}": "fersiwn {version}",
  "Versione del rapporto statistiche non supportata.": "Nid yw fersiwn yr adroddiad ystadegau yn cael ei chefnogi.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Cyfaint cynhalwyr: {volume} mm³ · pwysau: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Cyfaint cynhalwyr: {volume} mm³ · pwysau: {weight} g",
+ "Fatto dall’app, senza AI": "Gwnaed gan yr ap, heb AI",
+ "Fatto: «{part}» ora è {color}.": "Wedi’i wneud: mae “{part}” bellach yn {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Wedi’i wneud: “{name}” yw enw “{part}” bellach.",
+ "Fatto: ho annullato l’ultima modifica.": "Wedi’i wneud: dadwnes i’r newid diwethaf.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Wedi’i wneud: troais i “{part}” {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Wedi’i wneud: symudais i “{part}” {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Wedi’i wneud: tynnais i “{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Wedi’i wneud: mae’r model bellach yn {pct}% o’i faint blaenorol.",
+ "Fatto: il modello ora si chiama «{name}».": "Wedi’i wneud: “{name}” yw enw’r model bellach.",
+ "Fatto: tutto il modello ora è {color}.": "Wedi’i wneud: mae’r model cyfan bellach yn {color}.",
+ "Non c’è niente da annullare.": "Does dim i’w ddadwneud.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Does dim lliw “{color}” ymhlith dy ffilamentau. Ychwanega fe yn y gosodiadau, neu tapia enw’r rhan ar y model a dewis o’r lliwiau sydd gen ti."
 }

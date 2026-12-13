@@ -6,6 +6,7 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
+- **Comandi rapidi senza AI (13/12):** in chat, su un modello con più parti, provare «colora la ruota di rosso», «fai tutto bianco», «rinomina il coperchio in Tappo», «togli la bandierina», «fallo più grande del 20%», «rendilo alto 8 cm», «ruota il coperchio di 90°», «sposta la maniglia di 5 mm a destra», «annulla». Devono essere fatti subito con la nota «Fatto dall'app, senza AI»; le richieste più complesse devono andare ancora all'assistente.
 - **Misure dell'oggetto finito (08/12):** in alto a destra sull'anteprima c'è la pastiglia «L × P × A mm». Toccandola compaiono sul modello 3D la scatola tratteggiata e le tre quote. Controllare a 390 px che non copra i pulsanti «Muovi» e «3D», che sul telefono ora sono sotto.
 - **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato e limiti dettagliati in [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12).
   - [x] Verifica dell'accesso rettilineo con due becchi, collo, collisioni mesh e roll alternativi; avvisi distinti tra ostacolo del profilo provato e accesso non verificato.

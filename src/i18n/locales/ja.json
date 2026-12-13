@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "幾何チェック中…",
  "versione {version}": "バージョン {version}",
  "Versione del rapporto statistiche non supportata.": "統計レポートのバージョンに対応していません。",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "サポート体積：{volume} mm³ · 重さ：{weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "サポート体積：{volume} mm³ · 重さ：{weight} g",
+ "Fatto dall’app, senza AI": "アプリが実行（AIなし）",
+ "Fatto: «{part}» ora è {color}.": "完了：「{part}」を{color}にしました。",
+ "Fatto: «{part}» ora si chiama «{name}».": "完了：「{part}」の名前を「{name}」にしました。",
+ "Fatto: ho annullato l’ultima modifica.": "完了：最後の変更を取り消しました。",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "完了：「{part}」を{deg}°回転しました。",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "完了：「{part}」を{mm} mm移動しました。",
+ "Fatto: ho tolto «{part}».": "完了：「{part}」を削除しました。",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "完了：モデルを元の大きさの{pct}%にしました。",
+ "Fatto: il modello ora si chiama «{name}».": "完了：モデルの名前を「{name}」にしました。",
+ "Fatto: tutto il modello ora è {color}.": "完了：モデル全体を{color}にしました。",
+ "Non c’è niente da annullare.": "取り消す操作はありません。",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "あなたのフィラメントに「{color}」の色はありません。設定で追加するか、モデル上のパーツ名をタップして手持ちの色から選んでください。"
 }

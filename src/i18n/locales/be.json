@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Ідзе геаметрычная праверка…",
  "versione {version}": "версія {version}",
  "Versione del rapporto statistiche non supportata.": "Версія справаздачы статыстыкі не падтрымліваецца.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Аб'ём падтрымак: {volume} mm³ · вага: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Аб'ём падтрымак: {volume} mm³ · вага: {weight} g",
+ "Fatto dall’app, senza AI": "Зроблена праграмай, без ШІ",
+ "Fatto: «{part}» ora è {color}.": "Гатова: «{part}» цяпер {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Гатова: «{part}» цяпер называецца «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Гатова: я адмяніў апошнюю змену.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Гатова: я павярнуў «{part}» на {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Гатова: я перасунуў «{part}» на {mm} мм.",
+ "Fatto: ho tolto «{part}».": "Гатова: я прыбраў «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Гатова: мадэль цяпер {pct}% ад ранейшага памеру.",
+ "Fatto: il modello ora si chiama «{name}».": "Гатова: мадэль цяпер называецца «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Гатова: уся мадэль цяпер {color}.",
+ "Non c’è niente da annullare.": "Няма чаго адмяняць.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Сярод тваіх філаментаў няма колеру «{color}». Дадай яго ў наладах або дакраніся да назвы дэталі на мадэлі і выберы са сваіх колераў."
 }

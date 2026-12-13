@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Rúmfræðileg athugun í gangi…",
  "versione {version}": "útgáfa {version}",
  "Versione del rapporto statistiche non supportata.": "Útgáfa tölfræðiskýrslunnar er ekki studd.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Rúmmál stuðnings: {volume} mm³ · þyngd: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Rúmmál stuðnings: {volume} mm³ · þyngd: {weight} g",
+ "Fatto dall’app, senza AI": "Gert af appinu, án gervigreindar",
+ "Fatto: «{part}» ora è {color}.": "Búið: „{part}“ er nú {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Búið: „{part}“ heitir nú „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Búið: Ég afturkallaði síðustu breytingu.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Búið: Ég sneri „{part}“ um {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Búið: Ég færði „{part}“ um {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Búið: Ég fjarlægði „{part}“.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Búið: Líkanið er nú {pct}% af fyrri stærð.",
+ "Fatto: il modello ora si chiama «{name}».": "Búið: Líkanið heitir nú „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Búið: Allt líkanið er nú {color}.",
+ "Non c’è niente da annullare.": "Það er ekkert til að afturkalla.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Liturinn „{color}“ er ekki meðal þráðanna þinna. Bættu honum við í stillingum, eða ýttu á heiti hlutans á líkaninu og veldu úr litunum sem þú átt."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometrisk kontroll pågår…",
  "versione {version}": "versjon {version}",
  "Versione del rapporto statistiche non supportata.": "Versjonen av statistikkrapporten støttes ikke.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Supportvolum: {volume} mm³ · vekt: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Supportvolum: {volume} mm³ · vekt: {weight} g",
+ "Fatto dall’app, senza AI": "Gjort av appen, uten KI",
+ "Fatto: «{part}» ora è {color}.": "Ferdig: «{part}» er nå {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Ferdig: «{part}» heter nå «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Ferdig: Jeg har angret den siste endringen.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Ferdig: Jeg har rotert «{part}» {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Ferdig: Jeg har flyttet «{part}» {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Ferdig: Jeg har fjernet «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Ferdig: Modellen er nå {pct} % av størrelsen den hadde før.",
+ "Fatto: il modello ora si chiama «{name}».": "Ferdig: Modellen heter nå «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Ferdig: Hele modellen er nå {color}.",
+ "Non c’è niente da annullare.": "Det er ingenting å angre.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Fargen «{color}» finnes ikke blant filamentene dine. Legg den til i innstillingene, eller trykk på delens navn på modellen og velg blant fargene du har."
 }

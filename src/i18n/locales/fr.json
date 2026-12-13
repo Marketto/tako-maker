@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Vérification géométrique en cours…",
  "versione {version}": "version {version}",
  "Versione del rapporto statistiche non supportata.": "Version du rapport de statistiques non prise en charge.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Volume des supports : {volume} mm³ · poids : {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Volume des supports : {volume} mm³ · poids : {weight} g",
+ "Fatto dall’app, senza AI": "Fait par l’app, sans IA",
+ "Fatto: «{part}» ora è {color}.": "C’est fait : « {part} » est maintenant {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "C’est fait : « {part} » s’appelle maintenant « {name} ».",
+ "Fatto: ho annullato l’ultima modifica.": "C’est fait : j’ai annulé la dernière modification.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "C’est fait : j’ai tourné « {part} » de {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "C’est fait : j’ai déplacé « {part} » de {mm} mm.",
+ "Fatto: ho tolto «{part}».": "C’est fait : j’ai retiré « {part} ».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "C’est fait : le modèle fait maintenant {pct} % de sa taille d’avant.",
+ "Fatto: il modello ora si chiama «{name}».": "C’est fait : le modèle s’appelle maintenant « {name} ».",
+ "Fatto: tutto il modello ora è {color}.": "C’est fait : tout le modèle est maintenant {color}.",
+ "Non c’è niente da annullare.": "Il n’y a rien à annuler.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "La couleur « {color} » ne fait pas partie de tes filaments. Ajoute-la dans les réglages, ou touche le nom de la pièce sur le modèle et choisis parmi tes couleurs."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Kontroll ġeometriku għaddej…",
  "versione {version}": "verżjoni {version}",
  "Versione del rapporto statistiche non supportata.": "Verżjoni tar-rapport tal-istatistika mhix appoġġjata.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Volum tas-supports: {volume} mm³ · piż: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Volum tas-supports: {volume} mm³ · piż: {weight} g",
+ "Fatto dall’app, senza AI": "Għamlitu l-app, mingħajr AI",
+ "Fatto: «{part}» ora è {color}.": "Lest: “{part}” issa hu {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Lest: “{part}” issa jismu “{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Lest: ħassart l-aħħar bidla.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Lest: dawwart “{part}” b’{deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Lest: ċaqlaqt “{part}” b’{mm} mm.",
+ "Fatto: ho tolto «{part}».": "Lest: neħħejt “{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Lest: il-mudell issa hu {pct}% tad-daqs ta’ qabel.",
+ "Fatto: il modello ora si chiama «{name}».": "Lest: il-mudell issa jismu “{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Lest: il-mudell kollu issa hu {color}.",
+ "Non c’è niente da annullare.": "M’hemm xejn x’tħassar.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Fost il-filamenti tiegħek m’hemmx il-kulur “{color}”. Żidu fis-settings, jew agħfas fuq l-isem tal-parti fuq il-mudell u agħżel mill-kuluri li għandek."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometresch Kontroll leeft…",
  "versione {version}": "Versioun {version}",
  "Versione del rapporto statistiche non supportata.": "Versioun vum Statistikrapport net ënnerstëtzt.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Stützevolumen: {volume} mm³ · Gewiicht: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Stützevolumen: {volume} mm³ · Gewiicht: {weight} g",
+ "Fatto dall’app, senza AI": "Vun der App gemaach, ouni KI",
+ "Fatto: «{part}» ora è {color}.": "Gemaach: „{part}“ ass elo {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Gemaach: „{part}“ heescht elo „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Gemaach: Ech hunn déi lescht Ännerung réckgängeg gemaach.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Gemaach: Ech hunn „{part}“ ëm {deg}° gedréint.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Gemaach: Ech hunn „{part}“ ëm {mm} mm verréckelt.",
+ "Fatto: ho tolto «{part}».": "Gemaach: Ech hunn „{part}“ ewechgeholl.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Gemaach: De Modell huet elo {pct} % vun der viregter Gréisst.",
+ "Fatto: il modello ora si chiama «{name}».": "Gemaach: De Modell heescht elo „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Gemaach: De ganze Modell ass elo {color}.",
+ "Non c’è niente da annullare.": "Et gëtt näischt réckgängeg ze maachen.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Ënnert denge Filamenter gëtt et d’Faarf „{color}“ net. Setz se an den Astellungen derbäi, oder tipp op den Numm vum Deel um Modell a wiel aus de Faarwen, déi s du hues."
 }

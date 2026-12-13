@@ -115,6 +115,8 @@ export interface ChatItem extends ChatTurn {
   tokens?: { input: number; output: number; estimated?: boolean };
   results?: SearchResult[];
   skill?: string;
+  /** Risposta dell'app a un comando rapido, senza AI. */
+  local?: boolean;
 }
 
 export interface Project {

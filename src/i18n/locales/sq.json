@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Kontrolli gjeometrik po kryhet…",
  "versione {version}": "versioni {version}",
  "Versione del rapporto statistiche non supportata.": "Versioni i raportit të statistikave nuk mbështetet.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Vëllimi i mbështetëseve: {volume} mm³ · pesha: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Vëllimi i mbështetëseve: {volume} mm³ · pesha: {weight} g",
+ "Fatto dall’app, senza AI": "U bë nga aplikacioni, pa IA",
+ "Fatto: «{part}» ora è {color}.": "U bë: „{part}“ tani është {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "U bë: „{part}“ tani quhet „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "U bë: anulova ndryshimin e fundit.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "U bë: rrotullova „{part}“ me {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "U bë: zhvendosa „{part}“ me {mm} mm.",
+ "Fatto: ho tolto «{part}».": "U bë: hoqa „{part}“.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "U bë: modeli tani është {pct}% e madhësisë së mëparshme.",
+ "Fatto: il modello ora si chiama «{name}».": "U bë: modeli tani quhet „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "U bë: i gjithë modeli tani është {color}.",
+ "Non c’è niente da annullare.": "Nuk ka asgjë për të anuluar.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Ndër filamentet e tua nuk është ngjyra „{color}“. Shtoje te cilësimet, ose prek emrin e pjesës në model dhe zgjidh mes ngjyrave që ke."
 }

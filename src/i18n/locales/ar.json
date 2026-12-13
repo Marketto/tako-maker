@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "الفحص الهندسي جارٍ…",
  "versione {version}": "الإصدار {version}",
  "Versione del rapporto statistiche non supportata.": "إصدار تقرير الإحصاءات غير مدعوم.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "حجم الدعامات: {volume} mm³ · الوزن: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "حجم الدعامات: {volume} mm³ · الوزن: {weight} g",
+ "Fatto dall’app, senza AI": "نفّذه التطبيق، بدون ذكاء اصطناعي",
+ "Fatto: «{part}» ora è {color}.": "تم: «{part}» أصبح الآن {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "تم: أصبح اسم «{part}» الآن «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "تم: تراجعت عن آخر تعديل.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "تم: دوّرت «{part}» بمقدار {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "تم: حرّكت «{part}» بمقدار {mm} مم.",
+ "Fatto: ho tolto «{part}».": "تم: أزلت «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "تم: أصبح النموذج الآن {pct}% من حجمه السابق.",
+ "Fatto: il modello ora si chiama «{name}».": "تم: أصبح اسم النموذج الآن «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "تم: أصبح النموذج كله الآن {color}.",
+ "Non c’è niente da annullare.": "لا يوجد شيء للتراجع عنه.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "اللون «{color}» ليس بين خيوطك. أضِفه في الإعدادات، أو المس اسم الجزء على النموذج واختر من الألوان التي لديك."
 }

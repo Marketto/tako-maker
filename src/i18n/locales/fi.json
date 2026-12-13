@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometrinen tarkistus käynnissä…",
  "versione {version}": "versio {version}",
  "Versione del rapporto statistiche non supportata.": "Tilastoraportin versiota ei tueta.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Tukien tilavuus: {volume} mm³ · paino: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Tukien tilavuus: {volume} mm³ · paino: {weight} g",
+ "Fatto dall’app, senza AI": "Sovellus teki tämän, ilman tekoälyä",
+ "Fatto: «{part}» ora è {color}.": "Valmis: ”{part}” on nyt {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Valmis: ”{part}” on nyt nimeltään ”{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Valmis: kumosin viimeisimmän muutoksen.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Valmis: käänsin osaa ”{part}” {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Valmis: siirsin osaa ”{part}” {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Valmis: poistin osan ”{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Valmis: malli on nyt {pct} % aiemmasta koostaan.",
+ "Fatto: il modello ora si chiama «{name}».": "Valmis: malli on nyt nimeltään ”{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Valmis: koko malli on nyt {color}.",
+ "Non c’è niente da annullare.": "Ei ole mitään kumottavaa.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Filamenteissasi ei ole väriä ”{color}”. Lisää se asetuksissa tai napauta osan nimeä mallissa ja valitse omista väreistäsi."
 }

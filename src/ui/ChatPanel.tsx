@@ -62,6 +62,7 @@ export function ChatPanel({ session, snap }: { session: ProjectSession; snap: Sn
             {m.text && <div className="bubble">{m.text}</div>}
             {m.results && <Results session={session} results={m.results} />}
             {m.role === 'assistant' && (m.costUsd || m.tokens) ? <div className="cost">{costLine(m)}</div> : null}
+            {m.local ? <div className="cost">{t('Fatto dall’app, senza AI')}</div> : null}
           </div>
         ))}
         {snap.questions.map((q) => (

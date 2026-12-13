@@ -27,6 +27,7 @@ import { analysisText, runTool, type SearchResult, type ToolEnv } from '../agent
 import type { ImportedMeshInfo } from '../agent/context';
 import { cachedSearch, loadMesh, printerOf, saveMesh, saveProject, store, storeSearch, uid, type ChatItem, type Project } from './store';
 import { designSnapshot } from '../core/render/snapshot';
+import { parseCommand, type Reply } from '../core/commands/parse';
 import type { MotionReport } from '../core/kinematics/motion';
 import { localeInfo, t } from '../i18n';
 import { shoppingListText } from '../core/hardware';
@@ -486,6 +487,7 @@ export class ProjectSession {
     // Se l'assistente aspetta una risposta, il testo scritto in chat è quella risposta (es. le misure chieste).
     const waiting = this.pendingAgent?.question ?? this.pendingManual?.question;
     if (waiting && !force) return this.answer(waiting, [], text);
+    if (!force && (await this.tryCommand(text))) return;
     if (store.get().settings.aiMode === 'manual') return this.prepareManual(text, force);
     const history = this.snap.project.chat.map((c) => ({ role: c.role, text: c.text })).filter((t) => t.text);
     await this.pushChat({ role: 'user', text });
@@ -517,6 +519,32 @@ export class ProjectSession {
     } finally {
       this.set({ busy: null });
     }
+  }
+
+  /** Comandi rapidi (colore, nome, elimina, scala, ruota, sposta, annulla): li fa l'app, senza AI. */
+  private async tryCommand(text: string): Promise<boolean> {
+    const r = parseCommand(text, this.snap.project.design, this.setup.filaments);
+    if (!r || (r.kind === 'refuse' && r.reply.key !== 'noColor')) return false; // il resto va all'assistente
+    await this.pushChat({ role: 'user', text });
+    if (r.kind === 'undo') {
+      if (!this.snap.project.undo.length) {
+        await this.pushChat({ role: 'assistant', text: t('Non c’è niente da annullare.'), costUsd: 0, local: true });
+        return true;
+      }
+      await this.undo();
+      await this.pushChat({ role: 'assistant', text: t('Fatto: ho annullato l’ultima modifica.'), costUsd: 0, local: true });
+      return true;
+    }
+    if (r.kind === 'ops' && r.ops.length) {
+      try {
+        const next = applyOps(this.snap.project.design, r.ops, new Set(this.setup.filaments.map((f) => f.id)));
+        await this.commitDesign(next);
+      } catch {
+        return false; // l'app non riesce: ci pensa l'assistente
+      }
+    }
+    await this.pushChat({ role: 'assistant', text: commandReply(r.reply), costUsd: 0, local: true });
+    return true;
   }
 
   private async handleOutcome(out: Awaited<ReturnType<typeof runAgent>>, skill: SkillName, query?: string) {
@@ -857,3 +885,30 @@ export function jointGroups(d: Design, modes: JointModes = {}): Map<string, stri
 }
 
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'modello';
+
+/** Risposta dell'app a un comando rapido, nella lingua dell'utente. */
+function commandReply(r: Reply): string {
+  const v = r.vars ?? {};
+  switch (r.key) {
+    case 'color':
+      return t('Fatto: «{part}» ora è {color}.', v);
+    case 'colorAll':
+      return t('Fatto: tutto il modello ora è {color}.', v);
+    case 'rename':
+      return t('Fatto: «{part}» ora si chiama «{name}».', v);
+    case 'renameModel':
+      return t('Fatto: il modello ora si chiama «{name}».', v);
+    case 'remove':
+      return t('Fatto: ho tolto «{part}».', v);
+    case 'scale':
+      return t('Fatto: il modello ora è al {pct}% della misura di prima.', v);
+    case 'rotate':
+      return t('Fatto: ho ruotato «{part}» di {deg}°.', v);
+    case 'move':
+      return t('Fatto: ho spostato «{part}» di {mm} mm.', v);
+    case 'noColor':
+      return t('Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.', v);
+    default:
+      return '';
+  }
+}

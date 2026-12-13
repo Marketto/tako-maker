@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "正在进行几何检查…",
  "versione {version}": "版本 {version}",
  "Versione del rapporto statistiche non supportata.": "不支持该统计报告版本。",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "支撑体积：{volume} mm³ · 重量：{weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "支撑体积：{volume} mm³ · 重量：{weight} g",
+ "Fatto dall’app, senza AI": "由应用完成，未用 AI",
+ "Fatto: «{part}» ora è {color}.": "好了：“{part}”现在是{color}。",
+ "Fatto: «{part}» ora si chiama «{name}».": "好了：“{part}”现在叫“{name}”。",
+ "Fatto: ho annullato l’ultima modifica.": "好了：已撤销上一次修改。",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "好了：已把“{part}”旋转 {deg}°。",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "好了：已把“{part}”移动 {mm} mm。",
+ "Fatto: ho tolto «{part}».": "好了：已删除“{part}”。",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "好了：模型现在是原来大小的 {pct}%。",
+ "Fatto: il modello ora si chiama «{name}».": "好了：模型现在叫“{name}”。",
+ "Fatto: tutto il modello ora è {color}.": "好了：整个模型现在是{color}。",
+ "Non c’è niente da annullare.": "没有可以撤销的操作。",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "你的耗材里没有“{color}”这个颜色。请在设置里添加，或者点模型上的部件名称，从你已有的颜色中选择。"
 }

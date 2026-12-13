@@ -906,5 +906,17 @@
  "Elimina": "Delete",
  "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
  "Larghezza × profondità × altezza dell’oggetto finito": "Width × depth × height of the finished object",
- "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Size of the finished object: width {w} mm, depth {d} mm, height {h} mm. Tap to show them on the model."
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Size of the finished object: width {w} mm, depth {d} mm, height {h} mm. Tap to show them on the model.",
+ "Fatto dall’app, senza AI": "Done by the app, no AI",
+ "Fatto: «{part}» ora è {color}.": "Done: “{part}” is now {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Done: “{part}” is now called “{name}”.",
+ "Fatto: ho annullato l’ultima modifica.": "Done: I undid the last change.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Done: I rotated “{part}” by {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Done: I moved “{part}” by {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Done: I removed “{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Done: the model is now {pct}% of its previous size.",
+ "Fatto: il modello ora si chiama «{name}».": "Done: the model is now called “{name}”.",
+ "Fatto: tutto il modello ora è {color}.": "Done: the whole model is now {color}.",
+ "Non c’è niente da annullare.": "There's nothing to undo.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "You don't have the color “{color}” among your filaments. Add it in the settings, or tap the part's name on the model and pick from the colors you have."
 }

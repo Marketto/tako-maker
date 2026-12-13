@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Egiaztapen geometrikoa abian…",
  "versione {version}": "{version} bertsioa",
  "Versione del rapporto statistiche non supportata.": "Estatistika-txostenaren bertsioa ez da onartzen.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Euskarrien bolumena: {volume} mm³ · pisua: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Euskarrien bolumena: {volume} mm³ · pisua: {weight} g",
+ "Fatto dall’app, senza AI": "Aplikazioak egina, AArik gabe",
+ "Fatto: «{part}» ora è {color}.": "Eginda: «{part}» {color} da orain.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Eginda: «{part}»(e)k «{name}» du izena orain.",
+ "Fatto: ho annullato l’ultima modifica.": "Eginda: azken aldaketa desegin dut.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Eginda: «{part}» {deg}° biratu dut.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Eginda: «{part}» {mm} mm mugitu dut.",
+ "Fatto: ho tolto «{part}».": "Eginda: «{part}» kendu dut.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Eginda: ereduak lehengo tamainaren % {pct} du orain.",
+ "Fatto: il modello ora si chiama «{name}».": "Eginda: ereduak «{name}» du izena orain.",
+ "Fatto: tutto il modello ora è {color}.": "Eginda: eredu osoa {color} da orain.",
+ "Non c’è niente da annullare.": "Ez dago ezer desegiteko.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Zure harizpien artean ez dago «{color}» kolorea. Gehitu ezarpenetan, edo ukitu piezaren izena ereduan eta aukeratu dituzun koloreen artean."
 }

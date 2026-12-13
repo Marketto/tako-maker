@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometrično preverjanje poteka…",
  "versione {version}": "različica {version}",
  "Versione del rapporto statistiche non supportata.": "Različica poročila s statistiko ni podprta.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Prostornina podpor: {volume} mm³ · teža: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Prostornina podpor: {volume} mm³ · teža: {weight} g",
+ "Fatto dall’app, senza AI": "Naredila aplikacija, brez UI",
+ "Fatto: «{part}» ora è {color}.": "Končano: „{part}“ je zdaj {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Končano: „{part}“ se zdaj imenuje „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Končano: razveljavil sem zadnjo spremembo.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Končano: „{part}“ sem zavrtel za {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Končano: „{part}“ sem premaknil za {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Končano: „{part}“ sem odstranil.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Končano: model je zdaj {pct} % prejšnje velikosti.",
+ "Fatto: il modello ora si chiama «{name}».": "Končano: model se zdaj imenuje „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Končano: celoten model je zdaj {color}.",
+ "Non c’è niente da annullare.": "Ničesar ni za razveljaviti.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Med tvojimi filamenti ni barve „{color}“. Dodaj jo v nastavitvah ali se dotakni imena dela na modelu in izberi med barvami, ki jih imaš."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geomeetriline kontroll käib…",
  "versione {version}": "versioon {version}",
  "Versione del rapporto statistiche non supportata.": "Statistikaaruande versioon pole toetatud.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Tugede maht: {volume} mm³ · kaal: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Tugede maht: {volume} mm³ · kaal: {weight} g",
+ "Fatto dall’app, senza AI": "Tegi rakendus, ilma tehisintellektita",
+ "Fatto: «{part}» ora è {color}.": "Valmis: „{part}“ on nüüd {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Valmis: „{part}“ nimi on nüüd „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Valmis: võtsin viimase muudatuse tagasi.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Valmis: pöörasin osa „{part}“ {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Valmis: nihutasin osa „{part}“ {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Valmis: eemaldasin osa „{part}“.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Valmis: mudel on nüüd {pct}% varasemast suurusest.",
+ "Fatto: il modello ora si chiama «{name}».": "Valmis: mudeli nimi on nüüd „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Valmis: kogu mudel on nüüd {color}.",
+ "Non c’è niente da annullare.": "Pole midagi tagasi võtta.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Sinu filamentide hulgas pole värvi „{color}“. Lisa see seadetes või puuduta mudelil osa nime ja vali oma värvide seast."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometrische Prüfung läuft…",
  "versione {version}": "Version {version}",
  "Versione del rapporto statistiche non supportata.": "Version des Statistikberichts nicht unterstützt.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Stützvolumen: {volume} mm³ · Gewicht: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Stützvolumen: {volume} mm³ · Gewicht: {weight} g",
+ "Fatto dall’app, senza AI": "Von der App erledigt, ohne KI",
+ "Fatto: «{part}» ora è {color}.": "Erledigt: „{part}“ ist jetzt {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Erledigt: „{part}“ heißt jetzt „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Erledigt: Ich habe die letzte Änderung rückgängig gemacht.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Erledigt: Ich habe „{part}“ um {deg}° gedreht.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Erledigt: Ich habe „{part}“ um {mm} mm verschoben.",
+ "Fatto: ho tolto «{part}».": "Erledigt: Ich habe „{part}“ entfernt.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Erledigt: Das Modell hat jetzt {pct} % der vorherigen Größe.",
+ "Fatto: il modello ora si chiama «{name}».": "Erledigt: Das Modell heißt jetzt „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Erledigt: Das ganze Modell ist jetzt {color}.",
+ "Non c’è niente da annullare.": "Es gibt nichts rückgängig zu machen.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Unter deinen Filamenten gibt es die Farbe „{color}“ nicht. Füge sie in den Einstellungen hinzu oder tippe auf den Namen des Teils am Modell und wähle aus deinen Farben."
 }

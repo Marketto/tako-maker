@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Geometrik kontrol sürüyor…",
  "versione {version}": "sürüm {version}",
  "Versione del rapporto statistiche non supportata.": "İstatistik raporu sürümü desteklenmiyor.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Destek hacmi: {volume} mm³ · ağırlık: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Destek hacmi: {volume} mm³ · ağırlık: {weight} g",
+ "Fatto dall’app, senza AI": "Uygulama yaptı, yapay zekâ olmadan",
+ "Fatto: «{part}» ora è {color}.": "Tamam: «{part}» artık {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Tamam: «{part}» parçasının adı artık «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Tamam: son değişikliği geri aldım.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Tamam: «{part}» parçasını {deg}° döndürdüm.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Tamam: «{part}» parçasını {mm} mm kaydırdım.",
+ "Fatto: ho tolto «{part}».": "Tamam: «{part}» parçasını kaldırdım.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Tamam: model artık önceki boyutunun %{pct} kadarı.",
+ "Fatto: il modello ora si chiama «{name}».": "Tamam: modelin adı artık «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Tamam: modelin tamamı artık {color}.",
+ "Non c’è niente da annullare.": "Geri alınacak bir şey yok.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Filamentlerin arasında «{color}» rengi yok. Ayarlardan ekle ya da modelde parçanın adına dokunup sahip olduğun renklerden birini seç."
 }

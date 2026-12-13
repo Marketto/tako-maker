@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Probíhá geometrická kontrola…",
  "versione {version}": "verze {version}",
  "Versione del rapporto statistiche non supportata.": "Nepodporovaná verze reportu statistik.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Objem podpěr: {volume} mm³ · hmotnost: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Objem podpěr: {volume} mm³ · hmotnost: {weight} g",
+ "Fatto dall’app, senza AI": "Udělala aplikace, bez AI",
+ "Fatto: «{part}» ora è {color}.": "Hotovo: „{part}“ je teď {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Hotovo: „{part}“ se teď jmenuje „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Hotovo: vrátil jsem poslední změnu.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Hotovo: otočil jsem „{part}“ o {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Hotovo: posunul jsem „{part}“ o {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Hotovo: odebral jsem „{part}“.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Hotovo: model má teď {pct} % původní velikosti.",
+ "Fatto: il modello ora si chiama «{name}».": "Hotovo: model se teď jmenuje „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Hotovo: celý model je teď {color}.",
+ "Non c’è niente da annullare.": "Není co vrátit.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Mezi tvými filamenty není barva „{color}“. Přidej ji v nastavení, nebo klepni na název dílu na modelu a vyber z barev, které máš."
 }

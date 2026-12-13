@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Геометријска провера у току…",
  "versione {version}": "верзија {version}",
  "Versione del rapporto statistiche non supportata.": "Верзија извештаја са статистиком није подржана.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Запремина потпора: {volume} mm³ · тежина: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Запремина потпора: {volume} mm³ · тежина: {weight} g",
+ "Fatto dall’app, senza AI": "Урадила апликација, без AI",
+ "Fatto: «{part}» ora è {color}.": "Готово: „{part}“ је сада {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Готово: „{part}“ се сада зове „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Готово: поништио сам последњу промену.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Готово: ротирао сам „{part}“ за {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Готово: померио сам „{part}“ за {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Готово: уклонио сам „{part}“.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Готово: модел је сада {pct} % претходне величине.",
+ "Fatto: il modello ora si chiama «{name}».": "Готово: модел се сада зове „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Готово: цео модел је сада {color}.",
+ "Non c’è niente da annullare.": "Нема шта да се поништи.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Међу твојим филаментима нема боје „{color}“. Додај је у подешавањима или додирни назив дела на моделу и изабери међу бојама које имаш."
 }

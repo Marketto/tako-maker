@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Vyksta geometrinė patikra…",
  "versione {version}": "versija {version}",
  "Versione del rapporto statistiche non supportata.": "Statistikos ataskaitos versija nepalaikoma.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Atramų tūris: {volume} mm³ · svoris: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Atramų tūris: {volume} mm³ · svoris: {weight} g",
+ "Fatto dall’app, senza AI": "Atliko programėlė, be DI",
+ "Fatto: «{part}» ora è {color}.": "Atlikta: „{part}“ dabar yra {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Atlikta: „{part}“ dabar vadinasi „{name}“.",
+ "Fatto: ho annullato l’ultima modifica.": "Atlikta: atšaukiau paskutinį pakeitimą.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Atlikta: pasukau „{part}“ {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Atlikta: perkėliau „{part}“ {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Atlikta: pašalinau „{part}“.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Atlikta: modelis dabar yra {pct} % ankstesnio dydžio.",
+ "Fatto: il modello ora si chiama «{name}».": "Atlikta: modelis dabar vadinasi „{name}“.",
+ "Fatto: tutto il modello ora è {color}.": "Atlikta: visas modelis dabar yra {color}.",
+ "Non c’è niente da annullare.": "Nėra ką atšaukti.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Tarp tavo gijų nėra spalvos „{color}“. Pridėk ją nustatymuose arba palietęs dalies pavadinimą modelyje rinkis iš turimų spalvų."
 }

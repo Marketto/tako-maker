@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Verificação geométrica em curso…",
  "versione {version}": "versão {version}",
  "Versione del rapporto statistiche non supportata.": "Versão do relatório de estatísticas não suportada.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Volume dos suportes: {volume} mm³ · peso: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Volume dos suportes: {volume} mm³ · peso: {weight} g",
+ "Fatto dall’app, senza AI": "Feito pela app, sem IA",
+ "Fatto: «{part}» ora è {color}.": "Feito: «{part}» agora é {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Feito: «{part}» agora chama-se «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Feito: anulei a última alteração.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Feito: rodei «{part}» {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Feito: movi «{part}» {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Feito: removi «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Feito: o modelo agora tem {pct}% do tamanho anterior.",
+ "Fatto: il modello ora si chiama «{name}».": "Feito: o modelo agora chama-se «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Feito: todo o modelo agora é {color}.",
+ "Non c’è niente da annullare.": "Não há nada para anular.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Entre os teus filamentos não existe a cor «{color}». Adiciona-a nas definições, ou toca no nome da peça no modelo e escolhe entre as cores que tens."
 }

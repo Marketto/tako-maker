@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Идёт геометрическая проверка…",
  "versione {version}": "версия {version}",
  "Versione del rapporto statistiche non supportata.": "Версия отчёта статистики не поддерживается.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Объём поддержек: {volume} mm³ · вес: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Объём поддержек: {volume} mm³ · вес: {weight} g",
+ "Fatto dall’app, senza AI": "Сделано приложением, без ИИ",
+ "Fatto: «{part}» ora è {color}.": "Готово: «{part}» теперь {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Готово: «{part}» теперь называется «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Готово: я отменил последнее изменение.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Готово: я повернул «{part}» на {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Готово: я сдвинул «{part}» на {mm} мм.",
+ "Fatto: ho tolto «{part}».": "Готово: я убрал «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Готово: модель теперь {pct}% от прежнего размера.",
+ "Fatto: il modello ora si chiama «{name}».": "Готово: модель теперь называется «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Готово: вся модель теперь {color}.",
+ "Non c’è niente da annullare.": "Отменять нечего.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Среди твоих филаментов нет цвета «{color}». Добавь его в настройках или коснись названия детали на модели и выбери из своих цветов."
 }

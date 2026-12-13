@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Comprobación geométrica en curso…",
  "versione {version}": "versión {version}",
  "Versione del rapporto statistiche non supportata.": "Versión del informe de estadísticas no compatible.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Volumen de soportes: {volume} mm³ · peso: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Volumen de soportes: {volume} mm³ · peso: {weight} g",
+ "Fatto dall’app, senza AI": "Hecho por la app, sin IA",
+ "Fatto: «{part}» ora è {color}.": "Hecho: «{part}» ahora es {color}.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Hecho: «{part}» ahora se llama «{name}».",
+ "Fatto: ho annullato l’ultima modifica.": "Hecho: he deshecho el último cambio.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Hecho: he girado «{part}» {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Hecho: he movido «{part}» {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Hecho: he quitado «{part}».",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Hecho: el modelo ahora tiene el {pct} % del tamaño anterior.",
+ "Fatto: il modello ora si chiama «{name}».": "Hecho: el modelo ahora se llama «{name}».",
+ "Fatto: tutto il modello ora è {color}.": "Hecho: todo el modelo ahora es {color}.",
+ "Non c’è niente da annullare.": "No hay nada que deshacer.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Entre tus filamentos no está el color «{color}». Añádelo en los ajustes, o toca el nombre de la pieza en el modelo y elige entre los colores que tienes."
 }

@@ -906,5 +906,17 @@
  "Verifica geometrica in corso…": "Seiceáil gheoiméadrach ar siúl…",
  "versione {version}": "leagan {version}",
  "Versione del rapporto statistiche non supportata.": "Ní thacaítear le leagan na tuarascála staitisticí.",
- "Volume supporti: {volume} mm³ · peso: {weight} g": "Toirt na dtacaí: {volume} mm³ · meáchan: {weight} g"
+ "Volume supporti: {volume} mm³ · peso: {weight} g": "Toirt na dtacaí: {volume} mm³ · meáchan: {weight} g",
+ "Fatto dall’app, senza AI": "Rinne an aip é, gan IS",
+ "Fatto: «{part}» ora è {color}.": "Déanta: tá “{part}” {color} anois.",
+ "Fatto: «{part}» ora si chiama «{name}».": "Déanta: “{name}” an t-ainm atá ar “{part}” anois.",
+ "Fatto: ho annullato l’ultima modifica.": "Déanta: chealaigh mé an t-athrú deireanach.",
+ "Fatto: ho ruotato «{part}» di {deg}°.": "Déanta: rothlaigh mé “{part}” {deg}°.",
+ "Fatto: ho spostato «{part}» di {mm} mm.": "Déanta: bhog mé “{part}” {mm} mm.",
+ "Fatto: ho tolto «{part}».": "Déanta: bhain mé “{part}”.",
+ "Fatto: il modello ora è al {pct}% della misura di prima.": "Déanta: tá an tsamhail anois {pct}% den mhéid a bhí aici roimhe.",
+ "Fatto: il modello ora si chiama «{name}».": "Déanta: “{name}” an t-ainm atá ar an tsamhail anois.",
+ "Fatto: tutto il modello ora è {color}.": "Déanta: tá an tsamhail ar fad {color} anois.",
+ "Non c’è niente da annullare.": "Níl aon rud le cealú.",
+ "Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.": "Níl an dath “{color}” i measc do chuid filiméad. Cuir leis é sna socruithe, nó tapáil ainm na páirte ar an tsamhail agus roghnaigh ó na dathanna atá agat."
 }
