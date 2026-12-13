@@ -6,6 +6,18 @@ Attività in corso o da fare. Quando una è conclusa, spostala in [COMPLETED.md]
 
 ## Da verificare
 
+- **Comandi rapidi senza AI (13/12):** in chat, su un modello con più parti, provare «colora la ruota di rosso», «fai tutto bianco», «rinomina il coperchio in Tappo», «togli la bandierina», «fallo più grande del 20%», «rendilo alto 8 cm», «ruota il coperchio di 90°», «sposta la maniglia di 5 mm a destra», «annulla». Devono essere fatti subito con la nota «Fatto dall'app, senza AI»; le richieste più complesse devono andare ancora all'assistente.
+- **Giunture organiche per giocattoli (13/12):** chiedere all'assistente un maialino o un orsetto snodato e controllare che zampe e testa siano compenetrate nel corpo con `ball` sui giunti, che si veda solo una linea sottile (niente tasche o dischi), che orecchie e muso abbiano `blend` e che i perni siano a scatto con parti separate. Stampare una zampa: gioco della sfera, scatto, superficie della calotta (può servire un supporto leggero sotto la sfera).
+- **Correzioni con un tocco (13/12):** con un coperchio che urta nel movimento previsto, un perno corto che si sfila, un occhio in PETG su un corpo in PLA e un modello con più colori di quelli della stampante, controllare che arrivino le domande con la correzione, che toccandola il problema sparisca dopo il ricalcolo e che «Lascia così» non la riproponga. Controllare a 390 px che le etichette lunghe delle opzioni (es. «“Occhio” in PLA Giallo», l'elenco dei colori uniti) si leggano.
+- **Modelli pronti (13/12):** stampare una volta ogni modello con le misure predefinite ([MODELLI-PRONTI.md](MODELLI-PRONTI.md)). Controllare che:
+  - scatola a pressione: il coperchio entri e resti chiuso senza forzare (gioco `pressFit`, circa 0,2 mm per lato);
+  - scatola con cerniera: stampata aperta senza supporti nelle nocche, si chiuda ruotando il coperchio di 180° e il coperchio appoggi sul bordo;
+  - gancio da anta: la fetta di prova calzi sull’anta, l’anta si chiuda ancora con il ponte da 3 mm e il gancio regga un cappotto; gancio con le viti: fori a goccia puliti e viti da 4 mm a filo;
+  - distanziale: la vite da 6 mm passi senza gioco eccessivo;
+  - supporto per telefono: il telefono con la cover entri nella sede, il supporto non si ribalti e il cavo passi dall’incavo;
+  - manopola a D: entri a pressione su un albero da 6 mm (potenziometro) senza spaccarsi e non giri a vuoto.
+  - In chat: «scatola con coperchio», «manopola», «phone stand» mostrano il modulo senza consumare token; richieste ambigue o di modifica vanno all’assistente. Home e modulo a 390 px su un telefono vero.
+
 - **Misure dell'oggetto finito (08/12):** in alto a destra sull'anteprima c'è la pastiglia «L × P × A mm». Toccandola compaiono sul modello 3D la scatola tratteggiata e le tre quote. Controllare a 390 px che non copra i pulsanti «Muovi» e «3D», che sul telefono ora sono sotto.
 - **Supporti in zone chiuse e rimozione con pinze a becco (09/12):** stato e limiti dettagliati in [Integrazione dei supporti reali dello slicer](TODO.md#integrazione-dei-supporti-reali-dello-slicer-09-12) e [Compatibilità multi-slicer](TODO.md#compatibilità-multi-slicer-per-lanalisi-dei-supporti-09-12).
   - [x] Verifica dell'accesso rettilineo con due becchi, collo, collisioni mesh e roll alternativi; avvisi distinti tra ostacolo del profilo provato e accesso non verificato.

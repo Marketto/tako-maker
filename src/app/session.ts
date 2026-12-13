@@ -27,6 +27,7 @@ import { analysisText, runTool, type SearchResult, type ToolEnv } from '../agent
 import type { ImportedMeshInfo } from '../agent/context';
 import { cachedSearch, loadMesh, printerOf, saveMesh, saveProject, store, storeSearch, uid, type ChatItem, type Project } from './store';
 import { designSnapshot } from '../core/render/snapshot';
+import { parseCommand, type Reply } from '../core/commands/parse';
 import type { MotionReport } from '../core/kinematics/motion';
 import { localeInfo, t } from '../i18n';
 import { shoppingListText } from '../core/hardware';
@@ -37,6 +38,7 @@ import { createSession, getSession, postReport, putSession } from './connector';
 import { designKey, type ConnectorReport, type ConnectorState } from '../connector/state';
 import { reassignMissingFilaments } from '../core/design/filaments';
 import { openProjectIds } from './filaments';
+import { buildTemplate, matchTemplate, templateById, type TemplateValues } from '../core/templates';
 
 /* Orchestratore di un progetto aperto: collega UI, router, agente,
    geometria (worker) e analisi locali. La UI si limita a leggere lo snapshot. */
@@ -479,13 +481,16 @@ export class ProjectSession {
     };
   }
 
-  async send(text: string, force?: SkillName) {
+  /** `local: false` salta le risposte locali (modelli pronti) e passa subito all'assistente. */
+  async send(text: string, force?: SkillName, local = true) {
     text = text.trim();
     if (!text || this.snap.busy) return;
     this.set({ error: null });
     // Se l'assistente aspetta una risposta, il testo scritto in chat è quella risposta (es. le misure chieste).
     const waiting = this.pendingAgent?.question ?? this.pendingManual?.question;
     if (waiting && !force) return this.answer(waiting, [], text);
+    if (!force && (await this.tryCommand(text))) return;
+    if (local && !force && (await this.tryTemplate(text))) return;
     if (store.get().settings.aiMode === 'manual') return this.prepareManual(text, force);
     const history = this.snap.project.chat.map((c) => ({ role: c.role, text: c.text })).filter((t) => t.text);
     await this.pushChat({ role: 'user', text });
@@ -517,6 +522,80 @@ export class ProjectSession {
     } finally {
       this.set({ busy: null });
     }
+  }
+
+  /** Comandi rapidi (colore, nome, elimina, scala, ruota, sposta, annulla): li fa l'app, senza AI. */
+  private async tryCommand(text: string): Promise<boolean> {
+    const r = parseCommand(text, this.snap.project.design, this.setup.filaments);
+    if (!r || (r.kind === 'refuse' && r.reply.key !== 'noColor')) return false; // il resto va all'assistente
+    await this.pushChat({ role: 'user', text });
+    if (r.kind === 'undo') {
+      if (!this.snap.project.undo.length) {
+        await this.pushChat({ role: 'assistant', text: t('Non c’è niente da annullare.'), costUsd: 0, local: true });
+        return true;
+      }
+      await this.undo();
+      await this.pushChat({ role: 'assistant', text: t('Fatto: ho annullato l’ultima modifica.'), costUsd: 0, local: true });
+      return true;
+    }
+    if (r.kind === 'ops' && r.ops.length) {
+      try {
+        const next = applyOps(this.snap.project.design, r.ops, new Set(this.setup.filaments.map((f) => f.id)));
+        await this.commitDesign(next);
+      } catch {
+        return false; // l'app non riesce: ci pensa l'assistente
+      }
+    }
+    await this.pushChat({ role: 'assistant', text: commandReply(r.reply), costUsd: 0, local: true });
+    return true;
+  }
+
+  /* ---------- Modelli pronti (core/templates): zero token ---------- */
+
+  /** Richiesta chiara di un modello pronto, a progetto vuoto: risponde l'app con il modulo delle misure. */
+  private async tryTemplate(text: string): Promise<boolean> {
+    if (this.snap.project.design.parts.length) return false;
+    const spec = matchTemplate(text);
+    if (!spec) return false;
+    await this.pushChat({ role: 'user', text });
+    await this.pushChat({
+      role: 'assistant',
+      text: t('«{name}» è un modello pronto: scegli le misure e lo creo subito, senza usare l’assistente.', { name: t(spec.name) }),
+      template: { id: spec.id, text },
+    });
+    return true;
+  }
+
+  /** Crea (o ricrea) il modello pronto del messaggio `itemId` con queste misure. Si può annullare. */
+  async createFromTemplate(itemId: string, values: TemplateValues) {
+    const p = this.snap.project;
+    const item = p.chat.find((c) => c.id === itemId);
+    const spec = item?.template && templateById(item.template.id);
+    if (!item || !spec || this.snap.busy) return;
+    this.set({ error: null });
+    try {
+      const design = buildTemplate(spec, values, { filaments: this.setup.filaments, tolerances: this.setup.tolerances });
+      const chat = p.chat.map((c) => (c.id === itemId ? { ...c, template: { ...c.template!, values, done: true } } : c));
+      await this.persist({ ...p, chat, design, name: design.name, undo: [...p.undo, p.design].slice(-20) });
+      await this.refresh();
+    } catch (e) {
+      this.set({ error: (e as Error).message });
+    }
+  }
+
+  /** Il modello pronto non basta: toglie il modulo e manda la richiesta originale all'assistente. */
+  async askAssistantInstead(itemId: string) {
+    const p = this.snap.project;
+    const i = p.chat.findIndex((c) => c.id === itemId);
+    const item = p.chat[i];
+    if (!item?.template || this.snap.busy) return;
+    const spec = templateById(item.template.id);
+    const text = item.template.text ?? (spec ? t(spec.name) : '');
+    // Anche il messaggio dell'utente che l'ha aperto: send lo riscrive.
+    const prev = p.chat[i - 1];
+    const drop = new Set([item.id, ...(prev?.role === 'user' && prev.text === item.template.text ? [prev.id] : [])]);
+    await this.persist({ ...p, chat: p.chat.filter((c) => !drop.has(c.id)) });
+    await this.send(text, undefined, false);
   }
 
   private async handleOutcome(out: Awaited<ReturnType<typeof runAgent>>, skill: SkillName, query?: string) {
@@ -857,3 +936,30 @@ export function jointGroups(d: Design, modes: JointModes = {}): Map<string, stri
 }
 
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'modello';
+
+/** Risposta dell'app a un comando rapido, nella lingua dell'utente. */
+function commandReply(r: Reply): string {
+  const v = r.vars ?? {};
+  switch (r.key) {
+    case 'color':
+      return t('Fatto: «{part}» ora è {color}.', v);
+    case 'colorAll':
+      return t('Fatto: tutto il modello ora è {color}.', v);
+    case 'rename':
+      return t('Fatto: «{part}» ora si chiama «{name}».', v);
+    case 'renameModel':
+      return t('Fatto: il modello ora si chiama «{name}».', v);
+    case 'remove':
+      return t('Fatto: ho tolto «{part}».', v);
+    case 'scale':
+      return t('Fatto: il modello ora è al {pct}% della misura di prima.', v);
+    case 'rotate':
+      return t('Fatto: ho ruotato «{part}» di {deg}°.', v);
+    case 'move':
+      return t('Fatto: ho spostato «{part}» di {mm} mm.', v);
+    case 'noColor':
+      return t('Tra i tuoi filamenti non c’è il colore «{color}». Aggiungilo nelle impostazioni, oppure tocca il nome della parte sul modello e scegli tra i colori che hai.', v);
+    default:
+      return '';
+  }
+}

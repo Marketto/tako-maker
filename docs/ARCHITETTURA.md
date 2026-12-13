@@ -29,6 +29,7 @@ src/
 │  ├─ analysis/               stime e domande automatiche → docs/ANALISI.md
 │  ├─ assembly/plan.ts        guida di montaggio
 │  ├─ hardware/               elementi da comprare a parte: etichette e lista della spesa
+│  ├─ templates/              modelli pronti parametrici (scatola, gancio, distanziale…) → docs/MODELLI-PRONTI.md
 │  └─ export/                 3MF (Orca/Bambu e PrusaSlicer), STL e pacchetto per pubblicare (publish.ts)
 ├─ data/                      stampanti, materiali, colori dei filamenti (colors.ts), linee guida, catalogo dei dettagli (→ docs/CATALOGO.md), modello d'esempio
 ├─ i18n/                      t(), msg(), fmtNum(), elenco lingue → docs/TRADUZIONI.md
@@ -46,7 +47,10 @@ tools/i18n/                  estrazione delle frasi e controllo delle traduzioni
 ## Flusso di un messaggio
 
 ```
-Utente scrive ──► router (regole) ──► [se incerto: Haiku, ~10 token]
+Utente scrive ──► modello pronto riconosciuto? ──► modulo delle misure (zero token, docs/MODELLI-PRONTI.md)
+                       │ no
+                       ▼
+                 router (regole) ──► [se incerto: Haiku, ~10 token]
                        │
                        ▼
                  skill scelta ──► runner ──► Messages API

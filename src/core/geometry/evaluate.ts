@@ -2,7 +2,7 @@ import type { ManifoldToplevel, Manifold } from 'manifold-3d';
 import type { ButtonSpec, Design, Joint, NeedleNoseProfile, Part, RotaryPrint, ShapeNode, Tolerances, Vec3 } from '../types';
 import { expandTube } from '../design/tube';
 import { jointPrint, pairKey, printedTogether, type JointModes } from '../design/links';
-import { ARCH_SAG_MM, BASE_TOLERANCES, PIN_DETENT, ROTARY_SNAP, ROTARY_SNAP_EXTRA_SUPPORT_G } from '../../data/guidelines';
+import { ARCH_SAG_MM, ARTICULATED_TOY, BASE_TOLERANCES, PIN_DETENT, ROTARY_SNAP, ROTARY_SNAP_EXTRA_SUPPORT_G } from '../../data/guidelines';
 import { msg } from '../../i18n';
 import { settleIslands } from './islands';
 import { trappedSupports, type TrappedSupport } from './trapped';
@@ -353,6 +353,11 @@ function build(ctx: Ctx, node: ShapeNode): Manifold {
     }
     case 'union':
       m = ctx.keep(Manifold.union(node.children.map((c) => build(ctx, c))));
+      // Unione morbida: raccordi del raggio dato dove le forme si incontrano (orecchie, muso, zampe nel corpo).
+      if (node.blend) {
+        const f = junctionFillets(ctx, { op: 'union', children: node.children }, (n) => build(ctx, n), node.blend);
+        if (f) m = ctx.keep(Manifold.union([m, f]));
+      }
       break;
     case 'difference':
       m = ctx.keep(Manifold.difference(node.children.map((c) => build(ctx, c))));
@@ -570,7 +575,10 @@ export function rotaryGeometry(ctx: Ctx, j: Joint, A: Manifold, B: Manifold, mod
   const aMid = aSpan ? (aSpan[0] + aSpan[1]) / 2 : o;
   const dir = (hub[0] + hub[1]) / 2 >= aMid ? 1 : -1;
   const loc = (v: number) => (v - o) * dir;
-  const [hn, hf] = [loc(hub[0]), loc(hub[1])].sort((a, b) => a - b);
+  const [hn, hfOuter] = [loc(hub[0]), loc(hub[1])].sort((a, b) => a - b);
+  // Giuntura a sfera: il perno finisce dentro B (dentino o testa in una camera chiusa), così da fuori non si vede.
+  const hiddenRoom = (snap ? ROTARY_SNAP.axialPlayMm + 4 : 1) + ROTARY_SNAP.hiddenSkinMm;
+  const hf = j.ball && hfOuter - hiddenRoom - hn >= ROTARY_SNAP.minHiddenHubMm ? hfOuter - hiddenRoom : hfOuter;
   const aNear = aSpan ? Math.min(loc(aSpan[0]), loc(aSpan[1])) : hn - 6;
   const start = hn - Math.min(6, Math.max(1, hn - aNear));
   const cyl = (z0: number, z1: number, r1: number, r2 = r1) => ctx.keep(ctx.keep(Manifold.cylinder(z1 - z0, r1, r2, SEG)).translate([0, 0, z0]));
@@ -1014,14 +1022,41 @@ export function evaluateDesign(
   const replaced = new Map<string, Manifold>();
   const push = (m: Map<string, Manifold[]>, id: string, list: Manifold[]) => m.set(id, [...(m.get(id) ?? []), ...list]);
 
+  // Giunture a sfera: A e B sono disegnati compenetrati come un volume unico. B tiene la sua parte fuori da A
+  // più tutto ciò che sta nella sfera; ad A si toglie la sfera. Il gioco lo aggiunge poi il perno (A − B allargato).
+  for (const j of design.joints) {
+    if (j.type !== 'rotary' || !j.ball) continue;
+    const A = base.get(j.partA), B = base.get(j.partB);
+    if (!A || !B) continue;
+    try {
+      const S = ctx.keep(ctx.keep(ctx.w.Manifold.sphere(j.ball, segmentsFor(j.ball))).translate(j.origin));
+      const inBall = ctx.keep(ctx.keep(ctx.w.Manifold.union([A, B])).intersect(S));
+      base.set(j.partB, ctx.keep(ctx.w.Manifold.union([ctx.keep(B.subtract(A)), inBall])));
+      base.set(j.partA, ctx.keep(A.subtract(S)));
+    } catch (e) {
+      errors.push(`Giuntura a sfera "${j.id}": ${(e as Error).message}`);
+    }
+  }
+
   // Perni rotanti: già montati o in due pezzi a scatto (scelta dell'utente o dell'app, vedi chooseRotaryPrint).
   const jointModes: JointModes = {};
   const detents: DetentReport[] = [];
-  for (const j of design.joints) {
-    if (j.type !== 'rotary' || !base.has(j.partA) || !base.has(j.partB)) continue;
+  const rotaries = design.joints.filter((j) => j.type === 'rotary' && base.has(j.partA) && base.has(j.partB));
+  let articulatedToy = false;
+  const toyLike = !!(design.intendedUse.toy || design.intendedUse.children || rotaries.some((j) => j.ball));
+  if (toyLike && rotaries.length >= ARTICULATED_TOY.minRotary) {
+    const all = ctx.keep(ctx.w.Manifold.union([...base.values()])).boundingBox() as Box;
+    articulatedToy = Math.max(...[0, 1, 2].map((k) => all.max[k] - all.min[k])) >= ARTICULATED_TOY.minSizeMm;
+  }
+  for (const j of rotaries) {
     if (j.print === 'loose') continue;
     if (j.print) {
       jointModes[j.id] = j.print;
+      continue;
+    }
+    // Giocattolo snodato grande: ogni parte mobile si stampa a sé e si monta a scatto.
+    if (articulatedToy) {
+      jointModes[j.id] = 'snap';
       continue;
     }
     // Con le parti separate e gli scatti il perno a scatto tiene meglio: le lamelle fanno da molla e il dentino trattiene.

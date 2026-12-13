@@ -31,6 +31,13 @@ OpenAI e Gemini usano la cache dei prompt in automatico: la struttura dei prompt
 9. **Cronologia corta**: solo gli ultimi 6 messaggi di testo; il design viaggia sempre aggiornato a parte.
 10. **Limiti duri**: massimo 6 iterazioni per messaggio, `max_tokens` per skill, tetto di spesa mensile.
 11. **Controllo visivo misurato**: l'immagine delle 4 viste è 768×768 (circa 800 token), al massimo 2 per messaggio e solo dopo una modifica riuscita. Si spegne nelle impostazioni.
+12. **Comandi rapidi senza AI** (`core/commands/parse.ts`): richieste semplici scritte in chat le fa l'app, senza token, e la risposta porta la nota «Fatto dall'app, senza AI». Il riconoscimento è prudente: tutto il messaggio deve essere un comando chiaro, con il nome esatto di una parte. Le frasi più lunghe o miste vanno all'assistente. Comandi riconosciuti, in italiano e inglese:
+    - colore di una parte o di tutto (con i filamenti dell'utente; se il colore manca lo dice);
+    - nome del modello o di una parte;
+    - elimina una parte;
+    - scala tutto (percentuale, raddoppia/dimezza, «alto 8 cm»), giunti compresi;
+    - ruota o sposta una parte senza giunti;
+    - annulla.
 
 ## Ordini di grandezza (stime, variano con la complessità)
 

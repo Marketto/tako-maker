@@ -3,6 +3,7 @@ import type { MotionReport } from '../kinematics/motion';
 import { motionWarnings } from './motion';
 import { tooManyColors } from './filamentChoice';
 import { trappedAdvice } from './trapped';
+import { bondFixes, colorFixes, motionFixes } from './fixes';
 import type { DesignOp } from '../design/ops';
 import { walkShape } from '../design/ops';
 import { findContacts, overhangBeyond, PEG_SPACING, type PrintStats, type BodyStats, type ButtonReport, type ConnectorReport, type OverlapReport, type DetentReport } from '../geometry/evaluate';
@@ -92,9 +93,11 @@ export function analyze(
   const current = design.printPlan.strategy;
   const currentEst = estimates.find((e) => e.strategy === current);
 
+  let proposedStrategy: string | undefined;
   if (recommended && recommended.strategy !== current && parts.length > 0) {
     const key = `strategy:${recommended.strategy}:${s}`;
     if (!answered.has(key)) {
+      proposedStrategy = recommended.strategy;
       const why = currentEst && currentEst.feasible
         ? t('Stima: {time} e {waste} g di scarto, contro {curTime} e {curWaste} g.', {
             time: fmtTime(recommended.timeS),
@@ -730,6 +733,14 @@ export function analyze(
       const [a, b] = pair.split('|');
       warnings.push(t('{a} e {b} aderiscono male tra loro: stampati a contatto le parti possono staccarsi. Usa lo stesso materiale o stampale separate.', { a, b }));
     }
+    // Correzione con un tocco: materiale della vicina o parti separate.
+    questions.push(
+      ...bondFixes(design, contacts.map((c) => [c.a, c.b] as [string, string]), setup.filaments, answered, {
+        volume: (id) => statOf(id)?.volume ?? 0,
+        linked,
+        separateFeasible: !!estimates.find((e) => e.strategy === 'separate')?.feasible,
+      }),
+    );
   }
 
   /* ---- Supporti e adesione al piatto ---- */
@@ -927,12 +938,18 @@ export function analyze(
       ? t('Nessuna strategia di stampa possibile con la configurazione attuale.')
       : '';
 
-  if (extras.motion) warnings.push(...motionWarnings(design, extras.motion));
+  if (extras.motion) {
+    warnings.push(...motionWarnings(design, extras.motion));
+    questions.push(...motionFixes(design, extras.motion, answered, { jointModes: modes, separateFeasible: !!estimates.find((e) => e.strategy === 'separate')?.feasible }));
+  }
   const trapped = trappedAdvice(design, extras.printStats?.trapped, answered);
   warnings.push(...trapped.warnings);
   questions.push(...trapped.questions);
   const colorLimit = tooManyColors(design, printer, setup);
-  if (colorLimit) warnings.unshift(colorLimit);
+  if (colorLimit) {
+    warnings.unshift(colorLimit);
+    questions.push(...colorFixes(design, setup, printer, answered, { estimates, proposed: proposedStrategy, detail: colorLimit }));
+  }
   return { estimates, recommended, questions, warnings, tips, materialNotes, summary, printHints, motion: extras.motion ?? undefined };
 }
 

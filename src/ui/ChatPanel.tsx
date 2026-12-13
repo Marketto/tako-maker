@@ -11,6 +11,8 @@ import { SeaChoice, SeaError, SeaGlass } from './sea/controls';
 import { GLOW } from './sea/shapes';
 import { connectorBase, mcpUrl } from '../app/connector';
 import { Icon } from './Icon';
+import { TemplateCard } from './TemplateCard';
+import { templateById } from '../core/templates';
 
 /** Sotto una risposta: costo (chiavi API) e token, esatti o stimati. */
 function costLine(m: ChatItem): string {
@@ -61,7 +63,18 @@ export function ChatPanel({ session, snap }: { session: ProjectSession; snap: Sn
           <div key={m.id} className={`msg ${m.role}`}>
             {m.text && <div className="bubble">{m.text}</div>}
             {m.results && <Results session={session} results={m.results} />}
+            {m.template && templateById(m.template.id) && (
+              <TemplateCard
+                spec={templateById(m.template.id)!}
+                values={m.template.values}
+                done={m.template.done}
+                disabled={!!snap.busy}
+                onCreate={(v) => void session.createFromTemplate(m.id, v)}
+                onAsk={() => void session.askAssistantInstead(m.id)}
+              />
+            )}
             {m.role === 'assistant' && (m.costUsd || m.tokens) ? <div className="cost">{costLine(m)}</div> : null}
+            {m.local ? <div className="cost">{t('Fatto dall’app, senza AI')}</div> : null}
           </div>
         ))}
         {snap.questions.map((q) => (
