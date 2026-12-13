@@ -816,5 +816,8 @@
  "Circa {area} mm² di sporgenze. Conviene stampare le parti separate e montarle: ogni pezzo si stampa con le zone interne raggiungibili.": "Около {area} mm² нависаний. Лучше напечатать детали отдельно и собрать их: каждая деталь печатается с доступными внутренними зонами.",
  "i perni diventano a scatto, da montare a mano": "штифты становятся на защёлке, собираются вручную",
  "Sì, stampa le parti separate e montale": "Да, напечатай детали отдельно и собери их",
- "Elimina": "Удалить"
+ "Elimina": "Удалить",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Ширина × глубина × высота готового предмета",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Размеры готового предмета: ширина {w} mm, глубина {d} mm, высота {h} mm. Нажмите, чтобы показать их на модели."
 }

@@ -917,5 +917,8 @@
  "Vuoi anche armonizzare le forme?": "Do you also want to smooth out the shapes?",
  "Wow, sei proprio un maker!": "Wow, you're a real maker!",
  "Zzz… faccio un pisolino, svegliami quando vuoi": "Zzz… taking a little nap, wake me up whenever you like",
- "Elimina": "Delete"
+ "Elimina": "Delete",
+ "{w} × {d} × {h} mm": "{w} × {d} × {h} mm",
+ "Larghezza × profondità × altezza dell’oggetto finito": "Width × depth × height of the finished object",
+ "Misure dell’oggetto finito: larghezza {w} mm, profondità {d} mm, altezza {h} mm. Tocca per mostrarle sul modello.": "Size of the finished object: width {w} mm, depth {d} mm, height {h} mm. Tap to show them on the model."
 }
