@@ -38,6 +38,7 @@ import { createSession, getSession, postReport, putSession } from './connector';
 import { designKey, type ConnectorReport, type ConnectorState } from '../connector/state';
 import { reassignMissingFilaments } from '../core/design/filaments';
 import { openProjectIds } from './filaments';
+import { buildTemplate, matchTemplate, templateById, type TemplateValues } from '../core/templates';
 
 /* Orchestratore di un progetto aperto: collega UI, router, agente,
    geometria (worker) e analisi locali. La UI si limita a leggere lo snapshot. */
@@ -480,7 +481,8 @@ export class ProjectSession {
     };
   }
 
-  async send(text: string, force?: SkillName) {
+  /** `local: false` salta le risposte locali (modelli pronti) e passa subito all'assistente. */
+  async send(text: string, force?: SkillName, local = true) {
     text = text.trim();
     if (!text || this.snap.busy) return;
     this.set({ error: null });
@@ -488,6 +490,7 @@ export class ProjectSession {
     const waiting = this.pendingAgent?.question ?? this.pendingManual?.question;
     if (waiting && !force) return this.answer(waiting, [], text);
     if (!force && (await this.tryCommand(text))) return;
+    if (local && !force && (await this.tryTemplate(text))) return;
     if (store.get().settings.aiMode === 'manual') return this.prepareManual(text, force);
     const history = this.snap.project.chat.map((c) => ({ role: c.role, text: c.text })).filter((t) => t.text);
     await this.pushChat({ role: 'user', text });
@@ -545,6 +548,54 @@ export class ProjectSession {
     }
     await this.pushChat({ role: 'assistant', text: commandReply(r.reply), costUsd: 0, local: true });
     return true;
+  }
+
+  /* ---------- Modelli pronti (core/templates): zero token ---------- */
+
+  /** Richiesta chiara di un modello pronto, a progetto vuoto: risponde l'app con il modulo delle misure. */
+  private async tryTemplate(text: string): Promise<boolean> {
+    if (this.snap.project.design.parts.length) return false;
+    const spec = matchTemplate(text);
+    if (!spec) return false;
+    await this.pushChat({ role: 'user', text });
+    await this.pushChat({
+      role: 'assistant',
+      text: t('«{name}» è un modello pronto: scegli le misure e lo creo subito, senza usare l’assistente.', { name: t(spec.name) }),
+      template: { id: spec.id, text },
+    });
+    return true;
+  }
+
+  /** Crea (o ricrea) il modello pronto del messaggio `itemId` con queste misure. Si può annullare. */
+  async createFromTemplate(itemId: string, values: TemplateValues) {
+    const p = this.snap.project;
+    const item = p.chat.find((c) => c.id === itemId);
+    const spec = item?.template && templateById(item.template.id);
+    if (!item || !spec || this.snap.busy) return;
+    this.set({ error: null });
+    try {
+      const design = buildTemplate(spec, values, { filaments: this.setup.filaments, tolerances: this.setup.tolerances });
+      const chat = p.chat.map((c) => (c.id === itemId ? { ...c, template: { ...c.template!, values, done: true } } : c));
+      await this.persist({ ...p, chat, design, name: design.name, undo: [...p.undo, p.design].slice(-20) });
+      await this.refresh();
+    } catch (e) {
+      this.set({ error: (e as Error).message });
+    }
+  }
+
+  /** Il modello pronto non basta: toglie il modulo e manda la richiesta originale all'assistente. */
+  async askAssistantInstead(itemId: string) {
+    const p = this.snap.project;
+    const i = p.chat.findIndex((c) => c.id === itemId);
+    const item = p.chat[i];
+    if (!item?.template || this.snap.busy) return;
+    const spec = templateById(item.template.id);
+    const text = item.template.text ?? (spec ? t(spec.name) : '');
+    // Anche il messaggio dell'utente che l'ha aperto: send lo riscrive.
+    const prev = p.chat[i - 1];
+    const drop = new Set([item.id, ...(prev?.role === 'user' && prev.text === item.template.text ? [prev.id] : [])]);
+    await this.persist({ ...p, chat: p.chat.filter((c) => !drop.has(c.id)) });
+    await this.send(text, undefined, false);
   }
 
   private async handleOutcome(out: Awaited<ReturnType<typeof runAgent>>, skill: SkillName, query?: string) {
