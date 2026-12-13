@@ -8,7 +8,8 @@ const jointName = (d: Design, id: string) => {
   const j = d.joints.find((x) => x.id === id);
   return j ? nameOf(d, j.partB) : id;
 };
-const value = (d: Design, id: string, v: number) => {
+/** Valore di un giunto con l'unità: gradi o mm. */
+export const jointValue = (d: Design, id: string, v: number) => {
   const j = d.joints.find((x) => x.id === id);
   return j?.type === 'slider' ? t('{n} mm', { n: fmtNum(v, 1) }) : t('{n}°', { n: fmtNum(v, 1) });
 };
@@ -31,7 +32,7 @@ export function motionWarnings(d: Design, m: MotionReport): string[] {
   for (const h of m.hits) {
     const [a, b] = h.parts.map((p) => nameOf(d, p));
     const config = Object.entries(h.values)
-      .map(([id, v]) => t('{part} a {value}', { part: jointName(d, id), value: value(d, id, v) }))
+      .map(([id, v]) => t('{part} a {value}', { part: jointName(d, id), value: jointValue(d, id, v) }))
       .join(', ');
     out.push(h.combo ? t('Muovendo più parti insieme ({config}), «{a}» urta «{b}».', { config, a, b }) : t('«{a}» urta «{b}» nel movimento previsto ({config}).', { config, a, b }));
   }
